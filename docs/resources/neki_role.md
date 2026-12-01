@@ -37,6 +37,7 @@ NekiRole Resource
 - `password` (String, Sensitive) The plaintext password, available only after create
 - `private_access_host_url` (String) The database connection string for private connections
 - `private_connection_service_name` (String) The service name to set up private connectivity
+- `public_access_host_url` (String) The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
 - `username` (String) The database user name
 
 ## Import

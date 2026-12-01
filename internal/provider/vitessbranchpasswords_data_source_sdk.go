@@ -69,6 +69,24 @@ func (r *VitessBranchPasswordsDataSourceModel) RefreshFromOperationsListPassword
 			data.Name = types.StringValue(dataItem.Name)
 			data.PlainText = types.StringPointerValue(dataItem.PlainText)
 			data.Region = &tfTypes.ListPasswordsRegion{}
+			if dataItem.Region.AvailabilityZones != nil {
+				if data.Region.AvailabilityZones == nil {
+					data.Region.AvailabilityZones = []tfTypes.ListPasswordsAvailabilityZone{}
+				}
+
+				for _, availabilityZonesItem := range dataItem.Region.AvailabilityZones {
+					var availabilityZones tfTypes.ListPasswordsAvailabilityZone
+
+					availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
+					availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
+					availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
+
+					data.Region.AvailabilityZones = append(data.Region.AvailabilityZones, availabilityZones)
+				}
+			} else {
+				data.Region.AvailabilityZones = nil
+			}
+			data.Region.Available = types.BoolPointerValue(dataItem.Region.Available)
 			data.Region.CurrentDefault = types.BoolValue(dataItem.Region.CurrentDefault)
 			data.Region.DisplayName = types.StringValue(dataItem.Region.DisplayName)
 			data.Region.Enabled = types.BoolValue(dataItem.Region.Enabled)
@@ -84,6 +102,7 @@ func (r *VitessBranchPasswordsDataSourceModel) RefreshFromOperationsListPassword
 				data.Region.PublicIPAddresses = append(data.Region.PublicIPAddresses, types.StringValue(v))
 			}
 			data.Region.Slug = types.StringValue(dataItem.Region.Slug)
+			data.Region.Tenancy = types.StringValue(string(dataItem.Region.Tenancy))
 			data.Renewable = types.BoolValue(dataItem.Renewable)
 			data.Replica = types.BoolValue(dataItem.Replica)
 			data.Role = types.StringValue(string(dataItem.Role))

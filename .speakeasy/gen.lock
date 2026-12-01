@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 156e2223-c8d0-4591-922d-3e4c474de609
 management:
-  docChecksum: be509a148762339ec0307587be27dcd0
+  docChecksum: 5a16576d7c51e02b442890eadf1d8213
   docVersion: v1
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
@@ -419,6 +419,7 @@ trackedFiles:
   internal/provider/types/get_password_actor.go:
     id: 34086949be0f
     pristine_git_object: 09f2e6106da7aaf78681c662708280a334e0ae77
+  internal/provider/types/get_password_availability_zone.go: {}
   internal/provider/types/get_password_database_branch.go:
     id: efc5fa64a201
     pristine_git_object: fb5f50990b5e07d8a6ba55b21b86820658711cfd
@@ -429,6 +430,7 @@ trackedFiles:
   internal/provider/types/get_postgres_branch_actor.go:
     id: 1e422d9ac7a3
     pristine_git_object: 392129986a40f804c18a5fc7ad636d27a17abcb4
+  internal/provider/types/get_postgres_branch_availability_zone.go: {}
   internal/provider/types/get_postgres_branch_backup_actor.go: {}
   internal/provider/types/get_postgres_branch_backup_backup_policy.go: {}
   internal/provider/types/get_postgres_branch_backup_database_branch.go: {}
@@ -436,6 +438,7 @@ trackedFiles:
     id: 9ca03d131b98
     pristine_git_object: a0a26641b386b0da4fef7870e5683938c018a259
   internal/provider/types/get_postgres_branch_storage.go: {}
+  internal/provider/types/get_postgres_database_availability_zone.go: {}
   internal/provider/types/get_postgres_database_region_data.go:
     id: 451d432258bc
     pristine_git_object: c318e8b2809bd06310dbdc58abe9b6fe7c078cf4
@@ -452,12 +455,14 @@ trackedFiles:
   internal/provider/types/get_vitess_branch_actor.go:
     id: 91fa249c3825
     pristine_git_object: 102cd49547cf1f38f0d184f56aa4dbb2a12b700c
+  internal/provider/types/get_vitess_branch_availability_zone.go: {}
   internal/provider/types/get_vitess_branch_backup_actor.go: {}
   internal/provider/types/get_vitess_branch_backup_backup_policy.go: {}
   internal/provider/types/get_vitess_branch_backup_database_branch.go: {}
   internal/provider/types/get_vitess_branch_region_data.go:
     id: 4f7883e85892
     pristine_git_object: 752fc944bb7af5121c30ca316b249815394d1903
+  internal/provider/types/get_vitess_database_availability_zone.go: {}
   internal/provider/types/get_vitess_database_region_data.go:
     id: ce859410bbec
     pristine_git_object: 2e2fec5fe8f8eaf8802a5b6119fa9b7e2f1472f0
@@ -465,6 +470,7 @@ trackedFiles:
   internal/provider/types/list_bouncers_data.go: {}
   internal/provider/types/list_database_postgres_cidrs_actor.go: {}
   internal/provider/types/list_database_postgres_cidrs_data.go: {}
+  internal/provider/types/list_databases_availability_zone.go: {}
   internal/provider/types/list_databases_data.go:
     id: 3e22778bc2ef
     pristine_git_object: 0da917340d6876896e0c61d1d082c8f9190e4cf8
@@ -487,6 +493,7 @@ trackedFiles:
   internal/provider/types/list_passwords_actor.go:
     id: 969a83cfe2fe
     pristine_git_object: d51da04148256253d2af8064619c11a480311a85
+  internal/provider/types/list_passwords_availability_zone.go: {}
   internal/provider/types/list_passwords_data.go:
     id: 333d8345da0e
     pristine_git_object: fa5295a98344b2cb46949ede00acdf6ed89317cd
@@ -969,7 +976,7 @@ examples:
           per_page: 25
       responses:
         "200":
-          application/json: {"type": "<value>", "current_page": 5232.67, "per_page": 523267, "next_page": 4264.25, "next_page_url": "https://separate-bonnet.net/", "prev_page": 1088.11, "prev_page_url": "https://enchanted-freezing.biz", "total_count": 426425, "total_pages": 397442, "data": [{"id": "<id>", "url": "https://puny-wilderness.biz/", "branches_url": "https://glorious-typewriter.net/", "branches_count": 8369.88, "open_schema_recommendations_count": 5261.3, "development_branches_count": 4828.45, "development_branches_limit": 523267, "production_branches_count": 1863.74, "issues_count": 8325.8, "multiple_admins_required_for_deletion": true, "ready": true, "at_backup_restore_branches_limit": false, "at_development_branch_usage_limit": true, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>"], "display_name": "Lauryn_Powlowski50", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": true, "neki_supported": true}, "html_url": "https://functional-forage.biz", "name": "<value>", "state": "importing", "sharded": false, "default_branch_shard_count": 2798.89, "default_branch_read_only_regions_count": 2029.15, "default_branch_table_count": 3322.17, "default_branch": "<value>", "require_approval_for_deploy": true, "resizing": false, "resize_queued": true, "allow_data_branching": false, "foreign_keys_enabled": true, "automatic_migrations": false, "restrict_branch_region": false, "prefer_instant": false, "insights_raw_queries": true, "plan": "<value>", "insights_enabled": true, "production_branch_web_console": true, "migration_table_name": "<value>", "migration_framework": "<value>", "created_at": "1714679661835", "updated_at": "1735618664278", "schema_last_updated_at": "<value>", "kind": "postgresql"}]}
+          application/json: {"type": "<value>", "current_page": 5232.67, "per_page": 523267, "next_page": 4264.25, "next_page_url": "https://separate-bonnet.net/", "prev_page": 1088.11, "prev_page_url": "https://enchanted-freezing.biz", "total_count": 426425, "total_pages": 397442, "data": [{"id": "<id>", "url": "https://puny-wilderness.biz/", "branches_url": "https://glorious-typewriter.net/", "branches_count": 8369.88, "open_schema_recommendations_count": 5261.3, "development_branches_count": 4828.45, "development_branches_limit": 523267, "production_branches_count": 1863.74, "issues_count": 8325.8, "multiple_admins_required_for_deletion": true, "ready": true, "at_backup_restore_branches_limit": false, "at_development_branch_usage_limit": true, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>"], "display_name": "Lauryn_Powlowski50", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": true, "neki_supported": true, "tenancy": "single"}, "html_url": "https://functional-forage.biz", "name": "<value>", "state": "importing", "sharded": false, "default_branch_shard_count": 2798.89, "default_branch_read_only_regions_count": 2029.15, "default_branch_table_count": 3322.17, "default_branch": "<value>", "require_approval_for_deploy": true, "resizing": false, "resize_queued": true, "allow_data_branching": false, "foreign_keys_enabled": true, "automatic_migrations": false, "restrict_branch_region": false, "prefer_instant": false, "insights_raw_queries": true, "plan": "<value>", "insights_enabled": true, "production_branch_web_console": true, "migration_table_name": "<value>", "migration_framework": "<value>", "created_at": "1714679661835", "updated_at": "1735618664278", "schema_last_updated_at": "<value>", "kind": "postgresql"}]}
   create_database:
     speakeasy-default-create-database:
       parameters:
@@ -1464,7 +1471,7 @@ examples:
           per_page: 25
       responses:
         "200":
-          application/json: {"type": "<value>", "current_page": 2580.97, "per_page": 258097, "next_page": 4641.64, "next_page_url": "https://dismal-brief.name", "prev_page": 9208.93, "prev_page_url": "https://known-pillbox.name", "total_count": 258097, "total_pages": 464164, "data": [{"id": "<id>", "name": "<value>", "role": "reader", "cidrs": ["<value 1>"], "created_at": "1705263069408", "deleted_at": "<value>", "expires_at": "1747391773298", "last_used_at": "<value>", "expired": true, "direct_vtgate": true, "direct_vtgate_addresses": ["<value 1>"], "ttl_seconds": 8467, "access_host_url": "https://humble-tackle.com", "access_host_regional_url": "https://judicious-metabolite.info/", "access_host_regional_urls": [], "actor": {"id": "<id>", "display_name": "Alison76", "avatar_url": "https://last-decryption.name/"}, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>", "<value 3>"], "display_name": "Jackeline.Kessler2", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": true, "postgresql_supported": true, "neki_supported": true}, "username": "Sabryna_Mosciski", "plain_text": "<value>", "replica": true, "read_only_region": true, "renewable": true, "database_branch": {"name": "<value>", "id": "<id>", "production": true, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}]}
+          application/json: {"type": "<value>", "current_page": 2580.97, "per_page": 258097, "next_page": 4641.64, "next_page_url": "https://dismal-brief.name", "prev_page": 9208.93, "prev_page_url": "https://known-pillbox.name", "total_count": 258097, "total_pages": 464164, "data": [{"id": "<id>", "name": "<value>", "role": "reader", "cidrs": ["<value 1>"], "created_at": "1705263069408", "deleted_at": "<value>", "expires_at": "1747391773298", "last_used_at": "<value>", "expired": true, "direct_vtgate": true, "direct_vtgate_addresses": ["<value 1>"], "ttl_seconds": 8467, "access_host_url": "https://humble-tackle.com", "access_host_regional_url": "https://judicious-metabolite.info/", "access_host_regional_urls": [], "actor": {"id": "<id>", "display_name": "Alison76", "avatar_url": "https://last-decryption.name/"}, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>", "<value 3>"], "display_name": "Jackeline.Kessler2", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": true, "postgresql_supported": true, "neki_supported": true, "tenancy": "shared"}, "username": "Sabryna_Mosciski", "plain_text": "<value>", "replica": true, "read_only_region": true, "renewable": true, "database_branch": {"name": "<value>", "id": "<id>", "production": true, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}]}
   create_password:
     speakeasy-default-create-password:
       parameters:
@@ -1474,7 +1481,7 @@ examples:
           branch: "<value>"
       responses:
         "201":
-          application/json: {"id": "<id>", "name": "<value>", "role": "writer", "cidrs": [], "created_at": "1715649282377", "deleted_at": "<value>", "expires_at": "1747828158844", "last_used_at": "<value>", "expired": true, "direct_vtgate": false, "direct_vtgate_addresses": ["<value 1>"], "ttl_seconds": 8810.11, "access_host_url": "https://busy-stock.org", "access_host_regional_url": "https://crafty-middle.net", "access_host_regional_urls": [], "actor": {"id": "<id>", "display_name": "Evan17", "avatar_url": "https://stingy-joy.info"}, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>", "<value 3>"], "display_name": "Paige.Gislason71", "location": "<value>", "slug": "<value>", "current_default": true, "mysql_supported": true, "postgresql_supported": true, "neki_supported": true}, "username": "Jaquelin51", "plain_text": "<value>", "replica": false, "read_only_region": true, "renewable": true, "database_branch": {"name": "<value>", "id": "<id>", "production": false, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}
+          application/json: {"id": "<id>", "name": "<value>", "role": "writer", "cidrs": [], "created_at": "1715649282377", "deleted_at": "<value>", "expires_at": "1747828158844", "last_used_at": "<value>", "expired": true, "direct_vtgate": false, "direct_vtgate_addresses": ["<value 1>"], "ttl_seconds": 8810.11, "access_host_url": "https://busy-stock.org", "access_host_regional_url": "https://crafty-middle.net", "access_host_regional_urls": [], "actor": {"id": "<id>", "display_name": "Evan17", "avatar_url": "https://stingy-joy.info"}, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>", "<value 3>"], "display_name": "Paige.Gislason71", "location": "<value>", "slug": "<value>", "current_default": true, "mysql_supported": true, "postgresql_supported": true, "neki_supported": true, "tenancy": "single"}, "username": "Jaquelin51", "plain_text": "<value>", "replica": false, "read_only_region": true, "renewable": true, "database_branch": {"name": "<value>", "id": "<id>", "production": false, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}
   get_password:
     speakeasy-default-get-password:
       parameters:
@@ -1485,7 +1492,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "role": "readwriter", "cidrs": ["<value 1>"], "created_at": "1720525255008", "deleted_at": "<value>", "expires_at": "1748232802119", "last_used_at": "<value>", "expired": false, "direct_vtgate": true, "direct_vtgate_addresses": ["<value 1>", "<value 2>", "<value 3>"], "ttl_seconds": 8963.89, "access_host_url": "https://athletic-cemetery.name", "access_host_regional_url": "https://young-tributary.com", "access_host_regional_urls": ["<value 1>", "<value 2>"], "actor": {"id": "<id>", "display_name": "Mae.Murray61", "avatar_url": "https://thick-case.com"}, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>"], "display_name": "Lafayette.Rogahn76", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": true, "neki_supported": false}, "username": "Burley.Johnston", "replica": false, "read_only_region": false, "renewable": true, "database_branch": {"name": "<value>", "id": "<id>", "production": false, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}
+          application/json: {"id": "<id>", "name": "<value>", "role": "readwriter", "cidrs": ["<value 1>"], "created_at": "1720525255008", "deleted_at": "<value>", "expires_at": "1748232802119", "last_used_at": "<value>", "expired": false, "direct_vtgate": true, "direct_vtgate_addresses": ["<value 1>", "<value 2>", "<value 3>"], "ttl_seconds": 8963.89, "access_host_url": "https://athletic-cemetery.name", "access_host_regional_url": "https://young-tributary.com", "access_host_regional_urls": ["<value 1>", "<value 2>"], "actor": {"id": "<id>", "display_name": "Mae.Murray61", "avatar_url": "https://thick-case.com"}, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>"], "display_name": "Lafayette.Rogahn76", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": true, "neki_supported": false, "tenancy": "managed"}, "username": "Burley.Johnston", "replica": false, "read_only_region": false, "renewable": true, "database_branch": {"name": "<value>", "id": "<id>", "production": false, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}
   update_password:
     speakeasy-default-update-password:
       parameters:
@@ -1496,7 +1503,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "role": "reader", "cidrs": ["<value 1>", "<value 2>"], "created_at": "1712619362352", "deleted_at": "<value>", "expires_at": "1756121263349", "last_used_at": "<value>", "expired": false, "direct_vtgate": true, "direct_vtgate_addresses": [], "ttl_seconds": 5524.13, "access_host_url": "https://pessimistic-intervention.org", "access_host_regional_url": "https://dark-citizen.info", "access_host_regional_urls": ["<value 1>", "<value 2>"], "actor": {"id": "<id>", "display_name": "Lee_Spinka21", "avatar_url": "https://miserable-analogy.info"}, "region": {"id": "<id>", "provider": "<value>", "enabled": false, "public_ip_addresses": ["<value 1>", "<value 2>"], "display_name": "Madilyn58", "location": "<value>", "slug": "<value>", "current_default": true, "mysql_supported": true, "postgresql_supported": false, "neki_supported": true}, "username": "Maryam42", "replica": false, "read_only_region": true, "renewable": false, "database_branch": {"name": "<value>", "id": "<id>", "production": true, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}
+          application/json: {"id": "<id>", "name": "<value>", "role": "reader", "cidrs": ["<value 1>", "<value 2>"], "created_at": "1712619362352", "deleted_at": "<value>", "expires_at": "1756121263349", "last_used_at": "<value>", "expired": false, "direct_vtgate": true, "direct_vtgate_addresses": [], "ttl_seconds": 5524.13, "access_host_url": "https://pessimistic-intervention.org", "access_host_regional_url": "https://dark-citizen.info", "access_host_regional_urls": ["<value 1>", "<value 2>"], "actor": {"id": "<id>", "display_name": "Lee_Spinka21", "avatar_url": "https://miserable-analogy.info"}, "region": {"id": "<id>", "provider": "<value>", "enabled": false, "public_ip_addresses": ["<value 1>", "<value 2>"], "display_name": "Madilyn58", "location": "<value>", "slug": "<value>", "current_default": true, "mysql_supported": true, "postgresql_supported": false, "neki_supported": true, "tenancy": "shared"}, "username": "Maryam42", "replica": false, "read_only_region": true, "renewable": false, "database_branch": {"name": "<value>", "id": "<id>", "production": true, "mysql_edge_address": "<value>", "private_edge_connectivity": true}}
   delete_password:
     speakeasy-default-delete-password:
       parameters:
@@ -1588,7 +1595,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://lighthearted-mobility.info/", "private_access_host_url": "https://stylish-masterpiece.org/", "private_connection_service_name": "<value>", "username": "Izaiah_Kemmer86", "base_username": "<value>", "password": "qhbyNvp9E6V9SgI", "database_name": "<value>", "created_at": "1723010655179", "updated_at": "1735675605529", "deleted_at": "<value>", "expires_at": "1736013133918", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": true, "expired": true, "default": false, "ttl": 1992.79, "inherited_roles": ["pg_read_all_stats"], "with_replication": true, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Kali64", "avatar_url": "https://stupendous-vista.info"}, "query_safety_settings": {"require_where_on_delete": "off", "require_where_on_update": "warn"}}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://lighthearted-mobility.info/", "private_access_host_url": "https://stylish-masterpiece.org/", "public_access_host_url": null, "private_connection_service_name": "<value>", "username": "Izaiah_Kemmer86", "base_username": "<value>", "password": "qhbyNvp9E6V9SgI", "database_name": "<value>", "created_at": "1723010655179", "updated_at": "1735675605529", "deleted_at": "<value>", "expires_at": "1736013133918", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": true, "expired": true, "default": false, "ttl": 1992.79, "inherited_roles": ["pg_read_all_stats"], "with_replication": true, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Kali64", "avatar_url": "https://stupendous-vista.info"}, "query_safety_settings": {"require_where_on_delete": "off", "require_where_on_update": "warn"}}
   get_role:
     speakeasy-default-get-role:
       parameters:
@@ -1599,7 +1606,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://slimy-circumference.name", "private_access_host_url": "https://pink-fencing.name/", "private_connection_service_name": "<value>", "username": "Erica_Nienow37", "base_username": "<value>", "database_name": "<value>", "created_at": "1730844402329", "updated_at": "1735674804099", "deleted_at": "<value>", "expires_at": "1750847327118", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": false, "expired": false, "default": true, "ttl": 8139.26, "inherited_roles": [], "with_replication": false, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Adrien.Satterfield", "avatar_url": "https://grandiose-account.biz/"}, "query_safety_settings": {"require_where_on_delete": "on", "require_where_on_update": "on"}}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://slimy-circumference.name", "private_access_host_url": "https://pink-fencing.name/", "public_access_host_url": "https://crooked-perp.biz", "private_connection_service_name": "<value>", "username": "Erica_Nienow37", "base_username": "<value>", "database_name": "<value>", "created_at": "1730844402329", "updated_at": "1735674804099", "deleted_at": "<value>", "expires_at": "1750847327118", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": false, "expired": false, "default": true, "ttl": 8139.26, "inherited_roles": [], "with_replication": false, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Adrien.Satterfield", "avatar_url": "https://grandiose-account.biz/"}, "query_safety_settings": {"require_where_on_delete": "on", "require_where_on_update": "on"}}
   update_role:
     speakeasy-default-update-role:
       parameters:
@@ -1610,7 +1617,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://reflecting-icebreaker.biz/", "private_access_host_url": "https://exotic-fax.com/", "private_connection_service_name": "<value>", "username": "Conrad18", "base_username": "<value>", "database_name": "<value>", "created_at": "1711685701257", "updated_at": "1735667364076", "deleted_at": "<value>", "expires_at": "1736152677000", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": true, "expired": false, "default": false, "ttl": 6787.72, "inherited_roles": [], "with_replication": true, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Lottie_Prohaska26", "avatar_url": "https://zany-archaeology.biz/"}, "query_safety_settings": {"require_where_on_delete": "warn", "require_where_on_update": "on"}}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://reflecting-icebreaker.biz/", "private_access_host_url": "https://exotic-fax.com/", "public_access_host_url": "https://known-colon.biz", "private_connection_service_name": "<value>", "username": "Conrad18", "base_username": "<value>", "database_name": "<value>", "created_at": "1711685701257", "updated_at": "1735667364076", "deleted_at": "<value>", "expires_at": "1736152677000", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": true, "expired": false, "default": false, "ttl": 6787.72, "inherited_roles": [], "with_replication": true, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Lottie_Prohaska26", "avatar_url": "https://zany-archaeology.biz/"}, "query_safety_settings": {"require_where_on_delete": "warn", "require_where_on_update": "on"}}
   delete_role:
     speakeasy-default-delete-role:
       parameters:
@@ -2341,7 +2348,7 @@ examples:
           database: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "url": "https://tall-blight.info", "branches_url": "https://nippy-napkin.com", "branches_count": 340600, "open_schema_recommendations_count": 272922, "development_branches_count": 862019, "development_branches_limit": 546375, "production_branches_count": 352865, "multiple_admins_required_for_deletion": true, "ready": true, "at_backup_restore_branches_limit": false, "at_development_branch_usage_limit": true, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>"], "display_name": "Ruth_Smith92", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": false, "neki_supported": false}, "html_url": "https://outlying-valley.name/", "name": "<value>", "state": "sleeping", "sharded": true, "default_branch_shard_count": 430411, "default_branch_read_only_regions_count": 23026, "default_branch_table_count": 423021, "default_branch": "<value>", "require_approval_for_deploy": true, "resizing": true, "resize_queued": false, "allow_data_branching": true, "foreign_keys_enabled": true, "restrict_branch_region": true, "prefer_instant": false, "insights_raw_queries": false, "plan": "<value>", "insights_enabled": true, "production_branch_web_console": true, "created_at": "1718829160407", "updated_at": "1735680382329", "schema_last_updated_at": "<value>", "kind": "mysql"}
+          application/json: {"id": "<id>", "url": "https://tall-blight.info", "branches_url": "https://nippy-napkin.com", "branches_count": 340600, "open_schema_recommendations_count": 272922, "development_branches_count": 862019, "development_branches_limit": 546375, "production_branches_count": 352865, "multiple_admins_required_for_deletion": true, "ready": true, "at_backup_restore_branches_limit": false, "at_development_branch_usage_limit": true, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>", "<value 2>"], "display_name": "Ruth_Smith92", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": false, "neki_supported": false, "tenancy": "single"}, "html_url": "https://outlying-valley.name/", "name": "<value>", "state": "sleeping", "sharded": true, "default_branch_shard_count": 430411, "default_branch_read_only_regions_count": 23026, "default_branch_table_count": 423021, "default_branch": "<value>", "require_approval_for_deploy": true, "resizing": true, "resize_queued": false, "allow_data_branching": true, "foreign_keys_enabled": true, "restrict_branch_region": true, "prefer_instant": false, "insights_raw_queries": false, "plan": "<value>", "insights_enabled": true, "production_branch_web_console": true, "created_at": "1718829160407", "updated_at": "1735680382329", "schema_last_updated_at": "<value>", "kind": "mysql"}
   update_vitess_database:
     speakeasy-default-update-vitess-database:
       parameters:
@@ -2373,7 +2380,7 @@ examples:
           database: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "url": "https://buttery-circumference.info", "branches_url": "https://first-icebreaker.com", "branches_count": 5948, "open_schema_recommendations_count": 556156, "development_branches_count": 505822, "development_branches_limit": 577870, "production_branches_count": 870649, "multiple_admins_required_for_deletion": false, "ready": false, "at_backup_restore_branches_limit": false, "at_development_branch_usage_limit": false, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>"], "display_name": "Hugh63", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": true, "neki_supported": true}, "html_url": "https://joyous-rule.name/", "name": "<value>", "state": "sleeping", "default_branch_shard_count": 836682, "default_branch_read_only_regions_count": 26541, "default_branch_table_count": 29713, "default_branch": "<value>", "require_approval_for_deploy": false, "resizing": false, "resize_queued": true, "restrict_branch_region": false, "prefer_instant": false, "insights_raw_queries": true, "plan": "<value>", "insights_enabled": false, "production_branch_web_console": false, "created_at": "1708401842014", "updated_at": "1735610968932", "schema_last_updated_at": "<value>", "kind": "postgresql"}
+          application/json: {"id": "<id>", "url": "https://buttery-circumference.info", "branches_url": "https://first-icebreaker.com", "branches_count": 5948, "open_schema_recommendations_count": 556156, "development_branches_count": 505822, "development_branches_limit": 577870, "production_branches_count": 870649, "multiple_admins_required_for_deletion": false, "ready": false, "at_backup_restore_branches_limit": false, "at_development_branch_usage_limit": false, "region": {"id": "<id>", "provider": "<value>", "enabled": true, "public_ip_addresses": ["<value 1>"], "display_name": "Hugh63", "location": "<value>", "slug": "<value>", "current_default": false, "mysql_supported": false, "postgresql_supported": true, "neki_supported": true, "tenancy": "single"}, "html_url": "https://joyous-rule.name/", "name": "<value>", "state": "sleeping", "default_branch_shard_count": 836682, "default_branch_read_only_regions_count": 26541, "default_branch_table_count": 29713, "default_branch": "<value>", "require_approval_for_deploy": false, "resizing": false, "resize_queued": true, "restrict_branch_region": false, "prefer_instant": false, "insights_raw_queries": true, "plan": "<value>", "insights_enabled": false, "production_branch_web_console": false, "created_at": "1708401842014", "updated_at": "1735610968932", "schema_last_updated_at": "<value>", "kind": "postgresql"}
   update_postgres_database:
     speakeasy-default-update-postgres-database:
       parameters:
@@ -2397,7 +2404,7 @@ examples:
           database: "<value>"
       responses:
         "201":
-          application/json: {"id": "<id>", "name": "<value>", "state": "sleep_in_progress", "cluster_name": "<value>", "ready": true, "deletion_protected": false, "actor": {"id": "<id>"}, "html_url": "https://surprised-elevator.info", "url": "https://immaculate-peninsula.org/", "region": {"id": "<id>", "mysql_supported": false, "postgresql_supported": false, "neki_supported": false}, "parent_branch": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "state": "sleep_in_progress", "cluster_name": "<value>", "ready": true, "deletion_protected": false, "actor": {"id": "<id>"}, "html_url": "https://surprised-elevator.info", "url": "https://immaculate-peninsula.org/", "region": {"id": "<id>", "mysql_supported": false, "postgresql_supported": false, "neki_supported": false, "tenancy": "managed"}, "parent_branch": "<value>"}
   get_postgres_branch:
     speakeasy-default-get-postgres-branch:
       parameters:
@@ -2407,7 +2414,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "state": "awakening", "cluster_name": "<value>", "ready": true, "deletion_protected": true, "actor": {"id": "<id>"}, "html_url": "https://unsung-pliers.info/", "url": "https://all-tool.name/", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": false, "neki_supported": true}, "parent_branch": "<value>", "region_slug": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "state": "awakening", "cluster_name": "<value>", "ready": true, "deletion_protected": true, "actor": {"id": "<id>"}, "html_url": "https://unsung-pliers.info/", "url": "https://all-tool.name/", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": false, "neki_supported": true, "tenancy": "single"}, "parent_branch": "<value>", "region_slug": "<value>"}
   delete_postgres_branch:
     speakeasy-default-delete-postgres-branch:
       parameters:
@@ -2423,7 +2430,7 @@ examples:
           database: "<value>"
       responses:
         "201":
-          application/json: {"id": "<id>", "name": "<value>", "state": "pending", "cluster_name": "<value>", "ready": true, "safe_migrations": true, "deletion_protected": true, "keyspace_count": 465224, "actor": {"id": "<id>"}, "html_url": "https://lone-vicinity.name", "url": "https://secret-fedora.info/", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": true, "neki_supported": true}, "parent_branch": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "state": "pending", "cluster_name": "<value>", "ready": true, "safe_migrations": true, "deletion_protected": true, "keyspace_count": 465224, "actor": {"id": "<id>"}, "html_url": "https://lone-vicinity.name", "url": "https://secret-fedora.info/", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": true, "neki_supported": true, "tenancy": "single"}, "parent_branch": "<value>"}
   get_vitess_branch:
     speakeasy-default-get-vitess-branch:
       parameters:
@@ -2433,7 +2440,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "state": "sleep_in_progress", "cluster_name": "<value>", "ready": true, "safe_migrations": true, "deletion_protected": true, "keyspace_count": 286721, "actor": {"id": "<id>"}, "html_url": "https://far-flung-toothbrush.name", "url": "https://present-deed.info", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": false, "neki_supported": true}, "parent_branch": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "state": "sleep_in_progress", "cluster_name": "<value>", "ready": true, "safe_migrations": true, "deletion_protected": true, "keyspace_count": 286721, "actor": {"id": "<id>"}, "html_url": "https://far-flung-toothbrush.name", "url": "https://present-deed.info", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": false, "neki_supported": true, "tenancy": "shared"}, "parent_branch": "<value>"}
   delete_vitess_branch:
     speakeasy-default-delete-vitess-branch:
       parameters:
@@ -2461,7 +2468,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "state": "pending", "cluster_name": "<value>", "ready": true, "deletion_protected": true, "actor": {"id": "<id>"}, "html_url": "https://rotating-declaration.name", "url": "https://other-hydrolyse.info", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": true, "neki_supported": true}, "parent_branch": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "state": "pending", "cluster_name": "<value>", "ready": true, "deletion_protected": true, "actor": {"id": "<id>"}, "html_url": "https://rotating-declaration.name", "url": "https://other-hydrolyse.info", "region": {"id": "<id>", "mysql_supported": true, "postgresql_supported": true, "neki_supported": true, "tenancy": "shared"}, "parent_branch": "<value>"}
   update_vitess_branch:
     speakeasy-default-update-vitess-branch:
       parameters:
@@ -2471,7 +2478,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "state": "sleeping", "cluster_name": "<value>", "ready": true, "safe_migrations": true, "deletion_protected": false, "keyspace_count": 533701, "actor": {"id": "<id>"}, "html_url": "https://strange-hexagon.org/", "url": "https://flawed-soliloquy.org/", "region": {"id": "<id>", "mysql_supported": false, "postgresql_supported": true, "neki_supported": false}, "parent_branch": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "state": "sleeping", "cluster_name": "<value>", "ready": true, "safe_migrations": true, "deletion_protected": false, "keyspace_count": 533701, "actor": {"id": "<id>"}, "html_url": "https://strange-hexagon.org/", "url": "https://flawed-soliloquy.org/", "region": {"id": "<id>", "mysql_supported": false, "postgresql_supported": true, "neki_supported": false, "tenancy": "single"}, "parent_branch": "<value>"}
   list_vitess_backup_policies:
     speakeasy-default-list-vitess-backup-policies:
       parameters:
@@ -2695,7 +2702,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://noted-linseed.com", "private_access_host_url": "https://homely-sock.info/", "private_connection_service_name": "<value>", "username": "Fredrick.Denesik", "base_username": "<value>", "password": "HaWN3pS27kh2e56", "database_name": "<value>", "created_at": "1735647867066", "updated_at": "1735678082758", "deleted_at": "<value>", "expires_at": "1763726023806", "dropped_at": null, "disabled_at": "<value>", "drop_failed": "<value>", "ready": false, "expired": false, "default": true, "ttl": 169947, "inherited_roles": ["pg_signal_backend"], "with_replication": false, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Antonietta79", "avatar_url": "https://sociable-tomography.name/"}, "query_safety_settings": {"require_where_on_delete": "warn", "require_where_on_update": "on"}}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://noted-linseed.com", "private_access_host_url": "https://homely-sock.info/", "public_access_host_url": "https://moral-cod.biz", "private_connection_service_name": "<value>", "username": "Fredrick.Denesik", "base_username": "<value>", "password": "HaWN3pS27kh2e56", "database_name": "<value>", "created_at": "1735647867066", "updated_at": "1735678082758", "deleted_at": "<value>", "expires_at": "1763726023806", "dropped_at": null, "disabled_at": "<value>", "drop_failed": "<value>", "ready": false, "expired": false, "default": true, "ttl": 169947, "inherited_roles": ["pg_signal_backend"], "with_replication": false, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Antonietta79", "avatar_url": "https://sociable-tomography.name/"}, "query_safety_settings": {"require_where_on_delete": "warn", "require_where_on_update": "on"}}
   get_redacted_role:
     speakeasy-default-get-redacted-role:
       parameters:
@@ -2706,7 +2713,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://writhing-edge.org", "private_access_host_url": "https://overdue-intellect.biz", "private_connection_service_name": "<value>", "username": "Ernestine.Jones66", "base_username": "<value>", "database_name": "<value>", "created_at": "1716533608157", "updated_at": "1735643655959", "deleted_at": null, "expires_at": "1752837448392", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": false, "expired": true, "default": false, "ttl": 831314, "inherited_roles": [], "with_replication": false, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Ezra_Tromp56", "avatar_url": "https://intrepid-membership.info"}, "query_safety_settings": {"require_where_on_delete": "off", "require_where_on_update": "warn"}}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://writhing-edge.org", "private_access_host_url": "https://overdue-intellect.biz", "public_access_host_url": "https://fond-testimonial.org", "private_connection_service_name": "<value>", "username": "Ernestine.Jones66", "base_username": "<value>", "database_name": "<value>", "created_at": "1716533608157", "updated_at": "1735643655959", "deleted_at": null, "expires_at": "1752837448392", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": false, "expired": true, "default": false, "ttl": 831314, "inherited_roles": [], "with_replication": false, "branch": {"id": "<id>", "name": "<value>", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Ezra_Tromp56", "avatar_url": "https://intrepid-membership.info"}, "query_safety_settings": {"require_where_on_delete": "off", "require_where_on_update": "warn"}}
   update_redacted_role:
     speakeasy-default-update-redacted-role:
       parameters:
@@ -2717,7 +2724,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://orange-soliloquy.com/", "private_access_host_url": "https://brilliant-ceramics.info", "private_connection_service_name": "<value>", "username": "Keith_Kihn", "base_username": "<value>", "database_name": "<value>", "created_at": "1719970268281", "updated_at": "1735646361870", "deleted_at": "<value>", "expires_at": "1748613970994", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": true, "expired": false, "default": false, "ttl": 206, "inherited_roles": ["pg_use_reserved_connections"], "with_replication": true, "branch": {"id": "<id>", "name": "<value>", "deleted_at": null}, "actor": {"id": "<id>", "display_name": "Adriana_Glover23", "avatar_url": "https://whopping-hello.name/"}, "query_safety_settings": {"require_where_on_delete": "off", "require_where_on_update": "on"}}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://orange-soliloquy.com/", "private_access_host_url": "https://brilliant-ceramics.info", "public_access_host_url": "https://supportive-bell.net", "private_connection_service_name": "<value>", "username": "Keith_Kihn", "base_username": "<value>", "database_name": "<value>", "created_at": "1719970268281", "updated_at": "1735646361870", "deleted_at": "<value>", "expires_at": "1748613970994", "dropped_at": "<value>", "disabled_at": "<value>", "drop_failed": "<value>", "ready": true, "expired": false, "default": false, "ttl": 206, "inherited_roles": ["pg_use_reserved_connections"], "with_replication": true, "branch": {"id": "<id>", "name": "<value>", "deleted_at": null}, "actor": {"id": "<id>", "display_name": "Adriana_Glover23", "avatar_url": "https://whopping-hello.name/"}, "query_safety_settings": {"require_where_on_delete": "off", "require_where_on_update": "on"}}
   delete_redacted_role:
     speakeasy-default-delete-redacted-role:
       parameters:
@@ -3022,7 +3029,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://shoddy-abacus.net/", "private_access_host_url": "https://faint-pharmacopoeia.biz/", "private_connection_service_name": "<value>", "username": "Johathan50", "password": "OgaDK0SvtRI_qUt", "expires_at": "1751324213316", "ready": false, "ttl": 989685, "inherited_roles": [], "with_replication": false}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://shoddy-abacus.net/", "private_access_host_url": "https://faint-pharmacopoeia.biz/", "public_access_host_url": "https://acceptable-premier.com", "private_connection_service_name": "<value>", "username": "Johathan50", "password": "OgaDK0SvtRI_qUt", "expires_at": "1751324213316", "ready": false, "ttl": 989685, "inherited_roles": [], "with_replication": false}
   get_neki_role:
     speakeasy-default-get-neki-role:
       parameters:
@@ -3033,7 +3040,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://practical-community.org/", "private_access_host_url": "https://sugary-antelope.net", "private_connection_service_name": "<value>", "username": "Alexandria.Rippin76", "expires_at": "1758832472359", "ready": true, "ttl": 439258, "inherited_roles": [], "with_replication": false}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://practical-community.org/", "private_access_host_url": "https://sugary-antelope.net", "public_access_host_url": "https://decisive-thorn.org", "private_connection_service_name": "<value>", "username": "Alexandria.Rippin76", "expires_at": "1758832472359", "ready": true, "ttl": 439258, "inherited_roles": [], "with_replication": false}
   update_neki_role:
     speakeasy-default-update-neki-role:
       parameters:
@@ -3044,7 +3051,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://jam-packed-sonar.net/", "private_access_host_url": "https://quarrelsome-ferret.biz/", "private_connection_service_name": "<value>", "username": "Gretchen.Keeling97", "expires_at": "1746413963051", "ready": false, "ttl": 410359, "inherited_roles": ["pg_checkpoint"], "with_replication": true}
+          application/json: {"id": "<id>", "name": "<value>", "access_host_url": "https://jam-packed-sonar.net/", "private_access_host_url": "https://quarrelsome-ferret.biz/", "public_access_host_url": "https://sweet-skean.com/", "private_connection_service_name": "<value>", "username": "Gretchen.Keeling97", "expires_at": "1746413963051", "ready": false, "ttl": 410359, "inherited_roles": ["pg_checkpoint"], "with_replication": true}
   delete_neki_role:
     speakeasy-default-delete-neki-role:
       parameters:

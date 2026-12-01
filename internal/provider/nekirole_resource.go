@@ -51,6 +51,7 @@ type NekiRoleResourceModel struct {
 	Password                     types.String   `tfsdk:"password"`
 	PrivateAccessHostURL         types.String   `tfsdk:"private_access_host_url"`
 	PrivateConnectionServiceName types.String   `tfsdk:"private_connection_service_name"`
+	PublicAccessHostURL          types.String   `tfsdk:"public_access_host_url"`
 	Successor                    types.String   `queryParam:"style=form,explode=true,name=successor" tfsdk:"successor"`
 	TTL                          types.Int64    `tfsdk:"ttl"`
 	Username                     types.String   `tfsdk:"username"`
@@ -125,6 +126,10 @@ func (r *NekiRoleResource) Schema(ctx context.Context, req resource.SchemaReques
 			"private_connection_service_name": schema.StringAttribute{
 				Computed:    true,
 				Description: `The service name to set up private connectivity`,
+			},
+			"public_access_host_url": schema.StringAttribute{
+				Computed:    true,
+				Description: `The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.`,
 			},
 			"successor": schema.StringAttribute{
 				Optional:    true,

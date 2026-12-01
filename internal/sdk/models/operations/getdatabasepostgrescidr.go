@@ -57,7 +57,7 @@ type GetDatabasePostgresCidrResponseBody struct {
 	Schema string `json:"schema"`
 	// The Postgres role the entry applies to. Empty when it applies to all roles.
 	Role string `json:"role"`
-	// List of CIDR ranges
+	// List of IPv4 CIDR ranges (maximum 1500 entries)
 	Cidrs []string `json:"cidrs"`
 	// An optional description for the IP restriction rule
 	Description *string                      `json:"description"`

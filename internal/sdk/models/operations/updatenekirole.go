@@ -120,8 +120,10 @@ type UpdateNekiRoleResponseBody struct {
 	AccessHostURL string `json:"access_host_url"`
 	// The database connection string for private connections
 	PrivateAccessHostURL string `json:"private_access_host_url"`
+	// The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
+	PublicAccessHostURL *string `json:"public_access_host_url"`
 	// The service name to set up private connectivity
-	PrivateConnectionServiceName string `json:"private_connection_service_name"`
+	PrivateConnectionServiceName *string `json:"private_connection_service_name"`
 	// The database user name
 	Username string `json:"username"`
 	// When the role expires
@@ -164,9 +166,16 @@ func (u *UpdateNekiRoleResponseBody) GetPrivateAccessHostURL() string {
 	return u.PrivateAccessHostURL
 }
 
-func (u *UpdateNekiRoleResponseBody) GetPrivateConnectionServiceName() string {
+func (u *UpdateNekiRoleResponseBody) GetPublicAccessHostURL() *string {
 	if u == nil {
-		return ""
+		return nil
+	}
+	return u.PublicAccessHostURL
+}
+
+func (u *UpdateNekiRoleResponseBody) GetPrivateConnectionServiceName() *string {
+	if u == nil {
+		return nil
 	}
 	return u.PrivateConnectionServiceName
 }

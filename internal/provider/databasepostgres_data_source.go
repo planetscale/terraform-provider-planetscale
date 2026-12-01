@@ -169,6 +169,29 @@ func (r *DatabasePostgresDataSource) Schema(ctx context.Context, req datasource.
 			"region_data": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"availability_zones": schema.ListNestedAttribute{
+						Computed: true,
+						NestedObject: schema.NestedAttributeObject{
+							Attributes: map[string]schema.Attribute{
+								"default": schema.BoolAttribute{
+									Computed:    true,
+									Description: `Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)`,
+								},
+								"id": schema.StringAttribute{
+									Computed:    true,
+									Description: `Provider availability zone ID when available (e.g. AWS use1-az1).`,
+								},
+								"name": schema.StringAttribute{
+									Computed:    true,
+									Description: `Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)`,
+								},
+							},
+						},
+					},
+					"available": schema.BoolAttribute{
+						Computed:    true,
+						Description: `Whether new databases can be created in the region`,
+					},
 					"current_default": schema.BoolAttribute{
 						Computed:    true,
 						Description: `True if the region is the default for new branch creation`,
@@ -209,6 +232,10 @@ func (r *DatabasePostgresDataSource) Schema(ctx context.Context, req datasource.
 					"slug": schema.StringAttribute{
 						Computed:    true,
 						Description: `The slug of the region`,
+					},
+					"tenancy": schema.StringAttribute{
+						Computed:    true,
+						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
 			},

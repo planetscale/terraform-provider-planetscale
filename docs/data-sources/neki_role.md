@@ -39,6 +39,7 @@ data "planetscale_neki_role" "my_nekirole" {
 - `name` (String) The name of the role
 - `private_access_host_url` (String) The database connection string for private connections
 - `private_connection_service_name` (String) The service name to set up private connectivity
+- `public_access_host_url` (String) The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
 - `ttl` (Number) Number of seconds before the credentials expire
 - `username` (String) The database user name
 - `with_replication` (Boolean) Whether the role has the REPLICATION attribute

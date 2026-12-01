@@ -210,8 +210,10 @@ type CreateNekiRoleResponseBody struct {
 	AccessHostURL string `json:"access_host_url"`
 	// The database connection string for private connections
 	PrivateAccessHostURL string `json:"private_access_host_url"`
+	// The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
+	PublicAccessHostURL *string `json:"public_access_host_url"`
 	// The service name to set up private connectivity
-	PrivateConnectionServiceName string `json:"private_connection_service_name"`
+	PrivateConnectionServiceName *string `json:"private_connection_service_name"`
 	// The database user name
 	Username string `json:"username"`
 	// The plaintext password, available only after create
@@ -256,9 +258,16 @@ func (c *CreateNekiRoleResponseBody) GetPrivateAccessHostURL() string {
 	return c.PrivateAccessHostURL
 }
 
-func (c *CreateNekiRoleResponseBody) GetPrivateConnectionServiceName() string {
+func (c *CreateNekiRoleResponseBody) GetPublicAccessHostURL() *string {
 	if c == nil {
-		return ""
+		return nil
+	}
+	return c.PublicAccessHostURL
+}
+
+func (c *CreateNekiRoleResponseBody) GetPrivateConnectionServiceName() *string {
+	if c == nil {
+		return nil
 	}
 	return c.PrivateConnectionServiceName
 }

@@ -86,6 +86,10 @@ func (r *NekiRolesDataSource) Schema(ctx context.Context, req datasource.SchemaR
 							Computed:    true,
 							Description: `The service name to set up private connectivity`,
 						},
+						"public_access_host_url": schema.StringAttribute{
+							Computed:    true,
+							Description: `The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.`,
+						},
 						"ttl": schema.Int64Attribute{
 							Computed:    true,
 							Description: `Number of seconds before the credentials expire`,

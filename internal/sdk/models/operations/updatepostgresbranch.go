@@ -115,6 +115,60 @@ func (u *UpdatePostgresBranchActor) GetID() string {
 	return u.ID
 }
 
+// UpdatePostgresBranchTenancy - Whether the region is shared, or private to the organization (single or managed)
+type UpdatePostgresBranchTenancy string
+
+const (
+	UpdatePostgresBranchTenancyShared  UpdatePostgresBranchTenancy = "shared"
+	UpdatePostgresBranchTenancySingle  UpdatePostgresBranchTenancy = "single"
+	UpdatePostgresBranchTenancyManaged UpdatePostgresBranchTenancy = "managed"
+)
+
+func (e UpdatePostgresBranchTenancy) ToPointer() *UpdatePostgresBranchTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdatePostgresBranchTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type UpdatePostgresBranchAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (u *UpdatePostgresBranchAvailabilityZone) GetName() string {
+	if u == nil {
+		return ""
+	}
+	return u.Name
+}
+
+func (u *UpdatePostgresBranchAvailabilityZone) GetID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ID
+}
+
+func (u *UpdatePostgresBranchAvailabilityZone) GetDefault() bool {
+	if u == nil {
+		return false
+	}
+	return u.Default
+}
+
 type UpdatePostgresBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -124,6 +178,22 @@ type UpdatePostgresBranchRegionData struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy UpdatePostgresBranchTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                                  `json:"available,omitzero"`
+	AvailabilityZones []UpdatePostgresBranchAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (u UpdatePostgresBranchRegionData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdatePostgresBranchRegionData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (u *UpdatePostgresBranchRegionData) GetID() string {
@@ -152,6 +222,27 @@ func (u *UpdatePostgresBranchRegionData) GetNekiSupported() bool {
 		return false
 	}
 	return u.NekiSupported
+}
+
+func (u *UpdatePostgresBranchRegionData) GetTenancy() UpdatePostgresBranchTenancy {
+	if u == nil {
+		return UpdatePostgresBranchTenancy("")
+	}
+	return u.Tenancy
+}
+
+func (u *UpdatePostgresBranchRegionData) GetAvailable() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Available
+}
+
+func (u *UpdatePostgresBranchRegionData) GetAvailabilityZones() []UpdatePostgresBranchAvailabilityZone {
+	if u == nil {
+		return nil
+	}
+	return u.AvailabilityZones
 }
 
 // UpdatePostgresBranchResponseBody - Returns the updated branch

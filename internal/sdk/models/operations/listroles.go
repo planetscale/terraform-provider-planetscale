@@ -273,8 +273,10 @@ type ListRolesData struct {
 	AccessHostURL string `json:"access_host_url"`
 	// The database connection string for private connections
 	PrivateAccessHostURL string `json:"private_access_host_url"`
+	// The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
+	PublicAccessHostURL *string `json:"public_access_host_url"`
 	// The service name to set up private connectivity
-	PrivateConnectionServiceName string `json:"private_connection_service_name"`
+	PrivateConnectionServiceName *string `json:"private_connection_service_name"`
 	// The database user name
 	Username string `json:"username"`
 	// The base username without branch routing suffix
@@ -342,9 +344,16 @@ func (l *ListRolesData) GetPrivateAccessHostURL() string {
 	return l.PrivateAccessHostURL
 }
 
-func (l *ListRolesData) GetPrivateConnectionServiceName() string {
+func (l *ListRolesData) GetPublicAccessHostURL() *string {
 	if l == nil {
-		return ""
+		return nil
+	}
+	return l.PublicAccessHostURL
+}
+
+func (l *ListRolesData) GetPrivateConnectionServiceName() *string {
+	if l == nil {
+		return nil
 	}
 	return l.PrivateConnectionServiceName
 }

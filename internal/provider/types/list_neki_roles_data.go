@@ -14,6 +14,7 @@ type ListNekiRolesData struct {
 	Name                         types.String   `tfsdk:"name"`
 	PrivateAccessHostURL         types.String   `tfsdk:"private_access_host_url"`
 	PrivateConnectionServiceName types.String   `tfsdk:"private_connection_service_name"`
+	PublicAccessHostURL          types.String   `tfsdk:"public_access_host_url"`
 	TTL                          types.Int64    `tfsdk:"ttl"`
 	Username                     types.String   `tfsdk:"username"`
 	WithReplication              types.Bool     `tfsdk:"with_replication"`

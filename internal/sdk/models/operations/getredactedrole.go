@@ -218,8 +218,10 @@ type GetRedactedRoleResponseBody struct {
 	AccessHostURL string `json:"access_host_url"`
 	// The database connection string for private connections
 	PrivateAccessHostURL string `json:"private_access_host_url"`
+	// The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
+	PublicAccessHostURL *string `json:"public_access_host_url"`
 	// The service name to set up private connectivity
-	PrivateConnectionServiceName string `json:"private_connection_service_name"`
+	PrivateConnectionServiceName *string `json:"private_connection_service_name"`
 	// The database user name
 	Username string `json:"username"`
 	// The base username without branch routing suffix
@@ -285,9 +287,16 @@ func (g *GetRedactedRoleResponseBody) GetPrivateAccessHostURL() string {
 	return g.PrivateAccessHostURL
 }
 
-func (g *GetRedactedRoleResponseBody) GetPrivateConnectionServiceName() string {
+func (g *GetRedactedRoleResponseBody) GetPublicAccessHostURL() *string {
 	if g == nil {
-		return ""
+		return nil
+	}
+	return g.PublicAccessHostURL
+}
+
+func (g *GetRedactedRoleResponseBody) GetPrivateConnectionServiceName() *string {
+	if g == nil {
+		return nil
 	}
 	return g.PrivateConnectionServiceName
 }

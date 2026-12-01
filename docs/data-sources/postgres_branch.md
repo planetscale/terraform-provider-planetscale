@@ -59,9 +59,22 @@ Read-Only:
 
 Read-Only:
 
+- `availability_zones` (Attributes List) (see [below for nested schema](#nestedatt--region_data--availability_zones))
+- `available` (Boolean) Whether new databases can be created in the region
 - `id` (String) The ID of the region
 - `mysql_supported` (Boolean) Whether the region supports MySQL/Vitess databases
 - `postgresql_supported` (Boolean) Whether the region supports PostgreSQL databases
+- `tenancy` (String) Whether the region is shared, or private to the organization (single or managed)
+
+<a id="nestedatt--region_data--availability_zones"></a>
+### Nested Schema for `region_data.availability_zones`
+
+Read-Only:
+
+- `default` (Boolean) Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+- `id` (String) Provider availability zone ID when available (e.g. AWS use1-az1).
+- `name` (String) Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+
 
 
 <a id="nestedatt--storage"></a>

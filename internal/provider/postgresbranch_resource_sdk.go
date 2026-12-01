@@ -45,9 +45,26 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsCreatePostgresBranchR
 		r.ParentBranch = types.StringPointerValue(resp.ParentBranch)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetPostgresBranchRegionData{}
+		if resp.RegionData.AvailabilityZones != nil {
+			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresBranchAvailabilityZone{}
+
+			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
+				var availabilityZones tfTypes.GetPostgresBranchAvailabilityZone
+
+				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
+				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
+				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
+
+				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
+			}
+		} else {
+			r.RegionData.AvailabilityZones = nil
+		}
+		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.ID = types.StringValue(resp.RegionData.ID)
 		r.RegionData.MysqlSupported = types.BoolValue(resp.RegionData.MysqlSupported)
 		r.RegionData.PostgresqlSupported = types.BoolValue(resp.RegionData.PostgresqlSupported)
+		r.RegionData.Tenancy = types.StringValue(string(resp.RegionData.Tenancy))
 		r.State = types.StringValue(string(resp.State))
 		r.URL = types.StringValue(resp.URL)
 	}
@@ -99,9 +116,26 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsGetPostgresBranchResp
 		r.Ready = types.BoolValue(resp.Ready)
 		r.Region = types.StringValue(resp.Region)
 		r.RegionData = &tfTypes.GetPostgresBranchRegionData{}
+		if resp.RegionData.AvailabilityZones != nil {
+			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresBranchAvailabilityZone{}
+
+			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
+				var availabilityZones tfTypes.GetPostgresBranchAvailabilityZone
+
+				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
+				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
+				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
+
+				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
+			}
+		} else {
+			r.RegionData.AvailabilityZones = nil
+		}
+		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.ID = types.StringValue(resp.RegionData.ID)
 		r.RegionData.MysqlSupported = types.BoolValue(resp.RegionData.MysqlSupported)
 		r.RegionData.PostgresqlSupported = types.BoolValue(resp.RegionData.PostgresqlSupported)
+		r.RegionData.Tenancy = types.StringValue(string(resp.RegionData.Tenancy))
 		r.Replicas = types.Int64PointerValue(resp.Replicas)
 		r.State = types.StringValue(string(resp.State))
 		if resp.Storage == nil {
@@ -138,9 +172,26 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsUpdatePostgresBranchR
 		r.ParentBranch = types.StringPointerValue(resp.ParentBranch)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetPostgresBranchRegionData{}
+		if resp.RegionData.AvailabilityZones != nil {
+			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresBranchAvailabilityZone{}
+
+			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
+				var availabilityZones tfTypes.GetPostgresBranchAvailabilityZone
+
+				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
+				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
+				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
+
+				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
+			}
+		} else {
+			r.RegionData.AvailabilityZones = nil
+		}
+		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.ID = types.StringValue(resp.RegionData.ID)
 		r.RegionData.MysqlSupported = types.BoolValue(resp.RegionData.MysqlSupported)
 		r.RegionData.PostgresqlSupported = types.BoolValue(resp.RegionData.PostgresqlSupported)
+		r.RegionData.Tenancy = types.StringValue(string(resp.RegionData.Tenancy))
 		r.State = types.StringValue(string(resp.State))
 		r.URL = types.StringValue(resp.URL)
 	}

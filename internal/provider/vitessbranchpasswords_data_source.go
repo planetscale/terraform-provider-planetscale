@@ -149,7 +149,7 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 						},
 						"last_used_at": schema.StringAttribute{
 							Computed:    true,
-							Description: `When the password was last used to execute a query`,
+							Description: `When the password last connected`,
 						},
 						"name": schema.StringAttribute{
 							Computed:    true,
@@ -162,6 +162,29 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 						"region": schema.SingleNestedAttribute{
 							Computed: true,
 							Attributes: map[string]schema.Attribute{
+								"availability_zones": schema.ListNestedAttribute{
+									Computed: true,
+									NestedObject: schema.NestedAttributeObject{
+										Attributes: map[string]schema.Attribute{
+											"default": schema.BoolAttribute{
+												Computed:    true,
+												Description: `Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)`,
+											},
+											"id": schema.StringAttribute{
+												Computed:    true,
+												Description: `Provider availability zone ID when available (e.g. AWS use1-az1).`,
+											},
+											"name": schema.StringAttribute{
+												Computed:    true,
+												Description: `Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)`,
+											},
+										},
+									},
+								},
+								"available": schema.BoolAttribute{
+									Computed:    true,
+									Description: `Whether new databases can be created in the region`,
+								},
 								"current_default": schema.BoolAttribute{
 									Computed:    true,
 									Description: `True if the region is the default for new branch creation`,
@@ -202,6 +225,10 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 								"slug": schema.StringAttribute{
 									Computed:    true,
 									Description: `The slug of the region`,
+								},
+								"tenancy": schema.StringAttribute{
+									Computed:    true,
+									Description: `Whether the region is shared, or private to the organization (single or managed)`,
 								},
 							},
 						},

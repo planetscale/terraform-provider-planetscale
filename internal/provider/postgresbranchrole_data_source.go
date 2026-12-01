@@ -50,6 +50,7 @@ type PostgresBranchRoleDataSourceModel struct {
 	Organization                 types.String                        `tfsdk:"organization"`
 	PrivateAccessHostURL         types.String                        `tfsdk:"private_access_host_url"`
 	PrivateConnectionServiceName types.String                        `tfsdk:"private_connection_service_name"`
+	PublicAccessHostURL          types.String                        `tfsdk:"public_access_host_url"`
 	QuerySafetySettings          *tfTypes.GetRoleQuerySafetySettings `tfsdk:"query_safety_settings"`
 	TTL                          types.Int64                         `tfsdk:"ttl"`
 	UpdatedAt                    types.String                        `tfsdk:"updated_at"`
@@ -178,6 +179,10 @@ func (r *PostgresBranchRoleDataSource) Schema(ctx context.Context, req datasourc
 			"private_connection_service_name": schema.StringAttribute{
 				Computed:    true,
 				Description: `The service name to set up private connectivity`,
+			},
+			"public_access_host_url": schema.StringAttribute{
+				Computed:    true,
+				Description: `The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.`,
 			},
 			"query_safety_settings": schema.SingleNestedAttribute{
 				Computed: true,

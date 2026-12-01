@@ -258,6 +258,60 @@ func (c *CreatePostgresBranchActor) GetID() string {
 	return c.ID
 }
 
+// CreatePostgresBranchTenancy - Whether the region is shared, or private to the organization (single or managed)
+type CreatePostgresBranchTenancy string
+
+const (
+	CreatePostgresBranchTenancyShared  CreatePostgresBranchTenancy = "shared"
+	CreatePostgresBranchTenancySingle  CreatePostgresBranchTenancy = "single"
+	CreatePostgresBranchTenancyManaged CreatePostgresBranchTenancy = "managed"
+)
+
+func (e CreatePostgresBranchTenancy) ToPointer() *CreatePostgresBranchTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePostgresBranchTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type CreatePostgresBranchAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (c *CreatePostgresBranchAvailabilityZone) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreatePostgresBranchAvailabilityZone) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *CreatePostgresBranchAvailabilityZone) GetDefault() bool {
+	if c == nil {
+		return false
+	}
+	return c.Default
+}
+
 type CreatePostgresBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -267,6 +321,22 @@ type CreatePostgresBranchRegionData struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy CreatePostgresBranchTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                                  `json:"available,omitzero"`
+	AvailabilityZones []CreatePostgresBranchAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (c CreatePostgresBranchRegionData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreatePostgresBranchRegionData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *CreatePostgresBranchRegionData) GetID() string {
@@ -295,6 +365,27 @@ func (c *CreatePostgresBranchRegionData) GetNekiSupported() bool {
 		return false
 	}
 	return c.NekiSupported
+}
+
+func (c *CreatePostgresBranchRegionData) GetTenancy() CreatePostgresBranchTenancy {
+	if c == nil {
+		return CreatePostgresBranchTenancy("")
+	}
+	return c.Tenancy
+}
+
+func (c *CreatePostgresBranchRegionData) GetAvailable() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Available
+}
+
+func (c *CreatePostgresBranchRegionData) GetAvailabilityZones() []CreatePostgresBranchAvailabilityZone {
+	if c == nil {
+		return nil
+	}
+	return c.AvailabilityZones
 }
 
 // CreatePostgresBranchResponseBody - Returns the created branch

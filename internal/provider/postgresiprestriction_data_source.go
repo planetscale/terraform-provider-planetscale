@@ -62,7 +62,7 @@ func (r *PostgresIPRestrictionDataSource) Schema(ctx context.Context, req dataso
 			"cidrs": schema.ListAttribute{
 				Computed:    true,
 				ElementType: types.StringType,
-				Description: `List of CIDR ranges`,
+				Description: `List of IPv4 CIDR ranges (maximum 1500 entries)`,
 			},
 			"database": schema.StringAttribute{
 				Required:    true,

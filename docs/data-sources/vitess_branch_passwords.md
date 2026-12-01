@@ -61,7 +61,7 @@ Read-Only:
 - `expired` (Boolean) True if the credentials are expired
 - `expires_at` (String) When the password will expire
 - `id` (String) The ID for the password
-- `last_used_at` (String) When the password was last used to execute a query
+- `last_used_at` (String) When the password last connected
 - `name` (String) The display name for the password
 - `plain_text` (String) The plaintext password. Null except in the response from the create endpoint.
 - `region` (Attributes) (see [below for nested schema](#nestedatt--data--region))
@@ -98,6 +98,8 @@ Read-Only:
 
 Read-Only:
 
+- `availability_zones` (Attributes List) (see [below for nested schema](#nestedatt--data--region--availability_zones))
+- `available` (Boolean) Whether new databases can be created in the region
 - `current_default` (Boolean) True if the region is the default for new branch creation
 - `display_name` (String) Name of the region
 - `enabled` (Boolean) Whether or not the region is currently active
@@ -108,3 +110,13 @@ Read-Only:
 - `provider` (String) Provider for the region (ex. AWS)
 - `public_ip_addresses` (List of String) Public IP addresses for the region
 - `slug` (String) The slug of the region
+- `tenancy` (String) Whether the region is shared, or private to the organization (single or managed)
+
+<a id="nestedatt--data--region--availability_zones"></a>
+### Nested Schema for `data.region.availability_zones`
+
+Read-Only:
+
+- `default` (Boolean) Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+- `id` (String) Provider availability zone ID when available (e.g. AWS use1-az1).
+- `name` (String) Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
