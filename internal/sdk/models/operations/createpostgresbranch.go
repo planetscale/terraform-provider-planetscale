@@ -85,7 +85,7 @@ type CreatePostgresBranchRequestBody struct {
 	// The kind of database. Always postgresql for planetscale_postgres_branch.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	kind *CreatePostgresBranchKind `const:"postgresql" json:"kind"`
-	// Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when this resource creates the database. For an existing database it must match the database's key. Can't be changed after creation.
+	// Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when this resource creates the database. For an existing database it must match the database's key. Can't be changed after creation. Keep it in the configuration: if this is the database's only branch and the resource is replaced, the new database only gets the key that is configured.
 	EncryptionKeyID *string `json:"encryption_key_id,omitzero"`
 	// The number of replicas. 0 is a single-node branch with no replicas. 2-8 is HA. If omitted, the cluster size default is used.
 	Replicas *int64 `json:"replicas,omitzero"`
