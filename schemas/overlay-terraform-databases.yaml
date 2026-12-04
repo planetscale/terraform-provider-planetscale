@@ -76,3 +76,7 @@ actions:
   - target: $.paths["/organizations/{organization}/databases"].get.responses["200"].content["application/json"].schema.properties.data.items.properties.region.properties.neki_supported
     update:
       x-speakeasy-terraform-ignore: true
+
+  - target: $.paths["/organizations/{organization}/databases"].get.responses["200"].content["application/json"].schema.properties.data.items.properties.encryption_key_id
+    description: Leave encryption_key_id out until postgres_branch supports it.
+    remove: true

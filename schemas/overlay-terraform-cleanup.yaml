@@ -7,8 +7,3 @@ actions:
   # https://www.speakeasy.com/docs/terraform/guides/remove-nontf-endpoints
   - target: $.paths.*.*[?(!@.x-speakeasy-entity-operation && @.operationId)]
     remove: true
-  - target: $..properties.encryption_key_id
-    description: >-
-      Remove encryption_key_id until changing it can be refused instead of
-      replacing the branch, which would delete the database's only branch.
-    remove: true
