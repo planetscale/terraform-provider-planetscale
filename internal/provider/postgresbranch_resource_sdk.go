@@ -45,21 +45,6 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsCreatePostgresBranchR
 		r.ParentBranch = types.StringPointerValue(resp.ParentBranch)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetPostgresBranchRegionData{}
-		if resp.RegionData.AvailabilityZones != nil {
-			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresBranchAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
-				var availabilityZones tfTypes.GetPostgresBranchAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.RegionData.AvailabilityZones = nil
-		}
 		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.ID = types.StringValue(resp.RegionData.ID)
 		r.RegionData.MysqlSupported = types.BoolValue(resp.RegionData.MysqlSupported)
@@ -116,21 +101,6 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsGetPostgresBranchResp
 		r.Ready = types.BoolValue(resp.Ready)
 		r.Region = types.StringValue(resp.Region)
 		r.RegionData = &tfTypes.GetPostgresBranchRegionData{}
-		if resp.RegionData.AvailabilityZones != nil {
-			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresBranchAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
-				var availabilityZones tfTypes.GetPostgresBranchAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.RegionData.AvailabilityZones = nil
-		}
 		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.ID = types.StringValue(resp.RegionData.ID)
 		r.RegionData.MysqlSupported = types.BoolValue(resp.RegionData.MysqlSupported)
@@ -172,21 +142,6 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsUpdatePostgresBranchR
 		r.ParentBranch = types.StringPointerValue(resp.ParentBranch)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetPostgresBranchRegionData{}
-		if resp.RegionData.AvailabilityZones != nil {
-			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresBranchAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
-				var availabilityZones tfTypes.GetPostgresBranchAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.RegionData.AvailabilityZones = nil
-		}
 		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.ID = types.StringValue(resp.RegionData.ID)
 		r.RegionData.MysqlSupported = types.BoolValue(resp.RegionData.MysqlSupported)

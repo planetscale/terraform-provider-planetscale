@@ -37,21 +37,6 @@ func (r *DatabasePostgresDataSourceModel) RefreshFromOperationsGetPostgresDataba
 		r.ProductionBranchesCount = types.Int64Value(resp.ProductionBranchesCount)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetPostgresDatabaseRegionData{}
-		if resp.RegionData.AvailabilityZones != nil {
-			r.RegionData.AvailabilityZones = []tfTypes.GetPostgresDatabaseAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
-				var availabilityZones tfTypes.GetPostgresDatabaseAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.RegionData.AvailabilityZones = nil
-		}
 		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.CurrentDefault = types.BoolValue(resp.RegionData.CurrentDefault)
 		r.RegionData.DisplayName = types.StringValue(resp.RegionData.DisplayName)

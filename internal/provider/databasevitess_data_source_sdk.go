@@ -42,21 +42,6 @@ func (r *DatabaseVitessDataSourceModel) RefreshFromOperationsGetVitessDatabaseRe
 		r.ProductionBranchesCount = types.Int64Value(resp.ProductionBranchesCount)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetVitessDatabaseRegionData{}
-		if resp.RegionData.AvailabilityZones != nil {
-			r.RegionData.AvailabilityZones = []tfTypes.GetVitessDatabaseAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.RegionData.AvailabilityZones {
-				var availabilityZones tfTypes.GetVitessDatabaseAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.RegionData.AvailabilityZones = append(r.RegionData.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.RegionData.AvailabilityZones = nil
-		}
 		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.CurrentDefault = types.BoolValue(resp.RegionData.CurrentDefault)
 		r.RegionData.DisplayName = types.StringValue(resp.RegionData.DisplayName)

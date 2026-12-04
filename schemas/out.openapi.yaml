@@ -570,6 +570,7 @@ paths:
                                   - id
                                   - default
                               nullable: true
+                              x-speakeasy-terraform-ignore: true
                           required:
                             - id
                             - provider
@@ -5739,6 +5740,7 @@ paths:
                                   - id
                                   - default
                               nullable: true
+                              x-speakeasy-terraform-ignore: true
                           required:
                             - id
                             - provider
@@ -6076,6 +6078,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -6370,6 +6373,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -6679,6 +6683,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -10435,6 +10440,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -10634,6 +10640,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -10908,6 +10915,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -11246,6 +11254,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -11480,6 +11489,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -11739,6 +11749,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -12561,6 +12572,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -12875,6 +12887,7 @@ paths:
                             - id
                             - default
                         nullable: true
+                        x-speakeasy-terraform-ignore: true
                     required:
                       - id
                       - provider
@@ -21259,6 +21272,11 @@ components:
                 type: string
                 description: The name of the parent branch from which the branch was created
                 nullable: true
+              encryption_key_id:
+                type: string
+                description: "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+                x-experimental: true
+                nullable: true
               vtgate_options:
                 type: object
                 additionalProperties: true
@@ -21565,6 +21583,11 @@ components:
         parent_branch:
           type: string
           description: The name of the parent branch from which the branch was created
+          nullable: true
+        encryption_key_id:
+          type: string
+          description: "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+          x-experimental: true
           nullable: true
         vtgate_options:
           type: object
@@ -24776,6 +24799,11 @@ components:
             - postgresql
             - neki
           description: The kind of database
+        encryption_key_id:
+          type: string
+          description: "Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+          x-experimental: true
+          nullable: true
       required:
         - id
         - url
@@ -25076,6 +25104,11 @@ components:
                   - postgresql
                   - neki
                 description: The kind of database
+              encryption_key_id:
+                type: string
+                description: "Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+                x-experimental: true
+                nullable: true
             required:
               - id
               - url

@@ -52,21 +52,6 @@ func (r *VitessBranchPasswordResourceModel) RefreshFromOperationsCreatePasswordR
 		r.Name = types.StringValue(resp.Name)
 		r.PlainText = types.StringValue(resp.PlainText)
 		r.Region = &tfTypes.GetPasswordRegion{}
-		if resp.Region.AvailabilityZones != nil {
-			r.Region.AvailabilityZones = []tfTypes.GetPasswordAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.Region.AvailabilityZones {
-				var availabilityZones tfTypes.GetPasswordAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.Region.AvailabilityZones = append(r.Region.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.Region.AvailabilityZones = nil
-		}
 		r.Region.Available = types.BoolPointerValue(resp.Region.Available)
 		r.Region.CurrentDefault = types.BoolValue(resp.Region.CurrentDefault)
 		r.Region.DisplayName = types.StringValue(resp.Region.DisplayName)
@@ -133,21 +118,6 @@ func (r *VitessBranchPasswordResourceModel) RefreshFromOperationsGetPasswordResp
 		r.LastUsedAt = types.StringPointerValue(resp.LastUsedAt)
 		r.Name = types.StringValue(resp.Name)
 		r.Region = &tfTypes.GetPasswordRegion{}
-		if resp.Region.AvailabilityZones != nil {
-			r.Region.AvailabilityZones = []tfTypes.GetPasswordAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.Region.AvailabilityZones {
-				var availabilityZones tfTypes.GetPasswordAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.Region.AvailabilityZones = append(r.Region.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.Region.AvailabilityZones = nil
-		}
 		r.Region.Available = types.BoolPointerValue(resp.Region.Available)
 		r.Region.CurrentDefault = types.BoolValue(resp.Region.CurrentDefault)
 		r.Region.DisplayName = types.StringValue(resp.Region.DisplayName)
@@ -214,21 +184,6 @@ func (r *VitessBranchPasswordResourceModel) RefreshFromOperationsUpdatePasswordR
 		r.LastUsedAt = types.StringPointerValue(resp.LastUsedAt)
 		r.Name = types.StringValue(resp.Name)
 		r.Region = &tfTypes.GetPasswordRegion{}
-		if resp.Region.AvailabilityZones != nil {
-			r.Region.AvailabilityZones = []tfTypes.GetPasswordAvailabilityZone{}
-
-			for _, availabilityZonesItem := range resp.Region.AvailabilityZones {
-				var availabilityZones tfTypes.GetPasswordAvailabilityZone
-
-				availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-				availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-				availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-				r.Region.AvailabilityZones = append(r.Region.AvailabilityZones, availabilityZones)
-			}
-		} else {
-			r.Region.AvailabilityZones = nil
-		}
 		r.Region.Available = types.BoolPointerValue(resp.Region.Available)
 		r.Region.CurrentDefault = types.BoolValue(resp.Region.CurrentDefault)
 		r.Region.DisplayName = types.StringValue(resp.Region.DisplayName)

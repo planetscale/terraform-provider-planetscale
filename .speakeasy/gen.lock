@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 156e2223-c8d0-4591-922d-3e4c474de609
 management:
-  docChecksum: 5a16576d7c51e02b442890eadf1d8213
+  docChecksum: 9d87d02dda1ee49003f8c3a6d141806a
   docVersion: v1
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
@@ -419,7 +419,6 @@ trackedFiles:
   internal/provider/types/get_password_actor.go:
     id: 34086949be0f
     pristine_git_object: 09f2e6106da7aaf78681c662708280a334e0ae77
-  internal/provider/types/get_password_availability_zone.go: {}
   internal/provider/types/get_password_database_branch.go:
     id: efc5fa64a201
     pristine_git_object: fb5f50990b5e07d8a6ba55b21b86820658711cfd
@@ -430,7 +429,6 @@ trackedFiles:
   internal/provider/types/get_postgres_branch_actor.go:
     id: 1e422d9ac7a3
     pristine_git_object: 392129986a40f804c18a5fc7ad636d27a17abcb4
-  internal/provider/types/get_postgres_branch_availability_zone.go: {}
   internal/provider/types/get_postgres_branch_backup_actor.go: {}
   internal/provider/types/get_postgres_branch_backup_backup_policy.go: {}
   internal/provider/types/get_postgres_branch_backup_database_branch.go: {}
@@ -438,7 +436,6 @@ trackedFiles:
     id: 9ca03d131b98
     pristine_git_object: a0a26641b386b0da4fef7870e5683938c018a259
   internal/provider/types/get_postgres_branch_storage.go: {}
-  internal/provider/types/get_postgres_database_availability_zone.go: {}
   internal/provider/types/get_postgres_database_region_data.go:
     id: 451d432258bc
     pristine_git_object: c318e8b2809bd06310dbdc58abe9b6fe7c078cf4
@@ -455,14 +452,12 @@ trackedFiles:
   internal/provider/types/get_vitess_branch_actor.go:
     id: 91fa249c3825
     pristine_git_object: 102cd49547cf1f38f0d184f56aa4dbb2a12b700c
-  internal/provider/types/get_vitess_branch_availability_zone.go: {}
   internal/provider/types/get_vitess_branch_backup_actor.go: {}
   internal/provider/types/get_vitess_branch_backup_backup_policy.go: {}
   internal/provider/types/get_vitess_branch_backup_database_branch.go: {}
   internal/provider/types/get_vitess_branch_region_data.go:
     id: 4f7883e85892
     pristine_git_object: 752fc944bb7af5121c30ca316b249815394d1903
-  internal/provider/types/get_vitess_database_availability_zone.go: {}
   internal/provider/types/get_vitess_database_region_data.go:
     id: ce859410bbec
     pristine_git_object: 2e2fec5fe8f8eaf8802a5b6119fa9b7e2f1472f0
@@ -470,7 +465,6 @@ trackedFiles:
   internal/provider/types/list_bouncers_data.go: {}
   internal/provider/types/list_database_postgres_cidrs_actor.go: {}
   internal/provider/types/list_database_postgres_cidrs_data.go: {}
-  internal/provider/types/list_databases_availability_zone.go: {}
   internal/provider/types/list_databases_data.go:
     id: 3e22778bc2ef
     pristine_git_object: 0da917340d6876896e0c61d1d082c8f9190e4cf8
@@ -493,7 +487,6 @@ trackedFiles:
   internal/provider/types/list_passwords_actor.go:
     id: 969a83cfe2fe
     pristine_git_object: d51da04148256253d2af8064619c11a480311a85
-  internal/provider/types/list_passwords_availability_zone.go: {}
   internal/provider/types/list_passwords_data.go:
     id: 333d8345da0e
     pristine_git_object: fa5295a98344b2cb46949ede00acdf6ed89317cd

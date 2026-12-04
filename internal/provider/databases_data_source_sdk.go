@@ -50,23 +50,6 @@ func (r *DatabasesDataSourceModel) RefreshFromOperationsListDatabasesResponseBod
 			data.ProductionBranchesCount = types.Int64Value(dataItem.ProductionBranchesCount)
 			data.Ready = types.BoolValue(dataItem.Ready)
 			data.Region = &tfTypes.ListDatabasesRegion{}
-			if dataItem.Region.AvailabilityZones != nil {
-				if data.Region.AvailabilityZones == nil {
-					data.Region.AvailabilityZones = []tfTypes.ListDatabasesAvailabilityZone{}
-				}
-
-				for _, availabilityZonesItem := range dataItem.Region.AvailabilityZones {
-					var availabilityZones tfTypes.ListDatabasesAvailabilityZone
-
-					availabilityZones.Default = types.BoolValue(availabilityZonesItem.Default)
-					availabilityZones.ID = types.StringPointerValue(availabilityZonesItem.ID)
-					availabilityZones.Name = types.StringValue(availabilityZonesItem.Name)
-
-					data.Region.AvailabilityZones = append(data.Region.AvailabilityZones, availabilityZones)
-				}
-			} else {
-				data.Region.AvailabilityZones = nil
-			}
 			data.Region.Available = types.BoolPointerValue(dataItem.Region.Available)
 			data.Region.CurrentDefault = types.BoolValue(dataItem.Region.CurrentDefault)
 			data.Region.DisplayName = types.StringValue(dataItem.Region.DisplayName)

@@ -7,17 +7,16 @@ import (
 )
 
 type GetVitessDatabaseRegionData struct {
-	AvailabilityZones   []GetVitessDatabaseAvailabilityZone `tfsdk:"availability_zones"`
-	Available           types.Bool                          `tfsdk:"available"`
-	CurrentDefault      types.Bool                          `tfsdk:"current_default"`
-	DisplayName         types.String                        `tfsdk:"display_name"`
-	Enabled             types.Bool                          `tfsdk:"enabled"`
-	ID                  types.String                        `tfsdk:"id"`
-	Location            types.String                        `tfsdk:"location"`
-	MysqlSupported      types.Bool                          `tfsdk:"mysql_supported"`
-	PostgresqlSupported types.Bool                          `tfsdk:"postgresql_supported"`
-	Provider            types.String                        `tfsdk:"provider"`
-	PublicIPAddresses   []types.String                      `tfsdk:"public_ip_addresses"`
-	Slug                types.String                        `tfsdk:"slug"`
-	Tenancy             types.String                        `tfsdk:"tenancy"`
+	Available           types.Bool     `tfsdk:"available"`
+	CurrentDefault      types.Bool     `tfsdk:"current_default"`
+	DisplayName         types.String   `tfsdk:"display_name"`
+	Enabled             types.Bool     `tfsdk:"enabled"`
+	ID                  types.String   `tfsdk:"id"`
+	Location            types.String   `tfsdk:"location"`
+	MysqlSupported      types.Bool     `tfsdk:"mysql_supported"`
+	PostgresqlSupported types.Bool     `tfsdk:"postgresql_supported"`
+	Provider            types.String   `tfsdk:"provider"`
+	PublicIPAddresses   []types.String `tfsdk:"public_ip_addresses"`
+	Slug                types.String   `tfsdk:"slug"`
+	Tenancy             types.String   `tfsdk:"tenancy"`
 }
