@@ -267,6 +267,8 @@ type UpdatePostgresBranchResponseBody struct {
 	RegionData UpdatePostgresBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`
+	// Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)
+	EncryptionKeyID *string `json:"encryption_key_id,omitzero"`
 }
 
 func (u *UpdatePostgresBranchResponseBody) GetID() string {
@@ -344,6 +346,13 @@ func (u *UpdatePostgresBranchResponseBody) GetParentBranch() *string {
 		return nil
 	}
 	return u.ParentBranch
+}
+
+func (u *UpdatePostgresBranchResponseBody) GetEncryptionKeyID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.EncryptionKeyID
 }
 
 type UpdatePostgresBranchResponse struct {

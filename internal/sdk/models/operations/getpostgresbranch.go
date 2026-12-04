@@ -276,6 +276,8 @@ type GetPostgresBranchResponseBody struct {
 	RegionData GetPostgresBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`
+	// Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)
+	EncryptionKeyID *string `json:"encryption_key_id,omitzero"`
 	// The region slug where the branch is hosted.
 	Region string `json:"region_slug"`
 	// The number of replicas. 0 is a single-node branch with no replicas. 2-8 is HA.
@@ -372,6 +374,13 @@ func (g *GetPostgresBranchResponseBody) GetParentBranch() *string {
 		return nil
 	}
 	return g.ParentBranch
+}
+
+func (g *GetPostgresBranchResponseBody) GetEncryptionKeyID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.EncryptionKeyID
 }
 
 func (g *GetPostgresBranchResponseBody) GetRegion() string {

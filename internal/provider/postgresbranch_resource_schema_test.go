@@ -7,8 +7,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	custom_stringplanmodifier "github.com/planetscale/terraform-provider-planetscale/internal/planmodifiers/stringplanmodifier"
 	"github.com/stretchr/testify/require"
 )
 
@@ -26,6 +28,24 @@ func TestPostgresBranchResource_ParametersPlanModifiers(t *testing.T) {
 	require.True(t, ok)
 
 	require.NotEmpty(t, parametersAttr.PlanModifiers)
+}
+
+func TestPostgresBranchResource_EncryptionKeyIDRejectsChangeWithoutReplacement(t *testing.T) {
+	t.Parallel()
+
+	r := NewPostgresBranchResource()
+	var schemaResp resource.SchemaResponse
+	r.Schema(context.Background(), resource.SchemaRequest{}, &schemaResp)
+
+	attr, ok := schemaResp.Schema.Attributes["encryption_key_id"]
+	require.True(t, ok)
+
+	keyAttr, ok := attr.(schema.StringAttribute)
+	require.True(t, ok)
+
+	require.True(t, keyAttr.Optional)
+	require.True(t, keyAttr.Computed)
+	require.Equal(t, []planmodifier.String{custom_stringplanmodifier.RejectChange()}, keyAttr.PlanModifiers)
 }
 
 func TestPostgresBranchResource_ClusterSizeValidation(t *testing.T) {

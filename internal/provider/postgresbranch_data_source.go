@@ -33,6 +33,7 @@ type PostgresBranchDataSourceModel struct {
 	ClusterSize       types.String                         `tfsdk:"cluster_size"`
 	Database          types.String                         `tfsdk:"database"`
 	DeletionProtected types.Bool                           `tfsdk:"deletion_protected"`
+	EncryptionKeyID   types.String                         `tfsdk:"encryption_key_id"`
 	HTMLURL           types.String                         `tfsdk:"html_url"`
 	ID                types.String                         `tfsdk:"id"`
 	Name              types.String                         `tfsdk:"name"`
@@ -79,6 +80,10 @@ func (r *PostgresBranchDataSource) Schema(ctx context.Context, req datasource.Sc
 			"deletion_protected": schema.BoolAttribute{
 				Computed:    true,
 				Description: `Whether deletion protection is enabled for the branch`,
+			},
+			"encryption_key_id": schema.StringAttribute{
+				Computed:    true,
+				Description: `Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)`,
 			},
 			"html_url": schema.StringAttribute{
 				Computed:    true,

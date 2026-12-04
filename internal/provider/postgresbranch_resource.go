@@ -16,6 +16,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	custom_mapplanmodifier "github.com/planetscale/terraform-provider-planetscale/internal/planmodifiers/mapplanmodifier"
+	custom_stringplanmodifier "github.com/planetscale/terraform-provider-planetscale/internal/planmodifiers/stringplanmodifier"
 	speakeasy_stringplanmodifier "github.com/planetscale/terraform-provider-planetscale/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/planetscale/terraform-provider-planetscale/internal/provider/types"
 	"github.com/planetscale/terraform-provider-planetscale/internal/sdk"
@@ -47,6 +48,7 @@ type PostgresBranchResourceModel struct {
 	Database           types.String                         `tfsdk:"database"`
 	DeleteDescendants  types.Bool                           `queryParam:"style=form,explode=true,name=delete_descendants" tfsdk:"delete_descendants"`
 	DeletionProtected  types.Bool                           `tfsdk:"deletion_protected"`
+	EncryptionKeyID    types.String                         `tfsdk:"encryption_key_id"`
 	HTMLURL            types.String                         `tfsdk:"html_url"`
 	ID                 types.String                         `tfsdk:"id"`
 	MajorVersion       types.String                         `tfsdk:"major_version"`
@@ -109,6 +111,14 @@ func (r *PostgresBranchResource) Schema(ctx context.Context, req resource.Schema
 				Computed:    true,
 				Optional:    true,
 				Description: `Whether deletion protection is enabled for the branch`,
+			},
+			"encryption_key_id": schema.StringAttribute{
+				Computed: true,
+				Optional: true,
+				PlanModifiers: []planmodifier.String{
+					custom_stringplanmodifier.RejectChange(),
+				},
+				Description: `Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when this resource creates the database. For an existing database it must match the database's key. Can't be changed after creation.`,
 			},
 			"html_url": schema.StringAttribute{
 				Computed:    true,
