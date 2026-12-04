@@ -38,7 +38,7 @@ func TestRejectChange(t *testing.T) {
 		state     types.String
 		config    types.String
 		wantPlan  types.String
-		wantError bool
+		wantError string
 	}{
 		{name: "create with a key", create: true, state: types.StringNull(), config: types.StringValue(keyA), wantPlan: types.StringValue(keyA)},
 		{name: "create without a key", create: true, state: types.StringNull(), config: types.StringNull(), wantPlan: types.StringUnknown()},
@@ -47,8 +47,8 @@ func TestRejectChange(t *testing.T) {
 		{name: "no key and none configured", state: types.StringNull(), config: types.StringNull(), wantPlan: types.StringNull()},
 		{name: "unknown config", state: types.StringValue(keyA), config: types.StringUnknown(), wantPlan: types.StringUnknown()},
 		{name: "destroy", destroy: true, state: types.StringValue(keyA), config: types.StringNull(), wantPlan: types.StringNull()},
-		{name: "key changed", state: types.StringValue(keyA), config: types.StringValue(keyB), wantError: true},
-		{name: "key added to existing resource", state: types.StringNull(), config: types.StringValue(keyA), wantError: true},
+		{name: "key changed", state: types.StringValue(keyA), config: types.StringValue(keyB), wantError: `encryption_key_id can only be set when the resource is created. Set it back to "` + keyA + `" or remove it from the configuration.`},
+		{name: "key added to existing resource", state: types.StringNull(), config: types.StringValue(keyA), wantError: "encryption_key_id can only be set when the resource is created. Remove it from the configuration."},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -70,8 +70,9 @@ func TestRejectChange(t *testing.T) {
 
 			RejectChange().PlanModifyString(context.Background(), req, resp)
 
-			if tt.wantError {
-				require.True(t, resp.Diagnostics.HasError())
+			if tt.wantError != "" {
+				require.Len(t, resp.Diagnostics, 1)
+				require.Equal(t, tt.wantError, resp.Diagnostics[0].Detail())
 				return
 			}
 			require.False(t, resp.Diagnostics.HasError())

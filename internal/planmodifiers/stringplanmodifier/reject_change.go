@@ -40,15 +40,14 @@ func (m StringRejectChangePlanModifier) PlanModifyString(_ context.Context, req 
 		return
 	}
 
-	current := "not set"
+	fix := "Remove it from the configuration."
 	if !req.StateValue.IsNull() && !req.StateValue.IsUnknown() {
-		current = fmt.Sprintf("%q", req.StateValue.ValueString())
+		fix = fmt.Sprintf("Set it back to %q or remove it from the configuration.", req.StateValue.ValueString())
 	}
 	resp.Diagnostics.AddAttributeError(
 		req.Path,
 		"Value can't be changed after creation",
-		fmt.Sprintf("%s can only be set when the resource is created. It is currently %s; "+
-			"set it back to that value or remove it from the configuration.", req.Path, current),
+		fmt.Sprintf("%s can only be set when the resource is created. %s", req.Path, fix),
 	)
 }
 

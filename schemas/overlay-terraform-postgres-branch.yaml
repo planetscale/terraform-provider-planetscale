@@ -356,8 +356,11 @@ actions:
     update:
       x-speakeasy-param-force-new: false
       x-speakeasy-plan-modifiers: RejectChange
+      pattern: '^arn:aws:kms:[a-z0-9-]+:\d{12}:key/mrk-[0-9a-f]{32}$'
       description: >-
         Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in
         the AWS account the database runs in. Used when this resource creates the
         database. For an existing database it must match the database's key. Can't
-        be changed after creation.
+        be changed after creation. Keep it in the configuration: if this is the
+        database's only branch and the resource is replaced, the new database
+        only gets the key that is configured.
