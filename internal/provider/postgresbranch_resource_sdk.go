@@ -39,6 +39,7 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsCreatePostgresBranchR
 		}
 		r.ClusterSize = types.StringValue(resp.ClusterSize)
 		r.DeletionProtected = types.BoolValue(resp.DeletionProtected)
+		r.EncryptionKeyID = types.StringPointerValue(resp.EncryptionKeyID)
 		r.HTMLURL = types.StringValue(resp.HTMLURL)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
@@ -80,6 +81,7 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsGetPostgresBranchResp
 		}
 		r.ClusterSize = types.StringValue(resp.ClusterSize)
 		r.DeletionProtected = types.BoolValue(resp.DeletionProtected)
+		r.EncryptionKeyID = types.StringPointerValue(resp.EncryptionKeyID)
 		r.HTMLURL = types.StringValue(resp.HTMLURL)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
@@ -136,6 +138,7 @@ func (r *PostgresBranchResourceModel) RefreshFromOperationsUpdatePostgresBranchR
 		}
 		r.ClusterSize = types.StringValue(resp.ClusterSize)
 		r.DeletionProtected = types.BoolValue(resp.DeletionProtected)
+		r.EncryptionKeyID = types.StringPointerValue(resp.EncryptionKeyID)
 		r.HTMLURL = types.StringValue(resp.HTMLURL)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
@@ -335,6 +338,12 @@ func (r *PostgresBranchResourceModel) ToOperationsCreatePostgresBranchRequestBod
 	} else {
 		majorVersion = nil
 	}
+	encryptionKeyID := new(string)
+	if !r.EncryptionKeyID.IsUnknown() && !r.EncryptionKeyID.IsNull() {
+		*encryptionKeyID = r.EncryptionKeyID.ValueString()
+	} else {
+		encryptionKeyID = nil
+	}
 	replicas := new(int64)
 	if !r.Replicas.IsUnknown() && !r.Replicas.IsNull() {
 		*replicas = r.Replicas.ValueInt64()
@@ -369,6 +378,7 @@ func (r *PostgresBranchResourceModel) ToOperationsCreatePostgresBranchRequestBod
 		RestorePoint:      restorePoint,
 		ClusterSize:       clusterSize,
 		MajorVersion:      majorVersion,
+		EncryptionKeyID:   encryptionKeyID,
 		Replicas:          replicas,
 		Storage:           storage,
 	}

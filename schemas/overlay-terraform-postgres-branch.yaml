@@ -350,14 +350,17 @@ actions:
         - state
 
   - target: $.paths['/organizations/{organization}/databases/{database}/branches#postgres'].post.requestBody.content['application/json'].schema.properties.encryption_key_id
-    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
-    remove: true
-  - target: $.paths['/organizations/{organization}/databases/{database}/branches#postgres'].post.responses['201'].content['application/json'].schema.properties.encryption_key_id
-    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
-    remove: true
-  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#postgres'].get.responses['200'].content['application/json'].schema.properties.encryption_key_id
-    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
-    remove: true
-  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#postgres'].patch.responses['200'].content['application/json'].schema.properties.encryption_key_id
-    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
-    remove: true
+    description: >-
+      Refuse changes to the key instead of replacing the branch, which would
+      delete the database when it is the only branch.
+    update:
+      x-speakeasy-param-force-new: false
+      x-speakeasy-plan-modifiers: RejectChange
+      pattern: '^arn:aws:kms:[a-z0-9-]+:\d{12}:key/mrk-[0-9a-f]{32}$'
+      description: >-
+        Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in
+        the AWS account the database runs in. Used when this resource creates the
+        database. For an existing database it must match the database's key. Can't
+        be changed after creation. Keep it in the configuration: if this is the
+        database's only branch and the resource is replaced, the new database
+        only gets the key that is configured.

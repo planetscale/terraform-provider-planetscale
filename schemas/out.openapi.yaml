@@ -10326,6 +10326,13 @@ paths:
                   const: postgresql
                   default: postgresql
                   x-speakeasy-terraform-ignore: schema
+                encryption_key_id:
+                  type: string
+                  description: "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when this resource creates the database. For an existing database it must match the database's key. Can't be changed after creation. Keep it in the configuration: if this is the database's only branch and the resource is replaced, the new database only gets the key that is configured."
+                  x-experimental: true
+                  x-speakeasy-param-force-new: false
+                  x-speakeasy-plan-modifiers: RejectChange
+                  pattern: '^arn:aws:kms:[a-z0-9-]+:\d{12}:key/mrk-[0-9a-f]{32}$'
                 replicas:
                   type: integer
                   description: >-
@@ -10458,6 +10465,11 @@ paths:
                   parent_branch:
                     type: string
                     description: The name of the parent branch from which the branch was created
+                    nullable: true
+                  encryption_key_id:
+                    type: string
+                    description: "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+                    x-experimental: true
                     nullable: true
                 required:
                   - id
@@ -10658,6 +10670,11 @@ paths:
                   parent_branch:
                     type: string
                     description: The name of the parent branch from which the branch was created
+                    nullable: true
+                  encryption_key_id:
+                    type: string
+                    description: "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+                    x-experimental: true
                     nullable: true
                   region_slug:
                     type: string
@@ -10933,6 +10950,11 @@ paths:
                   parent_branch:
                     type: string
                     description: The name of the parent branch from which the branch was created
+                    nullable: true
+                  encryption_key_id:
+                    type: string
+                    description: "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)"
+                    x-experimental: true
                     nullable: true
                 required:
                   - id

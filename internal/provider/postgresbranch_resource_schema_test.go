@@ -7,8 +7,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	custom_stringplanmodifier "github.com/planetscale/terraform-provider-planetscale/internal/planmodifiers/stringplanmodifier"
 	"github.com/stretchr/testify/require"
 )
 
@@ -26,6 +28,60 @@ func TestPostgresBranchResource_ParametersPlanModifiers(t *testing.T) {
 	require.True(t, ok)
 
 	require.NotEmpty(t, parametersAttr.PlanModifiers)
+}
+
+func TestPostgresBranchResource_EncryptionKeyIDRejectsChangeWithoutReplacement(t *testing.T) {
+	t.Parallel()
+
+	r := NewPostgresBranchResource()
+	var schemaResp resource.SchemaResponse
+	r.Schema(context.Background(), resource.SchemaRequest{}, &schemaResp)
+
+	attr, ok := schemaResp.Schema.Attributes["encryption_key_id"]
+	require.True(t, ok)
+
+	keyAttr, ok := attr.(schema.StringAttribute)
+	require.True(t, ok)
+
+	require.True(t, keyAttr.Optional)
+	require.True(t, keyAttr.Computed)
+	require.Equal(t, []planmodifier.String{custom_stringplanmodifier.RejectChange()}, keyAttr.PlanModifiers)
+}
+
+func TestPostgresBranchResource_EncryptionKeyIDValidation(t *testing.T) {
+	t.Parallel()
+
+	r := NewPostgresBranchResource()
+	var schemaResp resource.SchemaResponse
+	r.Schema(context.Background(), resource.SchemaRequest{}, &schemaResp)
+
+	keyAttr, ok := schemaResp.Schema.Attributes["encryption_key_id"].(schema.StringAttribute)
+	require.True(t, ok)
+
+	testCases := []struct {
+		value string
+		valid bool
+	}{
+		{value: "arn:aws:kms:us-east-1:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab", valid: true},
+		{value: "", valid: false},
+		{value: "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab", valid: false},
+		{value: "arn:aws:kms:us-east-1:111122223333:alias/app", valid: false},
+		{value: "mrk-1234abcd12ab34cd56ef1234567890ab", valid: false},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.value, func(t *testing.T) {
+			req := validator.StringRequest{
+				Path:        path.Root("encryption_key_id"),
+				ConfigValue: types.StringValue(tc.value),
+			}
+			var resp validator.StringResponse
+			for _, v := range keyAttr.Validators {
+				v.ValidateString(context.Background(), req, &resp)
+			}
+			require.Equal(t, !tc.valid, resp.Diagnostics.HasError())
+		})
+	}
 }
 
 func TestPostgresBranchResource_ClusterSizeValidation(t *testing.T) {

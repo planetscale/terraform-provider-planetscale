@@ -85,6 +85,8 @@ type CreatePostgresBranchRequestBody struct {
 	// The kind of database. Always postgresql for planetscale_postgres_branch.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	kind *CreatePostgresBranchKind `const:"postgresql" json:"kind"`
+	// Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when this resource creates the database. For an existing database it must match the database's key. Can't be changed after creation. Keep it in the configuration: if this is the database's only branch and the resource is replaced, the new database only gets the key that is configured.
+	EncryptionKeyID *string `json:"encryption_key_id,omitzero"`
 	// The number of replicas. 0 is a single-node branch with no replicas. 2-8 is HA. If omitted, the cluster size default is used.
 	Replicas *int64 `json:"replicas,omitzero"`
 	// Storage configuration for non-Metal branches. PlanetScale clears these settings for Metal cluster sizes.
@@ -164,6 +166,13 @@ func (c *CreatePostgresBranchRequestBody) GetCreateDatabaseIfMissing() *bool {
 
 func (c *CreatePostgresBranchRequestBody) GetKind() *CreatePostgresBranchKind {
 	return CreatePostgresBranchKindPostgresql.ToPointer()
+}
+
+func (c *CreatePostgresBranchRequestBody) GetEncryptionKeyID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.EncryptionKeyID
 }
 
 func (c *CreatePostgresBranchRequestBody) GetReplicas() *int64 {
@@ -410,6 +419,8 @@ type CreatePostgresBranchResponseBody struct {
 	RegionData CreatePostgresBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`
+	// Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)
+	EncryptionKeyID *string `json:"encryption_key_id,omitzero"`
 }
 
 func (c *CreatePostgresBranchResponseBody) GetID() string {
@@ -487,6 +498,13 @@ func (c *CreatePostgresBranchResponseBody) GetParentBranch() *string {
 		return nil
 	}
 	return c.ParentBranch
+}
+
+func (c *CreatePostgresBranchResponseBody) GetEncryptionKeyID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.EncryptionKeyID
 }
 
 type CreatePostgresBranchResponse struct {

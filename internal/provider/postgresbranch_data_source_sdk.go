@@ -22,6 +22,7 @@ func (r *PostgresBranchDataSourceModel) RefreshFromOperationsGetPostgresBranchRe
 		}
 		r.ClusterSize = types.StringValue(resp.ClusterSize)
 		r.DeletionProtected = types.BoolValue(resp.DeletionProtected)
+		r.EncryptionKeyID = types.StringPointerValue(resp.EncryptionKeyID)
 		r.HTMLURL = types.StringValue(resp.HTMLURL)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
