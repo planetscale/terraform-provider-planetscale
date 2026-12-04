@@ -190,10 +190,16 @@ actions:
   - target: $.paths['/organizations/{organization}/databases#postgres'].post.responses['201'].content['application/json'].schema.properties.region.properties.neki_supported
     update:
       x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases#postgres'].post.responses['201'].content['application/json'].schema.properties.region.properties.availability_zones
+    update:
+      x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].get.responses['200'].content['application/json'].schema.properties.development_branches_limit
     update:
       x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].get.responses['200'].content['application/json'].schema.properties.region.properties.neki_supported
+    update:
+      x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].get.responses['200'].content['application/json'].schema.properties.region.properties.availability_zones
     update:
       x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].patch.responses['200'].content['application/json'].schema.properties.development_branches_limit
@@ -202,6 +208,13 @@ actions:
   - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].patch.responses['200'].content['application/json'].schema.properties.region.properties.neki_supported
     update:
       x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].patch.responses['200'].content['application/json'].schema.properties.region.properties.availability_zones
+    update:
+      x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].patch.requestBody.content['application/json'].schema.properties.development_branches_limit
     update:
       x-speakeasy-terraform-ignore: true
+
+  - target: $.paths['/organizations/{organization}/databases/{database}#postgres'].get.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Leave encryption_key_id out until postgres_branch supports it.
+    remove: true

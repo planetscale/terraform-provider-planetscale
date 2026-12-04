@@ -37,6 +37,7 @@ func (r *DatabasePostgresDataSourceModel) RefreshFromOperationsGetPostgresDataba
 		r.ProductionBranchesCount = types.Int64Value(resp.ProductionBranchesCount)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.RegionData = &tfTypes.GetPostgresDatabaseRegionData{}
+		r.RegionData.Available = types.BoolPointerValue(resp.RegionData.Available)
 		r.RegionData.CurrentDefault = types.BoolValue(resp.RegionData.CurrentDefault)
 		r.RegionData.DisplayName = types.StringValue(resp.RegionData.DisplayName)
 		r.RegionData.Enabled = types.BoolValue(resp.RegionData.Enabled)
@@ -50,6 +51,7 @@ func (r *DatabasePostgresDataSourceModel) RefreshFromOperationsGetPostgresDataba
 			r.RegionData.PublicIPAddresses = append(r.RegionData.PublicIPAddresses, types.StringValue(v))
 		}
 		r.RegionData.Slug = types.StringValue(resp.RegionData.Slug)
+		r.RegionData.Tenancy = types.StringValue(string(resp.RegionData.Tenancy))
 		r.RequireApprovalForDeploy = types.BoolValue(resp.RequireApprovalForDeploy)
 		r.ResizeQueued = types.BoolValue(resp.ResizeQueued)
 		r.Resizing = types.BoolValue(resp.Resizing)

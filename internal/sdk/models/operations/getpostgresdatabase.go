@@ -28,6 +28,60 @@ func (g *GetPostgresDatabaseRequest) GetDatabase() string {
 	return g.Database
 }
 
+// GetPostgresDatabaseTenancy - Whether the region is shared, or private to the organization (single or managed)
+type GetPostgresDatabaseTenancy string
+
+const (
+	GetPostgresDatabaseTenancyShared  GetPostgresDatabaseTenancy = "shared"
+	GetPostgresDatabaseTenancySingle  GetPostgresDatabaseTenancy = "single"
+	GetPostgresDatabaseTenancyManaged GetPostgresDatabaseTenancy = "managed"
+)
+
+func (e GetPostgresDatabaseTenancy) ToPointer() *GetPostgresDatabaseTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetPostgresDatabaseTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type GetPostgresDatabaseAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (g *GetPostgresDatabaseAvailabilityZone) GetName() string {
+	if g == nil {
+		return ""
+	}
+	return g.Name
+}
+
+func (g *GetPostgresDatabaseAvailabilityZone) GetID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.ID
+}
+
+func (g *GetPostgresDatabaseAvailabilityZone) GetDefault() bool {
+	if g == nil {
+		return false
+	}
+	return g.Default
+}
+
 type GetPostgresDatabaseRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -51,6 +105,22 @@ type GetPostgresDatabaseRegionData struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy GetPostgresDatabaseTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                                 `json:"available,omitzero"`
+	AvailabilityZones []GetPostgresDatabaseAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (g GetPostgresDatabaseRegionData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetPostgresDatabaseRegionData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetPostgresDatabaseRegionData) GetID() string {
@@ -128,6 +198,27 @@ func (g *GetPostgresDatabaseRegionData) GetNekiSupported() bool {
 		return false
 	}
 	return g.NekiSupported
+}
+
+func (g *GetPostgresDatabaseRegionData) GetTenancy() GetPostgresDatabaseTenancy {
+	if g == nil {
+		return GetPostgresDatabaseTenancy("")
+	}
+	return g.Tenancy
+}
+
+func (g *GetPostgresDatabaseRegionData) GetAvailable() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Available
+}
+
+func (g *GetPostgresDatabaseRegionData) GetAvailabilityZones() []GetPostgresDatabaseAvailabilityZone {
+	if g == nil {
+		return nil
+	}
+	return g.AvailabilityZones
 }
 
 // GetPostgresDatabaseState - State of the database

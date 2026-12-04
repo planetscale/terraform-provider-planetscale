@@ -32,7 +32,7 @@ data "planetscale_postgres_ip_restriction" "my_postgresiprestriction" {
 ### Read-Only
 
 - `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
-- `cidrs` (List of String) List of CIDR ranges
+- `cidrs` (List of String) List of IPv4 CIDR ranges (maximum 1500 entries)
 - `description` (String) An optional description for the IP restriction rule
 - `role` (String) The Postgres role the entry applies to. Empty when it applies to all roles.
 - `schema` (String) The Postgres schema the entry applies to. Empty when it applies to all schemas.

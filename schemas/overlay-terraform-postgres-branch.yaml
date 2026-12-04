@@ -348,3 +348,16 @@ actions:
       required:
         - id
         - state
+
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches#postgres'].post.requestBody.content['application/json'].schema.properties.encryption_key_id
+    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches#postgres'].post.responses['201'].content['application/json'].schema.properties.encryption_key_id
+    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#postgres'].get.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#postgres'].patch.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Leave encryption_key_id out until changing it can be refused instead of replacing the branch.
+    remove: true

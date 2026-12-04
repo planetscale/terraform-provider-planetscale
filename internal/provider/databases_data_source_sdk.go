@@ -50,6 +50,7 @@ func (r *DatabasesDataSourceModel) RefreshFromOperationsListDatabasesResponseBod
 			data.ProductionBranchesCount = types.Int64Value(dataItem.ProductionBranchesCount)
 			data.Ready = types.BoolValue(dataItem.Ready)
 			data.Region = &tfTypes.ListDatabasesRegion{}
+			data.Region.Available = types.BoolPointerValue(dataItem.Region.Available)
 			data.Region.CurrentDefault = types.BoolValue(dataItem.Region.CurrentDefault)
 			data.Region.DisplayName = types.StringValue(dataItem.Region.DisplayName)
 			data.Region.Enabled = types.BoolValue(dataItem.Region.Enabled)
@@ -65,6 +66,7 @@ func (r *DatabasesDataSourceModel) RefreshFromOperationsListDatabasesResponseBod
 				data.Region.PublicIPAddresses = append(data.Region.PublicIPAddresses, types.StringValue(v))
 			}
 			data.Region.Slug = types.StringValue(dataItem.Region.Slug)
+			data.Region.Tenancy = types.StringValue(string(dataItem.Region.Tenancy))
 			data.RequireApprovalForDeploy = types.BoolValue(dataItem.RequireApprovalForDeploy)
 			data.ResizeQueued = types.BoolValue(dataItem.ResizeQueued)
 			data.Resizing = types.BoolValue(dataItem.Resizing)

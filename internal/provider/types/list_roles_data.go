@@ -26,6 +26,7 @@ type ListRolesData struct {
 	Password                     types.String                  `tfsdk:"password"`
 	PrivateAccessHostURL         types.String                  `tfsdk:"private_access_host_url"`
 	PrivateConnectionServiceName types.String                  `tfsdk:"private_connection_service_name"`
+	PublicAccessHostURL          types.String                  `tfsdk:"public_access_host_url"`
 	QuerySafetySettings          *ListRolesQuerySafetySettings `tfsdk:"query_safety_settings"`
 	TTL                          types.Int64                   `tfsdk:"ttl"`
 	UpdatedAt                    types.String                  `tfsdk:"updated_at"`

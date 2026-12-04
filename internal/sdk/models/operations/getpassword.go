@@ -101,6 +101,60 @@ func (g *GetPasswordActor) GetAvatarURL() string {
 	return g.AvatarURL
 }
 
+// GetPasswordTenancy - Whether the region is shared, or private to the organization (single or managed)
+type GetPasswordTenancy string
+
+const (
+	GetPasswordTenancyShared  GetPasswordTenancy = "shared"
+	GetPasswordTenancySingle  GetPasswordTenancy = "single"
+	GetPasswordTenancyManaged GetPasswordTenancy = "managed"
+)
+
+func (e GetPasswordTenancy) ToPointer() *GetPasswordTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetPasswordTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type GetPasswordAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (g *GetPasswordAvailabilityZone) GetName() string {
+	if g == nil {
+		return ""
+	}
+	return g.Name
+}
+
+func (g *GetPasswordAvailabilityZone) GetID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.ID
+}
+
+func (g *GetPasswordAvailabilityZone) GetDefault() bool {
+	if g == nil {
+		return false
+	}
+	return g.Default
+}
+
 type GetPasswordRegion struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -124,6 +178,22 @@ type GetPasswordRegion struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy GetPasswordTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                         `json:"available,omitzero"`
+	AvailabilityZones []GetPasswordAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (g GetPasswordRegion) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetPasswordRegion) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetPasswordRegion) GetID() string {
@@ -203,6 +273,27 @@ func (g *GetPasswordRegion) GetNekiSupported() bool {
 	return g.NekiSupported
 }
 
+func (g *GetPasswordRegion) GetTenancy() GetPasswordTenancy {
+	if g == nil {
+		return GetPasswordTenancy("")
+	}
+	return g.Tenancy
+}
+
+func (g *GetPasswordRegion) GetAvailable() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Available
+}
+
+func (g *GetPasswordRegion) GetAvailabilityZones() []GetPasswordAvailabilityZone {
+	if g == nil {
+		return nil
+	}
+	return g.AvailabilityZones
+}
+
 type GetPasswordDatabaseBranch struct {
 	// The name for the branch
 	Name string `json:"name"`
@@ -267,7 +358,7 @@ type GetPasswordResponseBody struct {
 	DeletedAt *string `json:"deleted_at"`
 	// When the password will expire
 	ExpiresAt *string `json:"expires_at"`
-	// When the password was last used to execute a query
+	// When the password last connected
 	LastUsedAt *string `json:"last_used_at"`
 	// True if the credentials are expired
 	Expired bool `json:"expired"`

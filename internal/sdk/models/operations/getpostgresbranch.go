@@ -75,6 +75,60 @@ func (g *GetPostgresBranchActor) GetID() string {
 	return g.ID
 }
 
+// GetPostgresBranchTenancy - Whether the region is shared, or private to the organization (single or managed)
+type GetPostgresBranchTenancy string
+
+const (
+	GetPostgresBranchTenancyShared  GetPostgresBranchTenancy = "shared"
+	GetPostgresBranchTenancySingle  GetPostgresBranchTenancy = "single"
+	GetPostgresBranchTenancyManaged GetPostgresBranchTenancy = "managed"
+)
+
+func (e GetPostgresBranchTenancy) ToPointer() *GetPostgresBranchTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetPostgresBranchTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type GetPostgresBranchAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (g *GetPostgresBranchAvailabilityZone) GetName() string {
+	if g == nil {
+		return ""
+	}
+	return g.Name
+}
+
+func (g *GetPostgresBranchAvailabilityZone) GetID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.ID
+}
+
+func (g *GetPostgresBranchAvailabilityZone) GetDefault() bool {
+	if g == nil {
+		return false
+	}
+	return g.Default
+}
+
 type GetPostgresBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -84,6 +138,22 @@ type GetPostgresBranchRegionData struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy GetPostgresBranchTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                               `json:"available,omitzero"`
+	AvailabilityZones []GetPostgresBranchAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (g GetPostgresBranchRegionData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetPostgresBranchRegionData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetPostgresBranchRegionData) GetID() string {
@@ -112,6 +182,27 @@ func (g *GetPostgresBranchRegionData) GetNekiSupported() bool {
 		return false
 	}
 	return g.NekiSupported
+}
+
+func (g *GetPostgresBranchRegionData) GetTenancy() GetPostgresBranchTenancy {
+	if g == nil {
+		return GetPostgresBranchTenancy("")
+	}
+	return g.Tenancy
+}
+
+func (g *GetPostgresBranchRegionData) GetAvailable() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Available
+}
+
+func (g *GetPostgresBranchRegionData) GetAvailabilityZones() []GetPostgresBranchAvailabilityZone {
+	if g == nil {
+		return nil
+	}
+	return g.AvailabilityZones
 }
 
 // GetPostgresBranchStorage - Storage configuration for non-Metal branches. These values are null for Metal cluster sizes.

@@ -59,9 +59,11 @@ Read-Only:
 
 Read-Only:
 
+- `available` (Boolean) Whether new databases can be created in the region
 - `id` (String) The ID of the region
 - `mysql_supported` (Boolean) Whether the region supports MySQL/Vitess databases
 - `postgresql_supported` (Boolean) Whether the region supports PostgreSQL databases
+- `tenancy` (String) Whether the region is shared, or private to the organization (single or managed)
 
 
 <a id="nestedatt--storage"></a>

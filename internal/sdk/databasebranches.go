@@ -31,6 +31,12 @@ func newDatabaseBranches(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration
 }
 
 // UpdateSafeMigrations - Update safe migrations for a branch
+// ### Authorization
+// A service token   must have at least one of the following access   in order to use this API endpoint:
+//
+// **Service Token Accesses**
+//
+//	`write_database`
 func (s *DatabaseBranches) UpdateSafeMigrations(ctx context.Context, request operations.UpdateSafeMigrationsRequest, opts ...operations.Option) (*operations.UpdateSafeMigrationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -580,7 +586,7 @@ func (s *DatabaseBranches) getPostgresBranchWaitForReady(ctx context.Context, ho
 //
 // **Service Token Accesses**
 //
-//	`write_database`
+//	`write_database`, `rename_branch`
 //
 // **OAuth Scopes**
 //
@@ -1299,7 +1305,7 @@ func (s *DatabaseBranches) getVitessBranchWaitForReady(ctx context.Context, hook
 //
 // **Service Token Accesses**
 //
-//	`write_database`
+//	`write_database`, `rename_branch`
 //
 // **OAuth Scopes**
 //
@@ -2018,7 +2024,7 @@ func (s *DatabaseBranches) getNekiBranchWaitForReady(ctx context.Context, hookCt
 //
 // **Service Token Accesses**
 //
-//	`write_database`
+//	`write_database`, `rename_branch`
 //
 // **OAuth Scopes**
 //

@@ -242,6 +242,60 @@ func (c *CreateVitessBranchActor) GetID() string {
 	return c.ID
 }
 
+// CreateVitessBranchTenancy - Whether the region is shared, or private to the organization (single or managed)
+type CreateVitessBranchTenancy string
+
+const (
+	CreateVitessBranchTenancyShared  CreateVitessBranchTenancy = "shared"
+	CreateVitessBranchTenancySingle  CreateVitessBranchTenancy = "single"
+	CreateVitessBranchTenancyManaged CreateVitessBranchTenancy = "managed"
+)
+
+func (e CreateVitessBranchTenancy) ToPointer() *CreateVitessBranchTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreateVitessBranchTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type CreateVitessBranchAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (c *CreateVitessBranchAvailabilityZone) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateVitessBranchAvailabilityZone) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *CreateVitessBranchAvailabilityZone) GetDefault() bool {
+	if c == nil {
+		return false
+	}
+	return c.Default
+}
+
 type CreateVitessBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -251,6 +305,22 @@ type CreateVitessBranchRegionData struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy CreateVitessBranchTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                                `json:"available,omitzero"`
+	AvailabilityZones []CreateVitessBranchAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (c CreateVitessBranchRegionData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateVitessBranchRegionData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *CreateVitessBranchRegionData) GetID() string {
@@ -279,6 +349,27 @@ func (c *CreateVitessBranchRegionData) GetNekiSupported() bool {
 		return false
 	}
 	return c.NekiSupported
+}
+
+func (c *CreateVitessBranchRegionData) GetTenancy() CreateVitessBranchTenancy {
+	if c == nil {
+		return CreateVitessBranchTenancy("")
+	}
+	return c.Tenancy
+}
+
+func (c *CreateVitessBranchRegionData) GetAvailable() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Available
+}
+
+func (c *CreateVitessBranchRegionData) GetAvailabilityZones() []CreateVitessBranchAvailabilityZone {
+	if c == nil {
+		return nil
+	}
+	return c.AvailabilityZones
 }
 
 // CreateVitessBranchResponseBody - Returns the created branch

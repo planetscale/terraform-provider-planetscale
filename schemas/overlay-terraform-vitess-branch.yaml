@@ -195,3 +195,16 @@ actions:
       operationId: delete_vitess_branch
       summary: Delete a Vitess branch
       x-speakeasy-entity-operation: VitessBranch#delete
+
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches#vitess'].post.requestBody.content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches#vitess'].post.responses['201'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#vitess'].get.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#vitess'].patch.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true

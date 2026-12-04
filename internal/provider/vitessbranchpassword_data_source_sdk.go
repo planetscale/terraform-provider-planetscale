@@ -55,6 +55,7 @@ func (r *VitessBranchPasswordDataSourceModel) RefreshFromOperationsGetPasswordRe
 		r.LastUsedAt = types.StringPointerValue(resp.LastUsedAt)
 		r.Name = types.StringValue(resp.Name)
 		r.Region = &tfTypes.GetPasswordRegion{}
+		r.Region.Available = types.BoolPointerValue(resp.Region.Available)
 		r.Region.CurrentDefault = types.BoolValue(resp.Region.CurrentDefault)
 		r.Region.DisplayName = types.StringValue(resp.Region.DisplayName)
 		r.Region.Enabled = types.BoolValue(resp.Region.Enabled)
@@ -68,6 +69,7 @@ func (r *VitessBranchPasswordDataSourceModel) RefreshFromOperationsGetPasswordRe
 			r.Region.PublicIPAddresses = append(r.Region.PublicIPAddresses, types.StringValue(v))
 		}
 		r.Region.Slug = types.StringValue(resp.Region.Slug)
+		r.Region.Tenancy = types.StringValue(string(resp.Region.Tenancy))
 		r.Renewable = types.BoolValue(resp.Renewable)
 		r.Replica = types.BoolValue(resp.Replica)
 		r.Role = types.StringValue(string(resp.Role))

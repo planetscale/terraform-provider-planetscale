@@ -195,6 +195,10 @@ func (r *DatabaseVitessDataSource) Schema(ctx context.Context, req datasource.Sc
 			"region_data": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"available": schema.BoolAttribute{
+						Computed:    true,
+						Description: `Whether new databases can be created in the region`,
+					},
 					"current_default": schema.BoolAttribute{
 						Computed:    true,
 						Description: `True if the region is the default for new branch creation`,
@@ -235,6 +239,10 @@ func (r *DatabaseVitessDataSource) Schema(ctx context.Context, req datasource.Sc
 					"slug": schema.StringAttribute{
 						Computed:    true,
 						Description: `The slug of the region`,
+					},
+					"tenancy": schema.StringAttribute{
+						Computed:    true,
+						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
 			},

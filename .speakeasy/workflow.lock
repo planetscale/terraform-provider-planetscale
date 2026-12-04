@@ -2,8 +2,8 @@ speakeasyVersion: 1.802.0
 sources:
     PlanetScale API:
         sourceNamespace: planet-scale-api
-        sourceRevisionDigest: sha256:e964550ccd32391a90705afe5a15db97c9ab07b2cf5fb5906c12fb2fbdc442f0
-        sourceBlobDigest: sha256:90a029cdd8ab573123de3dc978e4c8ba58d9f87c7147e46f0d4dce5cdee4c488
+        sourceRevisionDigest: sha256:2b1522daaaf23f613ae0006a367035c8edee52fcca776092c0ef0924625691f1
+        sourceBlobDigest: sha256:96ce44a0778ce6d3d65ef7971b2872412a37fcaf46e5af089cdc781c501376d9
         tags:
             - latest
             - v1
@@ -11,8 +11,8 @@ targets:
     planetscale:
         source: PlanetScale API
         sourceNamespace: planet-scale-api
-        sourceRevisionDigest: sha256:e964550ccd32391a90705afe5a15db97c9ab07b2cf5fb5906c12fb2fbdc442f0
-        sourceBlobDigest: sha256:90a029cdd8ab573123de3dc978e4c8ba58d9f87c7147e46f0d4dce5cdee4c488
+        sourceRevisionDigest: sha256:2b1522daaaf23f613ae0006a367035c8edee52fcca776092c0ef0924625691f1
+        sourceBlobDigest: sha256:96ce44a0778ce6d3d65ef7971b2872412a37fcaf46e5af089cdc781c501376d9
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.802.0

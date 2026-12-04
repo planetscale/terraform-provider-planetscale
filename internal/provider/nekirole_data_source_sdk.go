@@ -22,7 +22,8 @@ func (r *NekiRoleDataSourceModel) RefreshFromOperationsGetNekiRoleResponseBody(c
 		}
 		r.Name = types.StringValue(resp.Name)
 		r.PrivateAccessHostURL = types.StringValue(resp.PrivateAccessHostURL)
-		r.PrivateConnectionServiceName = types.StringValue(resp.PrivateConnectionServiceName)
+		r.PrivateConnectionServiceName = types.StringPointerValue(resp.PrivateConnectionServiceName)
+		r.PublicAccessHostURL = types.StringPointerValue(resp.PublicAccessHostURL)
 		r.TTL = types.Int64PointerValue(resp.TTL)
 		r.Username = types.StringValue(resp.Username)
 		r.WithReplication = types.BoolValue(resp.WithReplication)

@@ -98,6 +98,60 @@ func (l *ListDatabasesRequest) GetPerPage() *int64 {
 	return l.PerPage
 }
 
+// ListDatabasesTenancy - Whether the region is shared, or private to the organization (single or managed)
+type ListDatabasesTenancy string
+
+const (
+	ListDatabasesTenancyShared  ListDatabasesTenancy = "shared"
+	ListDatabasesTenancySingle  ListDatabasesTenancy = "single"
+	ListDatabasesTenancyManaged ListDatabasesTenancy = "managed"
+)
+
+func (e ListDatabasesTenancy) ToPointer() *ListDatabasesTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListDatabasesTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type ListDatabasesAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (l *ListDatabasesAvailabilityZone) GetName() string {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
+func (l *ListDatabasesAvailabilityZone) GetID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ID
+}
+
+func (l *ListDatabasesAvailabilityZone) GetDefault() bool {
+	if l == nil {
+		return false
+	}
+	return l.Default
+}
+
 type ListDatabasesRegion struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -121,6 +175,22 @@ type ListDatabasesRegion struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy ListDatabasesTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                           `json:"available,omitzero"`
+	AvailabilityZones []ListDatabasesAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (l ListDatabasesRegion) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *ListDatabasesRegion) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (l *ListDatabasesRegion) GetID() string {
@@ -198,6 +268,27 @@ func (l *ListDatabasesRegion) GetNekiSupported() bool {
 		return false
 	}
 	return l.NekiSupported
+}
+
+func (l *ListDatabasesRegion) GetTenancy() ListDatabasesTenancy {
+	if l == nil {
+		return ListDatabasesTenancy("")
+	}
+	return l.Tenancy
+}
+
+func (l *ListDatabasesRegion) GetAvailable() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Available
+}
+
+func (l *ListDatabasesRegion) GetAvailabilityZones() []ListDatabasesAvailabilityZone {
+	if l == nil {
+		return nil
+	}
+	return l.AvailabilityZones
 }
 
 // ListDatabasesState - State of the database

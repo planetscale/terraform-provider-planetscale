@@ -7,7 +7,9 @@ import (
 )
 
 type GetPostgresBranchRegionData struct {
+	Available           types.Bool   `tfsdk:"available"`
 	ID                  types.String `tfsdk:"id"`
 	MysqlSupported      types.Bool   `tfsdk:"mysql_supported"`
 	PostgresqlSupported types.Bool   `tfsdk:"postgresql_supported"`
+	Tenancy             types.String `tfsdk:"tenancy"`
 }

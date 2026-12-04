@@ -134,3 +134,16 @@ actions:
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#neki'].patch.responses['200'].content['application/json'].schema.properties['actor','cluster_name','html_url','mysql_address','mysql_edge_address','keyspace_count','ready','region','safe_migrations','url','vtgate_name','vtgate_count','vtgate_max_count','vtgate_autoscaling','vtgate_target_cpu_utilization']
     description: Keep only critical Neki branch state and remove engine-specific or convenience metadata.
     remove: true
+
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches#neki'].post.requestBody.content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches#neki'].post.responses['201'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#neki'].get.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#neki'].patch.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true

@@ -118,6 +118,10 @@ func (r *PostgresBranchDataSource) Schema(ctx context.Context, req datasource.Sc
 			"region_data": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"available": schema.BoolAttribute{
+						Computed:    true,
+						Description: `Whether new databases can be created in the region`,
+					},
 					"id": schema.StringAttribute{
 						Computed:    true,
 						Description: `The ID of the region`,
@@ -129,6 +133,10 @@ func (r *PostgresBranchDataSource) Schema(ctx context.Context, req datasource.Sc
 					"postgresql_supported": schema.BoolAttribute{
 						Computed:    true,
 						Description: `Whether the region supports PostgreSQL databases`,
+					},
+					"tenancy": schema.StringAttribute{
+						Computed:    true,
+						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
 			},

@@ -28,6 +28,60 @@ func (g *GetVitessDatabaseRequest) GetDatabase() string {
 	return g.Database
 }
 
+// GetVitessDatabaseTenancy - Whether the region is shared, or private to the organization (single or managed)
+type GetVitessDatabaseTenancy string
+
+const (
+	GetVitessDatabaseTenancyShared  GetVitessDatabaseTenancy = "shared"
+	GetVitessDatabaseTenancySingle  GetVitessDatabaseTenancy = "single"
+	GetVitessDatabaseTenancyManaged GetVitessDatabaseTenancy = "managed"
+)
+
+func (e GetVitessDatabaseTenancy) ToPointer() *GetVitessDatabaseTenancy {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetVitessDatabaseTenancy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "shared", "single", "managed":
+			return true
+		}
+	}
+	return false
+}
+
+type GetVitessDatabaseAvailabilityZone struct {
+	// Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)
+	Name string `json:"name"`
+	// Provider availability zone ID when available (e.g. AWS use1-az1).
+	ID *string `json:"id"`
+	// Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)
+	Default bool `json:"default"`
+}
+
+func (g *GetVitessDatabaseAvailabilityZone) GetName() string {
+	if g == nil {
+		return ""
+	}
+	return g.Name
+}
+
+func (g *GetVitessDatabaseAvailabilityZone) GetID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.ID
+}
+
+func (g *GetVitessDatabaseAvailabilityZone) GetDefault() bool {
+	if g == nil {
+		return false
+	}
+	return g.Default
+}
+
 type GetVitessDatabaseRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -51,6 +105,22 @@ type GetVitessDatabaseRegionData struct {
 	PostgresqlSupported bool `json:"postgresql_supported"`
 	// Whether the region supports Neki databases
 	NekiSupported bool `json:"neki_supported"`
+	// Whether the region is shared, or private to the organization (single or managed)
+	Tenancy GetVitessDatabaseTenancy `json:"tenancy"`
+	// Whether new databases can be created in the region
+	Available         *bool                               `json:"available,omitzero"`
+	AvailabilityZones []GetVitessDatabaseAvailabilityZone `json:"availability_zones,omitzero"`
+}
+
+func (g GetVitessDatabaseRegionData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetVitessDatabaseRegionData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetVitessDatabaseRegionData) GetID() string {
@@ -128,6 +198,27 @@ func (g *GetVitessDatabaseRegionData) GetNekiSupported() bool {
 		return false
 	}
 	return g.NekiSupported
+}
+
+func (g *GetVitessDatabaseRegionData) GetTenancy() GetVitessDatabaseTenancy {
+	if g == nil {
+		return GetVitessDatabaseTenancy("")
+	}
+	return g.Tenancy
+}
+
+func (g *GetVitessDatabaseRegionData) GetAvailable() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Available
+}
+
+func (g *GetVitessDatabaseRegionData) GetAvailabilityZones() []GetVitessDatabaseAvailabilityZone {
+	if g == nil {
+		return nil
+	}
+	return g.AvailabilityZones
 }
 
 // GetVitessDatabaseState - State of the database

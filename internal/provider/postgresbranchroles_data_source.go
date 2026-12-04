@@ -168,6 +168,10 @@ func (r *PostgresBranchRolesDataSource) Schema(ctx context.Context, req datasour
 							Computed:    true,
 							Description: `The service name to set up private connectivity`,
 						},
+						"public_access_host_url": schema.StringAttribute{
+							Computed:    true,
+							Description: `The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.`,
+						},
 						"query_safety_settings": schema.SingleNestedAttribute{
 							Computed: true,
 							Attributes: map[string]schema.Attribute{

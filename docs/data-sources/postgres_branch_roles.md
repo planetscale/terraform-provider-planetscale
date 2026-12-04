@@ -65,6 +65,7 @@ Read-Only:
 - `password` (String) The plaintext password, available only after create
 - `private_access_host_url` (String) The database connection string for private connections
 - `private_connection_service_name` (String) The service name to set up private connectivity
+- `public_access_host_url` (String) The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
 - `query_safety_settings` (Attributes) (see [below for nested schema](#nestedatt--data--query_safety_settings))
 - `ttl` (Number) Number of seconds before the credentials expire
 - `updated_at` (String) When the role was updated

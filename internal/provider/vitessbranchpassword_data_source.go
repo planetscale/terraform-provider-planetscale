@@ -165,7 +165,7 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 			},
 			"last_used_at": schema.StringAttribute{
 				Computed:    true,
-				Description: `When the password was last used to execute a query`,
+				Description: `When the password last connected`,
 			},
 			"name": schema.StringAttribute{
 				Computed:    true,
@@ -178,6 +178,10 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 			"region": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"available": schema.BoolAttribute{
+						Computed:    true,
+						Description: `Whether new databases can be created in the region`,
+					},
 					"current_default": schema.BoolAttribute{
 						Computed:    true,
 						Description: `True if the region is the default for new branch creation`,
@@ -218,6 +222,10 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 					"slug": schema.StringAttribute{
 						Computed:    true,
 						Description: `The slug of the region`,
+					},
+					"tenancy": schema.StringAttribute{
+						Computed:    true,
+						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
 			},

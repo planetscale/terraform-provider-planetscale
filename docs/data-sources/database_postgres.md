@@ -65,6 +65,7 @@ data "planetscale_database_postgres" "my_databasepostgres" {
 
 Read-Only:
 
+- `available` (Boolean) Whether new databases can be created in the region
 - `current_default` (Boolean) True if the region is the default for new branch creation
 - `display_name` (String) Name of the region
 - `enabled` (Boolean) Whether or not the region is currently active
@@ -75,3 +76,4 @@ Read-Only:
 - `provider` (String) Provider for the region (ex. AWS)
 - `public_ip_addresses` (List of String) Public IP addresses for the region
 - `slug` (String) The slug of the region
+- `tenancy` (String) Whether the region is shared, or private to the organization (single or managed)

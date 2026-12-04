@@ -52,7 +52,8 @@ func (r *PostgresBranchRolesDataSourceModel) RefreshFromOperationsListRolesRespo
 			data.Name = types.StringValue(dataItem.Name)
 			data.Password = types.StringPointerValue(dataItem.Password)
 			data.PrivateAccessHostURL = types.StringValue(dataItem.PrivateAccessHostURL)
-			data.PrivateConnectionServiceName = types.StringValue(dataItem.PrivateConnectionServiceName)
+			data.PrivateConnectionServiceName = types.StringPointerValue(dataItem.PrivateConnectionServiceName)
+			data.PublicAccessHostURL = types.StringPointerValue(dataItem.PublicAccessHostURL)
 			data.QuerySafetySettings = &tfTypes.ListRolesQuerySafetySettings{}
 			data.QuerySafetySettings.RequireWhereOnDelete = types.StringValue(string(dataItem.QuerySafetySettings.RequireWhereOnDelete))
 			data.QuerySafetySettings.RequireWhereOnUpdate = types.StringValue(string(dataItem.QuerySafetySettings.RequireWhereOnUpdate))

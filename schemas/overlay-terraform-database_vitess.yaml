@@ -150,9 +150,19 @@ actions:
   - target: $.paths['/organizations/{organization}/databases#vitess'].post.responses['201'].content['application/json'].schema.properties.region.properties.neki_supported
     update:
       x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases#vitess'].post.responses['201'].content['application/json'].schema.properties.region.properties.availability_zones
+    update:
+      x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}#vitess'].get.responses['200'].content['application/json'].schema.properties.development_branches_limit
     update:
       x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}#vitess'].get.responses['200'].content['application/json'].schema.properties.region.properties.neki_supported
     update:
       x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases/{database}#vitess'].get.responses['200'].content['application/json'].schema.properties.region.properties.availability_zones
+    update:
+      x-speakeasy-terraform-ignore: true
+
+  - target: $.paths['/organizations/{organization}/databases/{database}#vitess'].get.responses['200'].content['application/json'].schema.properties.encryption_key_id
+    description: Remove encryption_key_id (Postgres-only field).
+    remove: true

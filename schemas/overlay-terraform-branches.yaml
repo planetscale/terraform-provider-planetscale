@@ -177,14 +177,23 @@ actions:
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].patch.responses['200'].content['application/json'].schema.properties.region.properties.public_ip_addresses
     remove: true
 
-  # neki_supported arrived upstream in the region object; not exposed yet.
+  # neki_supported and availability_zones arrived upstream in the region object; not exposed yet.
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].get.responses['200'].content['application/json'].schema.properties.region.properties.neki_supported
+    update:
+      x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].get.responses['200'].content['application/json'].schema.properties.region.properties.availability_zones
     update:
       x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.responses['201'].content['application/json'].schema.properties.region.properties.neki_supported
     update:
       x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.responses['201'].content['application/json'].schema.properties.region.properties.availability_zones
+    update:
+      x-speakeasy-terraform-ignore: true
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].patch.responses['200'].content['application/json'].schema.properties.region.properties.neki_supported
+    update:
+      x-speakeasy-terraform-ignore: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].patch.responses['200'].content['application/json'].schema.properties.region.properties.availability_zones
     update:
       x-speakeasy-terraform-ignore: true
 

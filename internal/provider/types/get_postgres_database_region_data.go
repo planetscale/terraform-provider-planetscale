@@ -7,6 +7,7 @@ import (
 )
 
 type GetPostgresDatabaseRegionData struct {
+	Available           types.Bool     `tfsdk:"available"`
 	CurrentDefault      types.Bool     `tfsdk:"current_default"`
 	DisplayName         types.String   `tfsdk:"display_name"`
 	Enabled             types.Bool     `tfsdk:"enabled"`
@@ -17,4 +18,5 @@ type GetPostgresDatabaseRegionData struct {
 	Provider            types.String   `tfsdk:"provider"`
 	PublicIPAddresses   []types.String `tfsdk:"public_ip_addresses"`
 	Slug                types.String   `tfsdk:"slug"`
+	Tenancy             types.String   `tfsdk:"tenancy"`
 }

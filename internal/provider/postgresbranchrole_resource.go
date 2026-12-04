@@ -61,6 +61,7 @@ type PostgresBranchRoleResourceModel struct {
 	Password                     types.String                        `tfsdk:"password"`
 	PrivateAccessHostURL         types.String                        `tfsdk:"private_access_host_url"`
 	PrivateConnectionServiceName types.String                        `tfsdk:"private_connection_service_name"`
+	PublicAccessHostURL          types.String                        `tfsdk:"public_access_host_url"`
 	QuerySafetySettings          *tfTypes.GetRoleQuerySafetySettings `tfsdk:"query_safety_settings"`
 	Successor                    types.String                        `queryParam:"style=form,explode=true,name=successor" tfsdk:"successor"`
 	TTL                          types.Int64                         `tfsdk:"ttl"`
@@ -198,6 +199,10 @@ func (r *PostgresBranchRoleResource) Schema(ctx context.Context, req resource.Sc
 			"private_connection_service_name": schema.StringAttribute{
 				Computed:    true,
 				Description: `The service name to set up private connectivity`,
+			},
+			"public_access_host_url": schema.StringAttribute{
+				Computed:    true,
+				Description: `The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.`,
 			},
 			"query_safety_settings": schema.SingleNestedAttribute{
 				Computed: true,
