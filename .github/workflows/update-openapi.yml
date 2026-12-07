@@ -5,14 +5,16 @@ on:
     - cron: "0 9 * * 1"
   workflow_dispatch:
 
+# GITHUB_TOKEN only reads. The branch update, commit and pull request use a
+# GitHub App token minted in the job below.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   update-openapi:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: pr-opener
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,10 +33,20 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Create GitHub App token
+        id: app-token
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.PR_OPENER_APP_ID }}
+          private-key: ${{ secrets.PR_OPENER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Reset target branch
         if: steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           sha="$(git rev-parse HEAD)"
           branch=openapi/update
@@ -52,12 +64,12 @@ jobs:
           branch: openapi/update
           file_pattern: schemas/openapi.yaml
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
       - name: Create pull request
         if: steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           branch=openapi/update
 
