@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 156e2223-c8d0-4591-922d-3e4c474de609
 management:
-  docChecksum: 5791727bf485b6fa0c96109745845fd1
+  docChecksum: f5d9c91e96be038dbde46afbda99e423
   docVersion: v1
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
@@ -342,6 +342,8 @@ trackedFiles:
   internal/provider/postgresdedicatedreadreplica_resource_sdk.go: {}
   internal/provider/postgresdedicatedreadreplicas_data_source.go: {}
   internal/provider/postgresdedicatedreadreplicas_data_source_sdk.go: {}
+  internal/provider/postgresdedicatedreadreplicaupgrade_resource.go: {}
+  internal/provider/postgresdedicatedreadreplicaupgrade_resource_sdk.go: {}
   internal/provider/postgresiprestriction_data_source.go: {}
   internal/provider/postgresiprestriction_data_source_sdk.go: {}
   internal/provider/postgresiprestriction_resource.go: {}
@@ -811,6 +813,7 @@ trackedFiles:
   internal/sdk/models/operations/updatesafemigrations.go: {}
   internal/sdk/models/operations/updatevitessbackuppolicy.go: {}
   internal/sdk/models/operations/updatevitessbranch.go: {}
+  internal/sdk/models/operations/upgradededicatedreadreplica.go: {}
   internal/sdk/models/operations/waitfornekishardreassignment.go: {}
   internal/sdk/models/shared/nekishard.go: {}
   internal/sdk/models/shared/security.go:
@@ -3478,6 +3481,19 @@ examples:
       responses:
         "200":
           application/json: {"id": "<id>", "duration": 972780, "day": 734744, "hour": 401688}
+  upgrade_dedicated_read_replica:
+    speakeasy-default-upgrade-dedicated-read-replica:
+      parameters:
+        path:
+          organization: "<value>"
+          database: "<value>"
+          branch: "<value>"
+          dedicated_read_replica: "<value>"
+      requestBody:
+        application/json: {"postgres_major_version": "<value>"}
+      responses:
+        "201":
+          application/json: {"id": "<id>", "name": "<value>"}
 examplesVersion: 1.0.2
 generatedFiles:
   - .gitattributes

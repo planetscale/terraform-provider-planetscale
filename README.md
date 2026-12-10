@@ -119,6 +119,7 @@ Sidecar connection-pool parameters belong to the configuration profile. If you u
 * [planetscale_postgres_branch_maintenance_window](docs/resources/postgres_branch_maintenance_window.md)
 * [planetscale_postgres_branch_role](docs/resources/postgres_branch_role.md)
 * [planetscale_postgres_dedicated_read_replica](docs/resources/postgres_dedicated_read_replica.md)
+* [planetscale_postgres_dedicated_read_replica_upgrade](docs/resources/postgres_dedicated_read_replica_upgrade.md)
 * [planetscale_postgres_ip_restriction](docs/resources/postgres_ip_restriction.md)
 * [planetscale_postgres_redacted_branch_role](docs/resources/postgres_redacted_branch_role.md)
 * [planetscale_vitess_backup_policy](docs/resources/vitess_backup_policy.md)
