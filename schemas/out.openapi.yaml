@@ -19024,6 +19024,91 @@ paths:
       x-speakeasy-entity-operation:
         - PostgresBouncer#create#2
         - PostgresBouncer#update
+  /organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/upgrade:
+    post:
+      tags:
+        - Dedicated read replicas
+      operationId: upgrade_dedicated_read_replica
+      summary: Upgrade a dedicated read replica to a new Postgres major version
+      x-speakeasy-entity-operation: PostgresDedicatedReadReplicaUpgrade#create
+      x-speakeasy-entity-description: >-
+        Upgrade a dedicated read replica of a PlanetScale Postgres branch to a new Postgres major version. The upgrade detaches the replica into a new branch named after the replica, then upgrades that branch. Terraform runs the upgrade once. Removing the resource only removes it from Terraform state. Import the new branch as a planetscale_postgres_branch resource to manage it.
+      parameters:
+        - name: organization
+          in: path
+          required: true
+          description: "Organization name slug from `list_organizations`. Example: `acme`."
+          schema:
+            type: string
+            x-speakeasy-param-force-new: true
+        - name: database
+          in: path
+          required: true
+          description: "Database name slug from `list_databases`. Example: `app-db`."
+          schema:
+            type: string
+            x-speakeasy-param-force-new: true
+        - name: branch
+          in: path
+          required: true
+          description: "The name of the branch the dedicated read replica serves reads for. Example: `main`."
+          schema:
+            type: string
+            x-speakeasy-param-force-new: true
+        - name: dedicated_read_replica
+          in: path
+          required: true
+          description: The name of the dedicated read replica to upgrade.
+          schema:
+            type: string
+            x-speakeasy-param-force-new: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                postgres_major_version:
+                  type: string
+                  x-speakeasy-param-force-new: true
+                  description: The Postgres major version to upgrade to, e.g. `18`.
+              required:
+                - postgres_major_version
+      responses:
+        "201":
+          description: Returns the upgraded database branch
+          headers: {}
+          content:
+            application/json:
+              schema:
+                type: object
+                x-speakeasy-entity: PostgresDedicatedReadReplicaUpgrade
+                properties:
+                  id:
+                    type: string
+                    x-speakeasy-name-override: upgraded_branch_id
+                    description: The ID of the new branch that the upgrade created.
+                  name:
+                    type: string
+                    x-speakeasy-name-override: upgraded_branch_name
+                    description: >-
+                      The name of the new branch that the upgrade created. It matches the dedicated read replica's name.
+                required:
+                  - id
+                  - name
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+        "422":
+          description: Unprocessable Entity
+        "429":
+          description: Too Many Requests. Reduce the frequency of requests and try again soon.
+        "500":
+          description: Internal Server Error
 tags:
   - name: BackupPolicies
     description: |2

@@ -163,6 +163,7 @@ func (p *PlanetscaleProvider) Resources(ctx context.Context) []func() resource.R
 		NewPostgresBranchMaintenanceWindowResource,
 		NewPostgresBranchRoleResource,
 		NewPostgresDedicatedReadReplicaResource,
+		NewPostgresDedicatedReadReplicaUpgradeResource,
 		NewPostgresIPRestrictionResource,
 		NewPostgresRedactedBranchRoleResource,
 		NewVitessBackupPolicyResource,
