@@ -5486,7 +5486,92 @@ paths:
   /organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/switch-traffic: {}
   /organizations/{organization}/databases/{database}/branches/{branch}/neki-changes: {}
   /organizations/{organization}/databases/{database}/branches/{branch}/neki-changes/{id}: {}
-  /organizations/{organization}/databases/{database}/branches/{branch}/parameters: {}
+  /organizations/{organization}/databases/{database}/branches/{branch}/parameters:
+    get:
+      tags:
+        - Cluster parameters
+      operationId: get_postgres_branch_parameters
+      summary: List cluster parameters
+      responses:
+        "200":
+          description: Returns applied parameter values for Terraform.
+          headers: {}
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  parameters:
+                    type: object
+                    nullable: true
+                    description: Postgres parameter overrides, nested by namespace.
+                    additionalProperties:
+                      type: object
+                      additionalProperties:
+                        type: string
+                required:
+                  - parameters
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+        "422":
+          description: Unprocessable Entity
+        "429":
+          description: Too Many Requests. Reduce the frequency of requests and try again soon.
+        "500":
+          description: Internal Server Error
+      description: |2-
+                Returns the parameters for a branch. To update the parameters, use the "update_branch_change_request" endpoint.
+
+        ### Authorization
+        A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
+
+        **Service Token Accesses**
+         `read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
+
+        **OAuth Scopes**
+
+         | Resource | Scopes |
+        | :------- | :---------- |
+        | Organization | `read_branches` |
+        | Database | `read_branches` |
+        | Branch | `read_branch` |
+      x-speakeasy-entity-operation:
+        - PostgresBranch#read#2
+        - PostgresBranch#create#6
+      parameters:
+        - name: organization
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: database
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch
+          in: path
+          required: true
+          x-speakeasy-match: id
+          schema:
+            type: string
+        - name: parameters
+          in: query
+          required: false
+          x-speakeasy-terraform-ignore: schema
+          content:
+            application/json:
+              schema:
+                type: object
+                nullable: true
+                additionalProperties:
+                  type: object
+                  additionalProperties:
+                    type: string
   /organizations/{organization}/databases/{database}/branches/{branch}/passwords:
     get:
       tags:
@@ -10684,15 +10769,6 @@ paths:
                     type: integer
                     description: >-
                       The number of replicas. 0 is a single-node branch with no replicas. 2-8 is HA.
-                  parameters:
-                    type: object
-                    nullable: true
-                    additionalProperties:
-                      type: object
-                      additionalProperties:
-                        type: string
-                    description: >-
-                      Postgres parameter overrides, nested by namespace (pgconf, pgbouncer, patroni), e.g. { pgconf = { max_connections = "200" } }. Omitted parameters are reset to their defaults.
                   storage:
                     type: object
                     nullable: true

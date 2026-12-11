@@ -86,6 +86,9 @@ type PlanetScale struct {
 	//           Resources for viewing and updating database maintenance schedules, for PostgreSQL databases and Vitess databases (Enterprise only).
 	//
 	MaintenanceSchedules *MaintenanceSchedules
+	//           Resources for managing cluster configuration parameters.
+	//
+	ClusterParameters *ClusterParameters
 	//           Resources for managing database branch passwords.
 	//
 	DatabaseBranchPasswords *DatabaseBranchPasswords
@@ -229,6 +232,7 @@ func New(opts ...SDKOption) *PlanetScale {
 	sdk.KeyspaceConfigChanges = newKeyspaceConfigChanges(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceResizes = newKeyspaceResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.MaintenanceSchedules = newMaintenanceSchedules(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ClusterParameters = newClusterParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DatabaseBranchPasswords = newDatabaseBranchPasswords(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.APIBranchResizes = newAPIBranchResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Roles = newRoles(sdk, sdk.sdkConfiguration, sdk.hooks)

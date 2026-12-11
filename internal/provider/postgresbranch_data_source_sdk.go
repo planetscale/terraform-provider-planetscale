@@ -10,6 +10,29 @@ import (
 	"github.com/planetscale/terraform-provider-planetscale/internal/sdk/models/operations"
 )
 
+func (r *PostgresBranchDataSourceModel) RefreshFromOperationsGetPostgresBranchParametersResponseBody(ctx context.Context, resp *operations.GetPostgresBranchParametersResponseBody) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if resp != nil {
+		if resp.Parameters != nil {
+			r.Parameters = make(map[string]map[string]types.String, len(resp.Parameters))
+			for parametersKey, parametersValue := range resp.Parameters {
+				var parametersResult map[string]types.String
+				if len(parametersValue) > 0 {
+					parametersResult = make(map[string]types.String, len(parametersValue))
+					for key, value := range parametersValue {
+						parametersResult[key] = types.StringValue(value)
+					}
+				}
+
+				r.Parameters[parametersKey] = parametersResult
+			}
+		}
+	}
+
+	return diags
+}
+
 func (r *PostgresBranchDataSourceModel) RefreshFromOperationsGetPostgresBranchResponseBody(ctx context.Context, resp *operations.GetPostgresBranchResponseBody) diag.Diagnostics {
 	var diags diag.Diagnostics
 
@@ -26,20 +49,6 @@ func (r *PostgresBranchDataSourceModel) RefreshFromOperationsGetPostgresBranchRe
 		r.HTMLURL = types.StringValue(resp.HTMLURL)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
-		if resp.Parameters != nil {
-			r.Parameters = make(map[string]map[string]types.String, len(resp.Parameters))
-			for parametersKey, parametersValue := range resp.Parameters {
-				var parametersResult map[string]types.String
-				if len(parametersValue) > 0 {
-					parametersResult = make(map[string]types.String, len(parametersValue))
-					for key, value := range parametersValue {
-						parametersResult[key] = types.StringValue(value)
-					}
-				}
-
-				r.Parameters[parametersKey] = parametersResult
-			}
-		}
 		r.ParentBranch = types.StringPointerValue(resp.ParentBranch)
 		r.Ready = types.BoolValue(resp.Ready)
 		r.Region = types.StringValue(resp.Region)
@@ -65,6 +74,42 @@ func (r *PostgresBranchDataSourceModel) RefreshFromOperationsGetPostgresBranchRe
 	}
 
 	return diags
+}
+
+func (r *PostgresBranchDataSourceModel) ToOperationsGetPostgresBranchParametersRequest(ctx context.Context) (*operations.GetPostgresBranchParametersRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var organization string
+	organization = r.Organization.ValueString()
+
+	var database string
+	database = r.Database.ValueString()
+
+	var branch string
+	branch = r.ID.ValueString()
+
+	var parameters map[string]map[string]string
+	if r.Parameters != nil {
+		parameters = make(map[string]map[string]string)
+		for parametersKey := range r.Parameters {
+			parametersInst := make(map[string]string)
+			for key := range r.Parameters[parametersKey] {
+				var inst string
+				inst = r.Parameters[parametersKey][key].ValueString()
+
+				parametersInst[key] = inst
+			}
+			parameters[parametersKey] = parametersInst
+		}
+	}
+	out := operations.GetPostgresBranchParametersRequest{
+		Organization: organization,
+		Database:     database,
+		Branch:       branch,
+		Parameters:   parameters,
+	}
+
+	return &out, diags
 }
 
 func (r *PostgresBranchDataSourceModel) ToOperationsGetPostgresBranchRequest(ctx context.Context) (*operations.GetPostgresBranchRequest, diag.Diagnostics) {

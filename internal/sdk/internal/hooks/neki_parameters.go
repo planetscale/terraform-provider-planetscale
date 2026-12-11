@@ -48,7 +48,7 @@ func (c *nekiParametersClient) Do(req *http.Request) (*http.Response, error) {
 
 	managed, err := takeTerraformManagedParameters(req)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("decode prior Terraform Neki parameters: %w", err)
 	}
 	extensions, err := takeTerraformManagedExtensions(req)
 	if err != nil {
@@ -118,7 +118,7 @@ func takeTerraformManagedParameters(req *http.Request) (map[string]map[string]st
 	}
 
 	if err := json.Unmarshal([]byte(encoded), &managed); err != nil {
-		return nil, fmt.Errorf("decode prior Terraform Neki parameters: %w", err)
+		return nil, err
 	}
 
 	return managed, nil

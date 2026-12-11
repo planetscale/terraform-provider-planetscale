@@ -17,6 +17,11 @@ data "planetscale_postgres_branch" "my_postgresbranch" {
   database     = "...my_database..."
   id           = "...my_id..."
   organization = "...my_organization..."
+  parameters = {
+    key = {
+      # ...
+    }
+  }
 }
 ```
 
@@ -29,6 +34,10 @@ data "planetscale_postgres_branch" "my_postgresbranch" {
 - `id` (String) The ID of the branch
 - `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
+### Optional
+
+- `parameters` (Map of Map of String) Postgres parameter overrides, nested by namespace.
+
 ### Read-Only
 
 - `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
@@ -37,7 +46,6 @@ data "planetscale_postgres_branch" "my_postgresbranch" {
 - `encryption_key_id` (String) Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)
 - `html_url` (String) Planetscale app URL for the branch
 - `name` (String) The name of the branch
-- `parameters` (Map of Map of String) Postgres parameter overrides, nested by namespace (pgconf, pgbouncer, patroni), e.g. { pgconf = { max_connections = "200" } }. Omitted parameters are reset to their defaults.
 - `parent_branch` (String) The name of the parent branch from which the branch was created
 - `ready` (Boolean) Whether or not the branch is ready to serve queries
 - `region` (String) The region slug where the branch is hosted.

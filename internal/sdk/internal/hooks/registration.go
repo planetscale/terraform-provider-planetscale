@@ -13,6 +13,7 @@ func initHooks(h *Hooks) {
 	nekiShardReassignmentHook := NewNekiShardReassignmentHook()
 
 	h.registerSDKInitHook(NewPostgresBranchNoContentSkipHook())
+	h.registerSDKInitHook(&PostgresBranchParametersHook{})
 	h.registerSDKInitHook(NewPostgresBranchRegionSlugHook())
 	h.registerSDKInitHook(NewPostgresBouncerNoContentSkipHook())
 	h.registerSDKInitHook(NewVitessBranchNoContentSkipHook())

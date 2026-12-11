@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 156e2223-c8d0-4591-922d-3e4c474de609
 management:
-  docChecksum: f5d9c91e96be038dbde46afbda99e423
+  docChecksum: eb0836d963ef7d81655ae95dbd87c194
   docVersion: v1
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
@@ -583,6 +583,7 @@ trackedFiles:
   internal/sdk/branchchanges.go: {}
   internal/sdk/branchconfigchanges.go: {}
   internal/sdk/branchvitessparameters.go: {}
+  internal/sdk/clusterparameters.go: {}
   internal/sdk/databasebranches.go:
     id: 0bae7875cd9d
     pristine_git_object: fa7fcf53770dfab66ff0b41fb2abc57deae178e0
@@ -737,6 +738,7 @@ trackedFiles:
     id: e4f92de0a1c5
     pristine_git_object: 4029ccd13069ed892087aa806e0f167d8744c1db
   internal/sdk/models/operations/getpostgresbranchbackup.go: {}
+  internal/sdk/models/operations/getpostgresbranchparameters.go: {}
   internal/sdk/models/operations/getpostgresdatabase.go:
     id: 71f9d1711996
     pristine_git_object: 7cd4acb7ff08eda01a3578b71067a823d309a8e1
@@ -3494,6 +3496,16 @@ examples:
       responses:
         "201":
           application/json: {"id": "<id>", "name": "<value>"}
+  get_postgres_branch_parameters:
+    speakeasy-default-get-postgres-branch-parameters:
+      parameters:
+        path:
+          organization: "<value>"
+          database: "<value>"
+          branch: "<value>"
+      responses:
+        "200":
+          application/json: {"parameters": {"key": {"key": "<value>"}}}
 examplesVersion: 1.0.2
 generatedFiles:
   - .gitattributes

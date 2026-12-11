@@ -129,17 +129,6 @@ actions:
         description: >-
           The number of replicas. 0 is a single-node branch with no replicas. 2-8
           is HA.
-      parameters:
-        type: object
-        nullable: true
-        additionalProperties:
-          type: object
-          additionalProperties:
-            type: string
-        description: >-
-          Postgres parameter overrides, nested by namespace (pgconf, pgbouncer,
-          patroni), e.g. { pgconf = { max_connections = "200" } }. Omitted
-          parameters are reset to their defaults.
       storage:
         type: object
         nullable: true
@@ -203,6 +192,67 @@ actions:
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#postgres'].patch.responses['200'].content['application/json'].schema.properties.keyspace_count
     description: Remove keyspace_count (Vitess-only field)
     remove: true
+
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/parameters"].get.parameters
+    description: Replace the parameter list with branch identifiers and Terraform state for reconciliation.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/parameters"].get.responses["200"].content["application/json"].schema
+    description: Replace the wire array with the parameter map returned by the Terraform hook.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/parameters"].get
+    update:
+      operationId: get_postgres_branch_parameters
+      x-speakeasy-entity-operation:
+        - PostgresBranch#read#2
+        - PostgresBranch#create#6
+      parameters:
+        - name: organization
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: database
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch
+          in: path
+          required: true
+          x-speakeasy-match: id
+          schema:
+            type: string
+        - name: parameters
+          in: query
+          required: false
+          x-speakeasy-terraform-ignore: schema
+          content:
+            application/json:
+              schema:
+                type: object
+                nullable: true
+                additionalProperties:
+                  type: object
+                  additionalProperties:
+                    type: string
+      responses:
+        "200":
+          description: Returns applied parameter values for Terraform.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  parameters:
+                    type: object
+                    nullable: true
+                    description: Postgres parameter overrides, nested by namespace.
+                    additionalProperties:
+                      type: object
+                      additionalProperties:
+                        type: string
+                required:
+                  - parameters
 
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}#postgres'].patch.parameters[?@.name == 'branch']
     description: Add x-speakeasy-match to branch parameter
