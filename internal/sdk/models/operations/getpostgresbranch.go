@@ -282,8 +282,6 @@ type GetPostgresBranchResponseBody struct {
 	Region string `json:"region_slug"`
 	// The number of replicas. 0 is a single-node branch with no replicas. 2-8 is HA.
 	Replicas *int64 `json:"replicas,omitzero"`
-	// Postgres parameter overrides, nested by namespace (pgconf, pgbouncer, patroni), e.g. { pgconf = { max_connections = "200" } }. Omitted parameters are reset to their defaults.
-	Parameters map[string]map[string]string `json:"parameters,omitzero"`
 	// Storage configuration for non-Metal branches. These values are null for Metal cluster sizes.
 	Storage *GetPostgresBranchStorage `json:"storage,omitzero"`
 }
@@ -395,13 +393,6 @@ func (g *GetPostgresBranchResponseBody) GetReplicas() *int64 {
 		return nil
 	}
 	return g.Replicas
-}
-
-func (g *GetPostgresBranchResponseBody) GetParameters() map[string]map[string]string {
-	if g == nil {
-		return nil
-	}
-	return g.Parameters
 }
 
 func (g *GetPostgresBranchResponseBody) GetStorage() *GetPostgresBranchStorage {
