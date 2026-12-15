@@ -53,9 +53,6 @@ func (r *VitessBranchBackupDataSourceModel) RefreshFromOperationsGetVitessBranch
 func (r *VitessBranchBackupDataSourceModel) ToOperationsGetVitessBranchBackupRequest(ctx context.Context) (*operations.GetVitessBranchBackupRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
@@ -65,11 +62,14 @@ func (r *VitessBranchBackupDataSourceModel) ToOperationsGetVitessBranchBackupReq
 	var branch string
 	branch = r.Branch.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetVitessBranchBackupRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
 		Branch:       branch,
+		ID:           id,
 	}
 
 	return &out, diags

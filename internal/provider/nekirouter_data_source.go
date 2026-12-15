@@ -108,7 +108,7 @@ func (r *NekiRouterDataSource) Schema(ctx context.Context, req datasource.Schema
 			},
 			"target_cpu_utilization": schema.Int64Attribute{
 				Computed:    true,
-				Description: `The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70`,
+				Description: `The target average CPU utilization percentage when autoscaling`,
 			},
 		},
 	}
@@ -158,7 +158,7 @@ func (r *NekiRouterDataSource) Read(ctx context.Context, req datasource.ReadRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiRouters.GetRouter(ctx, *request)
+	res, err := r.client.NekiRouters.GetRouter(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -189,7 +189,7 @@ func (r *NekiRouterDataSource) Read(ctx context.Context, req datasource.ReadRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiRouterParameters.GetNekiRouterParameters(ctx, *request1)
+	res1, err := r.client.NekiRouterParameters.GetNekiRouterParameters(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {

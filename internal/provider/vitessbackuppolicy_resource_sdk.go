@@ -169,19 +169,19 @@ func (r *VitessBackupPolicyResourceModel) ToOperationsCreateVitessBackupPolicyRe
 func (r *VitessBackupPolicyResourceModel) ToOperationsDeleteVitessBackupPolicyRequest(ctx context.Context) (*operations.DeleteVitessBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.DeleteVitessBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags
@@ -190,19 +190,19 @@ func (r *VitessBackupPolicyResourceModel) ToOperationsDeleteVitessBackupPolicyRe
 func (r *VitessBackupPolicyResourceModel) ToOperationsGetVitessBackupPolicyRequest(ctx context.Context) (*operations.GetVitessBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetVitessBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags
@@ -211,14 +211,14 @@ func (r *VitessBackupPolicyResourceModel) ToOperationsGetVitessBackupPolicyReque
 func (r *VitessBackupPolicyResourceModel) ToOperationsUpdateVitessBackupPolicyRequest(ctx context.Context) (*operations.UpdateVitessBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
+
+	var id string
+	id = r.ID.ValueString()
 
 	body, bodyDiags := r.ToOperationsUpdateVitessBackupPolicyRequestBody(ctx)
 	diags.Append(bodyDiags...)
@@ -228,9 +228,9 @@ func (r *VitessBackupPolicyResourceModel) ToOperationsUpdateVitessBackupPolicyRe
 	}
 
 	out := operations.UpdateVitessBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 		Body:         body,
 	}
 

@@ -49,7 +49,7 @@ func (r *VitessKeyspacesDataSource) Schema(ctx context.Context, req datasource.S
 		Attributes: map[string]schema.Attribute{
 			"branch": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the branch`,
+				Description: `Branch name from ` + "`" + `list_branches` + "`" + `. Example: ` + "`" + `main` + "`" + `.`,
 			},
 			"data": schema.ListNestedAttribute{
 				Computed: true,
@@ -115,6 +115,7 @@ func (r *VitessKeyspacesDataSource) Schema(ctx context.Context, req datasource.S
 									Description: `The replication durability strategy`,
 								},
 							},
+							Description: `Replication durability configuration`,
 						},
 						"resize_in_progress": schema.BoolAttribute{
 							Computed:    true,
@@ -148,6 +149,7 @@ func (r *VitessKeyspacesDataSource) Schema(ctx context.Context, req datasource.S
 									Description: `Replication lag in seconds that trips the throttler`,
 								},
 							},
+							Description: `Tablet throttler configuration`,
 						},
 						"updated_at": schema.StringAttribute{
 							Computed:    true,
@@ -173,17 +175,18 @@ func (r *VitessKeyspacesDataSource) Schema(ctx context.Context, req datasource.S
 									Description: `Enable VPlayer batching`,
 								},
 							},
+							Description: `VReplication configuration`,
 						},
 					},
 				},
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database the branch belongs to`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the branch belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 			"type": schema.StringAttribute{
 				Computed:    true,
@@ -237,7 +240,7 @@ func (r *VitessKeyspacesDataSource) Read(ctx context.Context, req datasource.Rea
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchKeyspaces.ListKeyspaces(ctx, *request)
+	res, err := r.client.Keyspaces.ListKeyspaces(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

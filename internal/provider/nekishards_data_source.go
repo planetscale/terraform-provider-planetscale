@@ -138,7 +138,7 @@ func (r *NekiShardsDataSource) Read(ctx context.Context, req datasource.ReadRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShards.ListNekiShards(ctx, *request)
+	res, err := r.client.NekiShards.ListNekiShards(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

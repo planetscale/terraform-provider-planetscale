@@ -12,34 +12,26 @@ import (
 	"github.com/planetscale/terraform-provider-planetscale/internal/sdk/models/errors"
 	"github.com/planetscale/terraform-provider-planetscale/internal/sdk/models/operations"
 	"github.com/planetscale/terraform-provider-planetscale/internal/sdk/polling"
-	"github.com/spyzhov/ajson"
 	"net/http"
 	"time"
 )
 
-// DatabaseBranchKeyspaces -           Resources for managing keyspaces.
-type DatabaseBranchKeyspaces struct {
+type NekiShardConfigurationProfiles struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newDatabaseBranchKeyspaces(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *DatabaseBranchKeyspaces {
-	return &DatabaseBranchKeyspaces{
+func newNekiShardConfigurationProfiles(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *NekiShardConfigurationProfiles {
+	return &NekiShardConfigurationProfiles{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
 	}
 }
 
-// ListKeyspaces - Get keyspaces
-// ### Authorization
-// A service token   must have at least one of the following access   in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`
-func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request operations.ListKeyspacesRequest, opts ...operations.Option) (*operations.ListKeyspacesResponse, error) {
+// ListNekiConfigurationProfiles - List configuration profiles for a Neki branch
+func (s *NekiShardConfigurationProfiles) ListNekiConfigurationProfiles(ctx context.Context, request operations.ListNekiConfigurationProfilesRequest, opts ...operations.Option) (*operations.ListNekiConfigurationProfilesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -57,7 +49,7 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 	} else {
 		baseURL = *o.ServerURL
 	}
-	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces", request, nil)
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles", request, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -67,7 +59,7 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "list_keyspaces",
+		OperationID:      "list_neki_configuration_profiles",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -76,7 +68,6 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 	if timeout == nil {
 		timeout = s.sdkConfiguration.Timeout
 	}
-	paginationCtx := ctx
 
 	if timeout != nil {
 		var cancel context.CancelFunc
@@ -90,10 +81,6 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
-
-	if err := utils.PopulateQueryParams(ctx, req, request, nil, nil); err != nil {
-		return nil, fmt.Errorf("error populating query params: %w", err)
-	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
 		return nil, err
@@ -132,47 +119,10 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 		}
 	}
 
-	res := &operations.ListKeyspacesResponse{
+	res := &operations.ListNekiConfigurationProfilesResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: httpRes.Header.Get("Content-Type"),
 		RawResponse: httpRes,
-	}
-	res.Next = func() (*operations.ListKeyspacesResponse, error) {
-		rawBody, err := utils.ConsumeRawBody(httpRes)
-		if err != nil {
-			return nil, err
-		}
-
-		b, err := ajson.Unmarshal(rawBody)
-		if err != nil {
-			return nil, err
-		}
-		var p int64 = 1
-		if request.Page != nil {
-			p = *request.Page
-		}
-		nP := int64(p + 1)
-		r, err := ajson.Eval(b, "$.data")
-		if err != nil {
-			return nil, err
-		}
-		if !r.IsArray() {
-			return nil, nil
-		}
-		arr, err := r.GetArray()
-		if err != nil {
-			return nil, err
-		}
-		if len(arr) == 0 {
-			return nil, nil
-		}
-		request.Page = &nP
-
-		return s.ListKeyspaces(
-			paginationCtx,
-			request,
-			opts...,
-		)
 	}
 
 	switch {
@@ -184,12 +134,12 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 				return nil, err
 			}
 
-			var out operations.ListKeyspacesResponseBody
+			var out []operations.ListNekiConfigurationProfilesResponseBody
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.Object = &out
+			res.ResponseBodies = out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {
@@ -221,14 +171,8 @@ func (s *DatabaseBranchKeyspaces) ListKeyspaces(ctx context.Context, request ope
 
 }
 
-// CreateKeyspace - Create a keyspace
-// ### Authorization
-// A service token   must have at least one of the following access   in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_branch`
-func (s *DatabaseBranchKeyspaces) CreateKeyspace(ctx context.Context, request operations.CreateKeyspaceRequest, opts ...operations.Option) (*operations.CreateKeyspaceResponse, error) {
+// CreateNekiConfigurationProfile - Create a configuration profile for a Neki branch
+func (s *NekiShardConfigurationProfiles) CreateNekiConfigurationProfile(ctx context.Context, request operations.CreateNekiConfigurationProfileRequest, opts ...operations.Option) (*operations.CreateNekiConfigurationProfileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -246,7 +190,7 @@ func (s *DatabaseBranchKeyspaces) CreateKeyspace(ctx context.Context, request op
 	} else {
 		baseURL = *o.ServerURL
 	}
-	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces", request, nil)
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles", request, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -256,7 +200,7 @@ func (s *DatabaseBranchKeyspaces) CreateKeyspace(ctx context.Context, request op
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "create_keyspace",
+		OperationID:      "create_neki_configuration_profile",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -323,14 +267,14 @@ func (s *DatabaseBranchKeyspaces) CreateKeyspace(ctx context.Context, request op
 		}
 	}
 
-	res := &operations.CreateKeyspaceResponse{
+	res := &operations.CreateNekiConfigurationProfileResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: httpRes.Header.Get("Content-Type"),
 		RawResponse: httpRes,
 	}
 
 	switch {
-	case httpRes.StatusCode == 200:
+	case httpRes.StatusCode == 201:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
@@ -338,7 +282,7 @@ func (s *DatabaseBranchKeyspaces) CreateKeyspace(ctx context.Context, request op
 				return nil, err
 			}
 
-			var out operations.CreateKeyspaceResponseBody
+			var out operations.CreateNekiConfigurationProfileResponseBody
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
@@ -375,14 +319,8 @@ func (s *DatabaseBranchKeyspaces) CreateKeyspace(ctx context.Context, request op
 
 }
 
-// GetKeyspace - Get a keyspace
-// ### Authorization
-// A service token   must have at least one of the following access   in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`
-func (s *DatabaseBranchKeyspaces) GetKeyspace(ctx context.Context, request operations.GetKeyspaceRequest, opts ...operations.Option) (*operations.GetKeyspaceResponse, error) {
+// GetNekiConfigurationProfile - Get a configuration profile for a Neki branch
+func (s *NekiShardConfigurationProfiles) GetNekiConfigurationProfile(ctx context.Context, request operations.GetNekiConfigurationProfileRequest, opts ...operations.Option) (*operations.GetNekiConfigurationProfileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionPolling,
@@ -401,7 +339,7 @@ func (s *DatabaseBranchKeyspaces) GetKeyspace(ctx context.Context, request opera
 	} else {
 		baseURL = *o.ServerURL
 	}
-	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}", request, nil)
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}", request, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -411,7 +349,7 @@ func (s *DatabaseBranchKeyspaces) GetKeyspace(ctx context.Context, request opera
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "get_keyspace",
+		OperationID:      "get_neki_configuration_profile",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -445,13 +383,13 @@ func (s *DatabaseBranchKeyspaces) GetKeyspace(ctx context.Context, request opera
 	if o.Polling != nil {
 		switch o.Polling.Name {
 		case "WaitForReady":
-			return s.getKeyspaceWaitForReady(ctx, hookCtx, req, o)
+			return s.getNekiConfigurationProfileWaitForReady(ctx, hookCtx, req, o)
 		}
 	}
 
-	return s.getKeyspace(ctx, hookCtx, req, o)
+	return s.getNekiConfigurationProfile(ctx, hookCtx, req, o)
 }
-func (s *DatabaseBranchKeyspaces) getKeyspace(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetKeyspaceResponse, error) {
+func (s *NekiShardConfigurationProfiles) getNekiConfigurationProfile(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetNekiConfigurationProfileResponse, error) {
 	var err error
 
 	req, err = s.hooks.BeforeRequest(hooks.BeforeRequestContext{HookContext: hookCtx}, req)
@@ -483,7 +421,7 @@ func (s *DatabaseBranchKeyspaces) getKeyspace(ctx context.Context, hookCtx hooks
 		}
 	}
 
-	res := &operations.GetKeyspaceResponse{
+	res := &operations.GetNekiConfigurationProfileResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: httpRes.Header.Get("Content-Type"),
 		RawResponse: httpRes,
@@ -498,7 +436,7 @@ func (s *DatabaseBranchKeyspaces) getKeyspace(ctx context.Context, hookCtx hooks
 				return nil, err
 			}
 
-			var out operations.GetKeyspaceResponseBody
+			var out operations.GetNekiConfigurationProfileResponseBody
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
@@ -535,7 +473,7 @@ func (s *DatabaseBranchKeyspaces) getKeyspace(ctx context.Context, hookCtx hooks
 
 }
 
-// Use with GetKeyspace by adding the operations.WithPolling option.
+// Use with GetNekiConfigurationProfile by adding the operations.WithPolling option.
 // Responses are returned when enabling polling, however additional errors may
 // be returned:
 //   - polling.FailureCriteriaError: If the polling option has explicit failure
@@ -543,11 +481,11 @@ func (s *DatabaseBranchKeyspaces) getKeyspace(ctx context.Context, hookCtx hooks
 //   - polling.LimitCountError: When polling has reached the maximum number of
 //     attempts. Use the polling.WithLimitCountOverride polling option to
 //     override the predefined limit.
-func (s *DatabaseBranchKeyspaces) GetKeyspaceWaitForReady() polling.ConfigFunc {
+func (s *NekiShardConfigurationProfiles) GetNekiConfigurationProfileWaitForReady() polling.ConfigFunc {
 	return func(pollingOpts ...polling.Option) (*polling.Config, error) {
-		defaultDelaySeconds := 30
+		defaultDelaySeconds := 0
 		defaultIntervalSeconds := 10
-		defaultLimitCount := 180
+		defaultLimitCount := 90
 		result := &polling.Config{
 			DelaySeconds:    &defaultDelaySeconds,
 			IntervalSeconds: &defaultIntervalSeconds,
@@ -565,16 +503,16 @@ func (s *DatabaseBranchKeyspaces) GetKeyspaceWaitForReady() polling.ConfigFunc {
 	}
 }
 
-func (s *DatabaseBranchKeyspaces) getKeyspaceWaitForReady(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetKeyspaceResponse, error) {
+func (s *NekiShardConfigurationProfiles) getNekiConfigurationProfileWaitForReady(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetNekiConfigurationProfileResponse, error) {
 	if o.Polling == nil || o.Polling.LimitCount == nil {
-		return s.getKeyspace(ctx, hookCtx, req, o)
+		return s.getNekiConfigurationProfile(ctx, hookCtx, req, o)
 	}
 
 	if o.Polling.DelaySeconds != nil {
 		time.Sleep(time.Duration(*o.Polling.DelaySeconds) * time.Second)
 	}
 
-	var res *operations.GetKeyspaceResponse
+	var res *operations.GetNekiConfigurationProfileResponse
 
 	for i := 1; i <= *o.Polling.LimitCount; i++ {
 		// Ensure request body, if exists, is not empty on subsequent requests.
@@ -590,7 +528,7 @@ func (s *DatabaseBranchKeyspaces) getKeyspaceWaitForReady(ctx context.Context, h
 
 		var err error
 
-		res, err = s.getKeyspace(ctx, hookCtx, req, o)
+		res, err = s.getNekiConfigurationProfile(ctx, hookCtx, req, o)
 
 		if err != nil {
 			return res, err
@@ -603,19 +541,7 @@ func (s *DatabaseBranchKeyspaces) getKeyspaceWaitForReady(ctx context.Context, h
 		}
 
 		if successCriteriaMet {
-			successCriteriaMet = res.Object.Ready == true
-		}
-
-		if successCriteriaMet {
-			successCriteriaMet = res.Object.Resizing == false
-		}
-
-		if successCriteriaMet {
-			successCriteriaMet = res.Object.ResizePending == false
-		}
-
-		if successCriteriaMet {
-			successCriteriaMet = res.Object.ConfigChangeInProgress == false
+			successCriteriaMet = res.Object.State == "ready"
 		}
 
 		if successCriteriaMet {
@@ -630,14 +556,8 @@ func (s *DatabaseBranchKeyspaces) getKeyspaceWaitForReady(ctx context.Context, h
 	return res, &polling.LimitCountError{Limit: *o.Polling.LimitCount}
 }
 
-// DeleteKeyspace - Delete a keyspace
-// ### Authorization
-// A service token   must have at least one of the following access   in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_branch`, `delete_production_branch`
-func (s *DatabaseBranchKeyspaces) DeleteKeyspace(ctx context.Context, request operations.DeleteKeyspaceRequest, opts ...operations.Option) (*operations.DeleteKeyspaceResponse, error) {
+// UpdateNekiConfigurationProfile - Update a configuration profile for a Neki branch
+func (s *NekiShardConfigurationProfiles) UpdateNekiConfigurationProfile(ctx context.Context, request operations.UpdateNekiConfigurationProfileRequest, opts ...operations.Option) (*operations.UpdateNekiConfigurationProfileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -655,7 +575,7 @@ func (s *DatabaseBranchKeyspaces) DeleteKeyspace(ctx context.Context, request op
 	} else {
 		baseURL = *o.ServerURL
 	}
-	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}", request, nil)
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}", request, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -665,7 +585,155 @@ func (s *DatabaseBranchKeyspaces) DeleteKeyspace(ctx context.Context, request op
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "delete_keyspace",
+		OperationID:      "update_neki_configuration_profile",
+		OAuth2Scopes:     nil,
+		SecuritySource:   s.sdkConfiguration.Security,
+	}
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "Body", "json", `request:"mediaType=application/json"`)
+	if err != nil {
+		return nil, err
+	}
+
+	timeout := o.Timeout
+	if timeout == nil {
+		timeout = s.sdkConfiguration.Timeout
+	}
+
+	if timeout != nil {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, *timeout)
+		defer cancel()
+	}
+
+	req, err := http.NewRequestWithContext(ctx, "PATCH", opURL, bodyReader)
+	if err != nil {
+		return nil, fmt.Errorf("error creating request: %w", err)
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
+	if reqContentType != "" {
+		req.Header.Set("Content-Type", reqContentType)
+	}
+
+	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
+		return nil, err
+	}
+
+	for k, v := range o.SetHeaders {
+		req.Header.Set(k, v)
+	}
+
+	req, err = s.hooks.BeforeRequest(hooks.BeforeRequestContext{HookContext: hookCtx}, req)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := s.sdkConfiguration.Client.Do(req)
+	if err != nil || httpRes == nil {
+		if err != nil {
+			err = fmt.Errorf("error sending request: %w", err)
+		} else {
+			err = fmt.Errorf("error sending request: no response")
+		}
+
+		_, err = s.hooks.AfterError(hooks.AfterErrorContext{HookContext: hookCtx}, nil, err)
+		return nil, err
+	} else if utils.MatchStatusCodes([]string{}, httpRes.StatusCode) {
+		_httpRes, err := s.hooks.AfterError(hooks.AfterErrorContext{HookContext: hookCtx}, httpRes, nil)
+		if err != nil {
+			return nil, err
+		} else if _httpRes != nil {
+			httpRes = _httpRes
+		}
+	} else {
+		httpRes, err = s.hooks.AfterSuccess(hooks.AfterSuccessContext{HookContext: hookCtx}, httpRes)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	res := &operations.UpdateNekiConfigurationProfileResponse{
+		StatusCode:  httpRes.StatusCode,
+		ContentType: httpRes.Header.Get("Content-Type"),
+		RawResponse: httpRes,
+	}
+
+	switch {
+	case httpRes.StatusCode == 200:
+		switch {
+		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+
+			var out operations.UpdateNekiConfigurationProfileResponseBody
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.Object = &out
+		default:
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+			return nil, errors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	case httpRes.StatusCode == 401:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
+	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 422:
+		fallthrough
+	case httpRes.StatusCode == 429:
+		utils.DrainBody(httpRes)
+	case httpRes.StatusCode == 500:
+		utils.DrainBody(httpRes)
+	default:
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+		return nil, errors.NewAPIError("unknown status code returned", httpRes.StatusCode, string(rawBody), httpRes)
+	}
+
+	return res, nil
+
+}
+
+// DeleteNekiConfigurationProfile - Delete a configuration profile for a Neki branch
+func (s *NekiShardConfigurationProfiles) DeleteNekiConfigurationProfile(ctx context.Context, request operations.DeleteNekiConfigurationProfileRequest, opts ...operations.Option) (*operations.DeleteNekiConfigurationProfileResponse, error) {
+	o := operations.Options{}
+	supportedOptions := []string{
+		operations.SupportedOptionTimeout,
+	}
+
+	for _, opt := range opts {
+		if err := opt(&o, supportedOptions...); err != nil {
+			return nil, fmt.Errorf("error applying option: %w", err)
+		}
+	}
+
+	var baseURL string
+	if o.ServerURL == nil {
+		baseURL = utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	} else {
+		baseURL = *o.ServerURL
+	}
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}", request, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error generating URL: %w", err)
+	}
+
+	hookCtx := hooks.HookContext{
+		SDK:              s.rootSDK,
+		SDKConfiguration: s.sdkConfiguration,
+		BaseURL:          baseURL,
+		Context:          ctx,
+		OperationID:      "delete_neki_configuration_profile",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -725,7 +793,129 @@ func (s *DatabaseBranchKeyspaces) DeleteKeyspace(ctx context.Context, request op
 		}
 	}
 
-	res := &operations.DeleteKeyspaceResponse{
+	res := &operations.DeleteNekiConfigurationProfileResponse{
+		StatusCode:  httpRes.StatusCode,
+		ContentType: httpRes.Header.Get("Content-Type"),
+		RawResponse: httpRes,
+	}
+
+	switch {
+	case httpRes.StatusCode == 204:
+		utils.DrainBody(httpRes)
+	case httpRes.StatusCode == 401:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
+	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 422:
+		fallthrough
+	case httpRes.StatusCode == 429:
+		utils.DrainBody(httpRes)
+	case httpRes.StatusCode == 500:
+		utils.DrainBody(httpRes)
+	default:
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+		return nil, errors.NewAPIError("unknown status code returned", httpRes.StatusCode, string(rawBody), httpRes)
+	}
+
+	return res, nil
+
+}
+
+// RunNekiConfigurationProfileMaintenance - Run maintenance for a Neki configuration profile
+func (s *NekiShardConfigurationProfiles) RunNekiConfigurationProfileMaintenance(ctx context.Context, request operations.RunNekiConfigurationProfileMaintenanceRequest, opts ...operations.Option) (*operations.RunNekiConfigurationProfileMaintenanceResponse, error) {
+	o := operations.Options{}
+	supportedOptions := []string{
+		operations.SupportedOptionTimeout,
+	}
+
+	for _, opt := range opts {
+		if err := opt(&o, supportedOptions...); err != nil {
+			return nil, fmt.Errorf("error applying option: %w", err)
+		}
+	}
+
+	var baseURL string
+	if o.ServerURL == nil {
+		baseURL = utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	} else {
+		baseURL = *o.ServerURL
+	}
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/maintenance", request, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error generating URL: %w", err)
+	}
+
+	hookCtx := hooks.HookContext{
+		SDK:              s.rootSDK,
+		SDKConfiguration: s.sdkConfiguration,
+		BaseURL:          baseURL,
+		Context:          ctx,
+		OperationID:      "run_neki_configuration_profile_maintenance",
+		OAuth2Scopes:     nil,
+		SecuritySource:   s.sdkConfiguration.Security,
+	}
+
+	timeout := o.Timeout
+	if timeout == nil {
+		timeout = s.sdkConfiguration.Timeout
+	}
+
+	if timeout != nil {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, *timeout)
+		defer cancel()
+	}
+
+	req, err := http.NewRequestWithContext(ctx, "POST", opURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error creating request: %w", err)
+	}
+	req.Header.Set("Accept", "*/*")
+	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
+
+	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
+		return nil, err
+	}
+
+	for k, v := range o.SetHeaders {
+		req.Header.Set(k, v)
+	}
+
+	req, err = s.hooks.BeforeRequest(hooks.BeforeRequestContext{HookContext: hookCtx}, req)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := s.sdkConfiguration.Client.Do(req)
+	if err != nil || httpRes == nil {
+		if err != nil {
+			err = fmt.Errorf("error sending request: %w", err)
+		} else {
+			err = fmt.Errorf("error sending request: no response")
+		}
+
+		_, err = s.hooks.AfterError(hooks.AfterErrorContext{HookContext: hookCtx}, nil, err)
+		return nil, err
+	} else if utils.MatchStatusCodes([]string{}, httpRes.StatusCode) {
+		_httpRes, err := s.hooks.AfterError(hooks.AfterErrorContext{HookContext: hookCtx}, httpRes, nil)
+		if err != nil {
+			return nil, err
+		} else if _httpRes != nil {
+			httpRes = _httpRes
+		}
+	} else {
+		httpRes, err = s.hooks.AfterSuccess(hooks.AfterSuccessContext{HookContext: hookCtx}, httpRes)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	res := &operations.RunNekiConfigurationProfileMaintenanceResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: httpRes.Header.Get("Content-Type"),
 		RawResponse: httpRes,

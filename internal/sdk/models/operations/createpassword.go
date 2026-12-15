@@ -111,11 +111,11 @@ func (c *CreatePasswordRequestBody) GetDirectVtgate() *bool {
 }
 
 type CreatePasswordRequest struct {
-	// The name of the organization the password belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the password belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch the password belongs to
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string                     `pathParam:"style=simple,explode=false,name=branch"`
 	Body   *CreatePasswordRequestBody `request:"mediaType=application/json"`
 }
@@ -184,6 +184,7 @@ func (e *CreatePasswordRoleResponse) IsExact() bool {
 	return false
 }
 
+// CreatePasswordActor - The user who created the password
 type CreatePasswordActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -268,6 +269,7 @@ func (c *CreatePasswordAvailabilityZone) GetDefault() bool {
 	return c.Default
 }
 
+// CreatePasswordRegion - The region in which the password's branch operates
 type CreatePasswordRegion struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -294,7 +296,8 @@ type CreatePasswordRegion struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy CreatePasswordTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                            `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []CreatePasswordAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -407,6 +410,7 @@ func (c *CreatePasswordRegion) GetAvailabilityZones() []CreatePasswordAvailabili
 	return c.AvailabilityZones
 }
 
+// CreatePasswordDatabaseBranch - The branch for which the password was issued
 type CreatePasswordDatabaseBranch struct {
 	// The name for the branch
 	Name string `json:"name"`
@@ -486,9 +490,11 @@ type CreatePasswordResponseBody struct {
 	// The regional host URL
 	AccessHostRegionalURL string `json:"access_host_regional_url"`
 	// The read-only replica host URLs
-	AccessHostRegionalUrls []string             `json:"access_host_regional_urls"`
-	Actor                  *CreatePasswordActor `json:"actor"`
-	Region                 CreatePasswordRegion `json:"region"`
+	AccessHostRegionalUrls []string `json:"access_host_regional_urls"`
+	// The user who created the password
+	Actor *CreatePasswordActor `json:"actor"`
+	// The region in which the password's branch operates
+	Region CreatePasswordRegion `json:"region"`
 	// The username for the password
 	Username string `json:"username"`
 	// The plaintext password. Null except in the response from the create endpoint.
@@ -498,7 +504,8 @@ type CreatePasswordResponseBody struct {
 	// Whether or not the password is scoped to a read-only region
 	ReadOnlyRegion bool `json:"read_only_region"`
 	// Whether or not the password can be renewed
-	Renewable      bool                         `json:"renewable"`
+	Renewable bool `json:"renewable"`
+	// The branch for which the password was issued
 	DatabaseBranch CreatePasswordDatabaseBranch `json:"database_branch"`
 }
 

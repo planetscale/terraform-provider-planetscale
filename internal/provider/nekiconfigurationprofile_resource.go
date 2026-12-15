@@ -194,6 +194,7 @@ func (r *NekiConfigurationProfileResource) Schema(ctx context.Context, req resou
 						Description: `The storage throughput in MiB/s.`,
 					},
 				},
+				Description: `The storage configuration for the configuration profile`,
 			},
 		},
 	}
@@ -243,7 +244,7 @@ func (r *NekiConfigurationProfileResource) Create(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfiles.CreateNekiConfigurationProfile(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfiles.CreateNekiConfigurationProfile(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -283,9 +284,9 @@ func (r *NekiConfigurationProfileResource) Create(ctx context.Context, req resou
 
 	getNekiConfigurationProfileOptions := make([]operations.Option, 0, 1)
 	getNekiConfigurationProfileOptions = append(getNekiConfigurationProfileOptions, operations.WithPolling(
-		r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfileWaitForReady(),
+		r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfileWaitForReady(),
 	))
-	res1, err := r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request1, getNekiConfigurationProfileOptions...)
+	res1, err := r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request1, getNekiConfigurationProfileOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -322,7 +323,7 @@ func (r *NekiConfigurationProfileResource) Create(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res2, err := r.client.APINekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(ctx, *request2)
+	res2, err := r.client.NekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(ctx, *request2)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {
@@ -359,7 +360,7 @@ func (r *NekiConfigurationProfileResource) Create(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res3, err := r.client.APINekiShardConfigurationProfiles.RunNekiConfigurationProfileMaintenance(ctx, *request3)
+	res3, err := r.client.NekiShardConfigurationProfiles.RunNekiConfigurationProfileMaintenance(ctx, *request3)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res3 != nil && res3.RawResponse != nil {
@@ -390,9 +391,9 @@ func (r *NekiConfigurationProfileResource) Create(ctx context.Context, req resou
 
 	getNekiConfigurationProfileOptions1 := make([]operations.Option, 0, 1)
 	getNekiConfigurationProfileOptions1 = append(getNekiConfigurationProfileOptions1, operations.WithPolling(
-		r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfileWaitForReady(),
+		r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfileWaitForReady(),
 	))
-	res4, err := r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request4, getNekiConfigurationProfileOptions1...)
+	res4, err := r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request4, getNekiConfigurationProfileOptions1...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res4 != nil && res4.RawResponse != nil {
@@ -429,7 +430,7 @@ func (r *NekiConfigurationProfileResource) Create(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res5, err := r.client.APINekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request5)
+	res5, err := r.client.NekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request5)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res5 != nil && res5.RawResponse != nil {
@@ -489,7 +490,7 @@ func (r *NekiConfigurationProfileResource) Read(ctx context.Context, req resourc
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -524,7 +525,7 @@ func (r *NekiConfigurationProfileResource) Read(ctx context.Context, req resourc
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request1)
+	res1, err := r.client.NekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -578,7 +579,7 @@ func (r *NekiConfigurationProfileResource) Update(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -615,7 +616,7 @@ func (r *NekiConfigurationProfileResource) Update(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiShardConfigurationProfiles.RunNekiConfigurationProfileMaintenance(ctx, *request1)
+	res1, err := r.client.NekiShardConfigurationProfiles.RunNekiConfigurationProfileMaintenance(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -646,9 +647,9 @@ func (r *NekiConfigurationProfileResource) Update(ctx context.Context, req resou
 
 	getNekiConfigurationProfileOptions := make([]operations.Option, 0, 1)
 	getNekiConfigurationProfileOptions = append(getNekiConfigurationProfileOptions, operations.WithPolling(
-		r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfileWaitForReady(),
+		r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfileWaitForReady(),
 	))
-	res2, err := r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request2, getNekiConfigurationProfileOptions...)
+	res2, err := r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request2, getNekiConfigurationProfileOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {
@@ -685,7 +686,7 @@ func (r *NekiConfigurationProfileResource) Update(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res3, err := r.client.APINekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request3)
+	res3, err := r.client.NekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request3)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res3 != nil && res3.RawResponse != nil {
@@ -745,7 +746,7 @@ func (r *NekiConfigurationProfileResource) Delete(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfiles.DeleteNekiConfigurationProfile(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfiles.DeleteNekiConfigurationProfile(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

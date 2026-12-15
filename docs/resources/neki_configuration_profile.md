@@ -35,7 +35,7 @@ Cluster size, replica, parameter, and PostgreSQL version changes update in place
 - `postgres_minor_version` (Number) The PostgreSQL minor version for the configuration profile. Requires postgres_major_version when specified.
 - `read_only_replicas` (Number) The new number of read-only replicas for the configuration profile
 - `replicas` (Number) The new number of replicas for the configuration profile
-- `storage` (Attributes) (see [below for nested schema](#nestedatt--storage))
+- `storage` (Attributes) The storage configuration for the configuration profile (see [below for nested schema](#nestedatt--storage))
 
 ### Read-Only
 

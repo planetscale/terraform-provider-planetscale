@@ -39,6 +39,30 @@ func (l *ListOrganizationsRequest) GetPerPage() *int64 {
 	return l.PerPage
 }
 
+// ListOrganizationsMcpAccessLevel - The query access level MCP clients can be granted for the organization
+type ListOrganizationsMcpAccessLevel string
+
+const (
+	ListOrganizationsMcpAccessLevelNone      ListOrganizationsMcpAccessLevel = "none"
+	ListOrganizationsMcpAccessLevelReadOnly  ListOrganizationsMcpAccessLevel = "read_only"
+	ListOrganizationsMcpAccessLevelReadWrite ListOrganizationsMcpAccessLevel = "read_write"
+)
+
+func (e ListOrganizationsMcpAccessLevel) ToPointer() *ListOrganizationsMcpAccessLevel {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListOrganizationsMcpAccessLevel) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "read_only", "read_write":
+			return true
+		}
+	}
+	return false
+}
+
 type ListOrganizationsData struct {
 	// The ID for the organization
 	ID string `json:"id"`
@@ -86,8 +110,8 @@ type ListOrganizationsData struct {
 	AllowLlmUsage bool `json:"allow_llm_usage"`
 	// Whether or not LLM usage is blocked for the organization. When true, LLM-powered features are disabled and can't be enabled
 	LlmUsageBlocked bool `json:"llm_usage_blocked"`
-	// The query access level MCP clients can be granted for the organization (none, read_only, or read_write)
-	McpAccessLevel string `json:"mcp_access_level"`
+	// The query access level MCP clients can be granted for the organization
+	McpAccessLevel ListOrganizationsMcpAccessLevel `json:"mcp_access_level"`
 }
 
 func (l *ListOrganizationsData) GetID() string {
@@ -251,9 +275,9 @@ func (l *ListOrganizationsData) GetLlmUsageBlocked() bool {
 	return l.LlmUsageBlocked
 }
 
-func (l *ListOrganizationsData) GetMcpAccessLevel() string {
+func (l *ListOrganizationsData) GetMcpAccessLevel() ListOrganizationsMcpAccessLevel {
 	if l == nil {
-		return ""
+		return ListOrganizationsMcpAccessLevel("")
 	}
 	return l.McpAccessLevel
 }

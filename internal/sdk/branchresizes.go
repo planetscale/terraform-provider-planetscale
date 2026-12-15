@@ -17,14 +17,14 @@ import (
 	"time"
 )
 
-type APIBranchResizes struct {
+type BranchResizes struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newAPIBranchResizes(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *APIBranchResizes {
-	return &APIBranchResizes{
+func newBranchResizes(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *BranchResizes {
+	return &BranchResizes{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -32,21 +32,7 @@ func newAPIBranchResizes(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration
 }
 
 // UpdateBranchResizeRequest - Upsert a resize request
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APIBranchResizes) UpdateBranchResizeRequest(ctx context.Context, request operations.UpdateBranchResizeRequestRequest, opts ...operations.Option) (*operations.UpdateBranchResizeRequestResponse, error) {
+func (s *BranchResizes) UpdateBranchResizeRequest(ctx context.Context, request operations.UpdateBranchResizeRequestRequest, opts ...operations.Option) (*operations.UpdateBranchResizeRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -196,22 +182,7 @@ func (s *APIBranchResizes) UpdateBranchResizeRequest(ctx context.Context, reques
 }
 
 // GetBranchResizeRequest - Get a branch resize request
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
-func (s *APIBranchResizes) GetBranchResizeRequest(ctx context.Context, request operations.GetBranchResizeRequestRequest, opts ...operations.Option) (*operations.GetBranchResizeRequestResponse, error) {
+func (s *BranchResizes) GetBranchResizeRequest(ctx context.Context, request operations.GetBranchResizeRequestRequest, opts ...operations.Option) (*operations.GetBranchResizeRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionPolling,
@@ -280,7 +251,7 @@ func (s *APIBranchResizes) GetBranchResizeRequest(ctx context.Context, request o
 
 	return s.getBranchResizeRequest(ctx, hookCtx, req, o)
 }
-func (s *APIBranchResizes) getBranchResizeRequest(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetBranchResizeRequestResponse, error) {
+func (s *BranchResizes) getBranchResizeRequest(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetBranchResizeRequestResponse, error) {
 	var err error
 
 	req, err = s.hooks.BeforeRequest(hooks.BeforeRequestContext{HookContext: hookCtx}, req)
@@ -372,7 +343,7 @@ func (s *APIBranchResizes) getBranchResizeRequest(ctx context.Context, hookCtx h
 //   - polling.LimitCountError: When polling has reached the maximum number of
 //     attempts. Use the polling.WithLimitCountOverride polling option to
 //     override the predefined limit.
-func (s *APIBranchResizes) GetBranchResizeRequestWaitForResizeComplete() polling.ConfigFunc {
+func (s *BranchResizes) GetBranchResizeRequestWaitForResizeComplete() polling.ConfigFunc {
 	return func(pollingOpts ...polling.Option) (*polling.Config, error) {
 		defaultDelaySeconds := 0
 		defaultIntervalSeconds := 10
@@ -394,7 +365,7 @@ func (s *APIBranchResizes) GetBranchResizeRequestWaitForResizeComplete() polling
 	}
 }
 
-func (s *APIBranchResizes) getBranchResizeRequestWaitForResizeComplete(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetBranchResizeRequestResponse, error) {
+func (s *BranchResizes) getBranchResizeRequestWaitForResizeComplete(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetBranchResizeRequestResponse, error) {
 	if o.Polling == nil || o.Polling.LimitCount == nil {
 		return s.getBranchResizeRequest(ctx, hookCtx, req, o)
 	}

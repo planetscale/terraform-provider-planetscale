@@ -153,6 +153,7 @@ func (r *NekiConfigurationProfileDataSource) Schema(ctx context.Context, req dat
 						Description: `The storage throughput in MiB/s`,
 					},
 				},
+				Description: `The storage configuration for the configuration profile`,
 			},
 		},
 	}
@@ -202,7 +203,7 @@ func (r *NekiConfigurationProfileDataSource) Read(ctx context.Context, req datas
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfiles.GetNekiConfigurationProfile(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -233,7 +234,7 @@ func (r *NekiConfigurationProfileDataSource) Read(ctx context.Context, req datas
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request1)
+	res1, err := r.client.NekiShardConfigurationProfileParameters.GetNekiConfigurationProfileParameters(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -264,7 +265,7 @@ func (r *NekiConfigurationProfileDataSource) Read(ctx context.Context, req datas
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res2, err := r.client.APINekiShardConfigurationProfileExtensions.GetNekiConfigurationProfileExtensions(ctx, *request2)
+	res2, err := r.client.NekiShardConfigurationProfileExtensions.GetNekiConfigurationProfileExtensions(ctx, *request2)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {

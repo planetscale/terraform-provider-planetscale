@@ -190,13 +190,13 @@ func (u *UpdateVitessBackupPolicyRequestBody) GetScheduleWeek() *int64 {
 }
 
 type UpdateVitessBackupPolicyRequest struct {
-	// The ID of the backup policy
-	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
 	// Database name slug from `list_databases`. Example: `app-db`.
-	Database string                               `pathParam:"style=simple,explode=false,name=database"`
-	Body     *UpdateVitessBackupPolicyRequestBody `request:"mediaType=application/json"`
+	Database string `pathParam:"style=simple,explode=false,name=database"`
+	// The ID of the backup policy
+	ID   string                               `pathParam:"style=simple,explode=false,name=id"`
+	Body *UpdateVitessBackupPolicyRequestBody `request:"mediaType=application/json"`
 }
 
 func (u UpdateVitessBackupPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -208,13 +208,6 @@ func (u *UpdateVitessBackupPolicyRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
-}
-
-func (u *UpdateVitessBackupPolicyRequest) GetID() string {
-	if u == nil {
-		return ""
-	}
-	return u.ID
 }
 
 func (u *UpdateVitessBackupPolicyRequest) GetOrganization() string {
@@ -229,6 +222,13 @@ func (u *UpdateVitessBackupPolicyRequest) GetDatabase() string {
 		return ""
 	}
 	return u.Database
+}
+
+func (u *UpdateVitessBackupPolicyRequest) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
 }
 
 func (u *UpdateVitessBackupPolicyRequest) GetBody() *UpdateVitessBackupPolicyRequestBody {

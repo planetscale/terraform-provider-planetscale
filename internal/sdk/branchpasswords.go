@@ -15,15 +15,15 @@ import (
 	"net/http"
 )
 
-// DatabaseBranchPasswords -           Resources for managing database branch passwords.
-type DatabaseBranchPasswords struct {
+// BranchPasswords - Resources for managing database branch passwords.
+type BranchPasswords struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newDatabaseBranchPasswords(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *DatabaseBranchPasswords {
-	return &DatabaseBranchPasswords{
+func newBranchPasswords(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *BranchPasswords {
+	return &BranchPasswords{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -31,22 +31,7 @@ func newDatabaseBranchPasswords(rootSDK *PlanetScale, sdkConfig config.SDKConfig
 }
 
 // ListPasswords - List passwords
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
-func (s *DatabaseBranchPasswords) ListPasswords(ctx context.Context, request operations.ListPasswordsRequest, opts ...operations.Option) (*operations.ListPasswordsResponse, error) {
+func (s *BranchPasswords) ListPasswords(ctx context.Context, request operations.ListPasswordsRequest, opts ...operations.Option) (*operations.ListPasswordsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -229,22 +214,7 @@ func (s *DatabaseBranchPasswords) ListPasswords(ctx context.Context, request ope
 }
 
 // CreatePassword - Create a password
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
-func (s *DatabaseBranchPasswords) CreatePassword(ctx context.Context, request operations.CreatePasswordRequest, opts ...operations.Option) (*operations.CreatePasswordResponse, error) {
+func (s *BranchPasswords) CreatePassword(ctx context.Context, request operations.CreatePasswordRequest, opts ...operations.Option) (*operations.CreatePasswordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -393,22 +363,7 @@ func (s *DatabaseBranchPasswords) CreatePassword(ctx context.Context, request op
 }
 
 // GetPassword - Get a password
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
-func (s *DatabaseBranchPasswords) GetPassword(ctx context.Context, request operations.GetPasswordRequest, opts ...operations.Option) (*operations.GetPasswordResponse, error) {
+func (s *BranchPasswords) GetPassword(ctx context.Context, request operations.GetPasswordRequest, opts ...operations.Option) (*operations.GetPasswordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -549,22 +504,7 @@ func (s *DatabaseBranchPasswords) GetPassword(ctx context.Context, request opera
 }
 
 // UpdatePassword - Update a password
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
-func (s *DatabaseBranchPasswords) UpdatePassword(ctx context.Context, request operations.UpdatePasswordRequest, opts ...operations.Option) (*operations.UpdatePasswordResponse, error) {
+func (s *BranchPasswords) UpdatePassword(ctx context.Context, request operations.UpdatePasswordRequest, opts ...operations.Option) (*operations.UpdatePasswordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -712,22 +652,7 @@ func (s *DatabaseBranchPasswords) UpdatePassword(ctx context.Context, request op
 }
 
 // DeletePassword - Delete a password
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_production_branch_password`, `delete_production_read_only_branch_password`, `delete_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
-func (s *DatabaseBranchPasswords) DeletePassword(ctx context.Context, request operations.DeletePasswordRequest, opts ...operations.Option) (*operations.DeletePasswordResponse, error) {
+func (s *BranchPasswords) DeletePassword(ctx context.Context, request operations.DeletePasswordRequest, opts ...operations.Option) (*operations.DeletePasswordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,

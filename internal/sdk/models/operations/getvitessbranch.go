@@ -63,6 +63,7 @@ func (e *GetVitessBranchState) IsExact() bool {
 	return false
 }
 
+// GetVitessBranchActor - The actor who created the branch
 type GetVitessBranchActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -129,6 +130,7 @@ func (g *GetVitessBranchAvailabilityZone) GetDefault() bool {
 	return g.Default
 }
 
+// GetVitessBranchRegionData - Region in which the branch is deployed
 type GetVitessBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -141,7 +143,8 @@ type GetVitessBranchRegionData struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy GetVitessBranchTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                             `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []GetVitessBranchAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -236,12 +239,14 @@ type GetVitessBranchResponseBody struct {
 	// Whether deletion protection is enabled for the branch
 	DeletionProtected bool `json:"deletion_protected"`
 	// The number of keyspaces in the branch
-	KeyspaceCount int64                 `json:"keyspace_count"`
-	Actor         *GetVitessBranchActor `json:"actor"`
+	KeyspaceCount int64 `json:"keyspace_count"`
+	// The actor who created the branch
+	Actor *GetVitessBranchActor `json:"actor"`
 	// Planetscale app URL for the branch
 	HTMLURL string `json:"html_url"`
 	// Planetscale API URL for the branch
-	URL        string                    `json:"url"`
+	URL string `json:"url"`
+	// Region in which the branch is deployed
 	RegionData GetVitessBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`

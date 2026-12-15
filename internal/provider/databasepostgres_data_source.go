@@ -219,6 +219,7 @@ func (r *DatabasePostgresDataSource) Schema(ctx context.Context, req datasource.
 						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
+				Description: `The default branch region`,
 			},
 			"require_approval_for_deploy": schema.BoolAttribute{
 				Computed:    true,

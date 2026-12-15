@@ -24,8 +24,8 @@ data "planetscale_postgres_ip_restrictions" "my_postgresiprestrictions" {
 
 ### Required
 
-- `database` (String) The name of the database
-- `organization` (String) The name of the organization the database belongs to
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
 ### Read-Only
 
@@ -36,7 +36,7 @@ data "planetscale_postgres_ip_restrictions" "my_postgresiprestrictions" {
 
 Read-Only:
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--data--actor))
+- `actor` (Attributes) The actor who created the entry (see [below for nested schema](#nestedatt--data--actor))
 - `cidrs` (List of String) The IPv4 ranges allowed to connect, in CIDR notation.
 - `description` (String) A description of the entry.
 - `id` (String) The ID of the IP restriction entry

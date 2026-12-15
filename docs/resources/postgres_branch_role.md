@@ -47,9 +47,9 @@ resource "planetscale_postgres_branch_role" "my_postgresbranchrole" {
 ### Read-Only
 
 - `access_host_url` (String) The database connection string
-- `actor_data` (Attributes) (see [below for nested schema](#nestedatt--actor_data))
+- `actor_data` (Attributes) The actor who created the role (see [below for nested schema](#nestedatt--actor_data))
 - `base_username` (String) The base username without branch routing suffix
-- `branch_data` (Attributes) (see [below for nested schema](#nestedatt--branch_data))
+- `branch_data` (Attributes) The branch that owns the role (see [below for nested schema](#nestedatt--branch_data))
 - `created_at` (String) When the role was created
 - `database_name` (String) The database name
 - `default` (Boolean) Whether the role is the default postgres user
@@ -64,7 +64,7 @@ resource "planetscale_postgres_branch_role" "my_postgresbranchrole" {
 - `private_access_host_url` (String) The database connection string for private connections
 - `private_connection_service_name` (String) The service name to set up private connectivity
 - `public_access_host_url` (String) The public database host. Not affected by private-only connection string settings. Null when the database only accepts private connections.
-- `query_safety_settings` (Attributes) (see [below for nested schema](#nestedatt--query_safety_settings))
+- `query_safety_settings` (Attributes) Query safety settings for the role (see [below for nested schema](#nestedatt--query_safety_settings))
 - `updated_at` (String) When the role was updated
 - `username` (String) The database user name
 

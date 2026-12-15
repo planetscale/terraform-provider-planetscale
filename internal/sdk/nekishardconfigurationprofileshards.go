@@ -15,14 +15,14 @@ import (
 	"net/http"
 )
 
-type APINekiShardConfigurationProfileShards struct {
+type NekiShardConfigurationProfileShards struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newAPINekiShardConfigurationProfileShards(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *APINekiShardConfigurationProfileShards {
-	return &APINekiShardConfigurationProfileShards{
+func newNekiShardConfigurationProfileShards(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *NekiShardConfigurationProfileShards {
+	return &NekiShardConfigurationProfileShards{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -30,21 +30,7 @@ func newAPINekiShardConfigurationProfileShards(rootSDK *PlanetScale, sdkConfig c
 }
 
 // CreateNekiShard - Create a shard in a Neki configuration profile
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiShardConfigurationProfileShards) CreateNekiShard(ctx context.Context, request operations.CreateNekiShardRequest, opts ...operations.Option) (*operations.CreateNekiShardResponse, error) {
+func (s *NekiShardConfigurationProfileShards) CreateNekiShard(ctx context.Context, request operations.CreateNekiShardRequest, opts ...operations.Option) (*operations.CreateNekiShardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -192,21 +178,7 @@ func (s *APINekiShardConfigurationProfileShards) CreateNekiShard(ctx context.Con
 }
 
 // ReassignNekiShard - Assign shards to a Neki configuration profile
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiShardConfigurationProfileShards) ReassignNekiShard(ctx context.Context, request operations.ReassignNekiShardRequest, opts ...operations.Option) (*operations.ReassignNekiShardResponse, error) {
+func (s *NekiShardConfigurationProfileShards) ReassignNekiShard(ctx context.Context, request operations.ReassignNekiShardRequest, opts ...operations.Option) (*operations.ReassignNekiShardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -354,21 +326,7 @@ func (s *APINekiShardConfigurationProfileShards) ReassignNekiShard(ctx context.C
 }
 
 // UpdateNekiShard - Update a shard in a Neki configuration profile
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiShardConfigurationProfileShards) UpdateNekiShard(ctx context.Context, request operations.UpdateNekiShardRequest, opts ...operations.Option) (*operations.UpdateNekiShardResponse, error) {
+func (s *NekiShardConfigurationProfileShards) UpdateNekiShard(ctx context.Context, request operations.UpdateNekiShardRequest, opts ...operations.Option) (*operations.UpdateNekiShardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -516,21 +474,7 @@ func (s *APINekiShardConfigurationProfileShards) UpdateNekiShard(ctx context.Con
 }
 
 // DeleteNekiShard - Remove a shard from a Neki configuration profile
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiShardConfigurationProfileShards) DeleteNekiShard(ctx context.Context, request operations.DeleteNekiShardRequest, opts ...operations.Option) (*operations.DeleteNekiShardResponse, error) {
+func (s *NekiShardConfigurationProfileShards) DeleteNekiShard(ctx context.Context, request operations.DeleteNekiShardRequest, opts ...operations.Option) (*operations.DeleteNekiShardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,

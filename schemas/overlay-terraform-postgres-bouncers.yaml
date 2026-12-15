@@ -90,3 +90,7 @@ actions:
   - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/bouncers"].get.responses["200"].content["application/json"].schema.properties.data.items.properties.actor.properties.display_name
     description: Trim the actor to its ID, following the branch resource attribute conventions.
     remove: true
+
+  # replicas_per_zone arrived upstream; not exposed yet.
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/bouncers"].get.responses["200"].content["application/json"].schema.properties.data.items.properties.replicas_per_zone
+    remove: true

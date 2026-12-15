@@ -61,11 +61,11 @@ resource "planetscale_vitess_keyspace" "example" {
 
 ### Required
 
-- `branch` (String) The name of the branch. Requires replacement if changed.
+- `branch` (String) Branch name from `list_branches`. Example: `main`. Requires replacement if changed.
 - `cluster_size` (String) The database cluster size name (e.g., `PS_10`, `PS_80`). Updates in place via a keyspace resize. Use the List available cluster sizes endpoint for options for your organization.
-- `database` (String) The name of the database the branch belongs to. Requires replacement if changed.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`. Requires replacement if changed.
 - `name` (String) The name of the keyspace. Requires replacement if changed.
-- `organization` (String) The name of the organization the branch belongs to. Requires replacement if changed.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`. Requires replacement if changed.
 
 ### Optional
 
@@ -85,15 +85,15 @@ resource "planetscale_vitess_keyspace" "example" {
 - `node_ttl_strategy` (String) Controls when node TTL drains are allowed
 - `ready` (Boolean) Is the keyspace provisioned and serving traffic
 - `replicas` (Number) Total number of replicas in the keyspace
-- `replication_durability_constraints` (Attributes) (see [below for nested schema](#nestedatt--replication_durability_constraints))
+- `replication_durability_constraints` (Attributes) Replication durability configuration (see [below for nested schema](#nestedatt--replication_durability_constraints))
 - `resize_in_progress` (Boolean) True while any unfinished resize request exists for the keyspace. Computed for observability; apply waits on ready, resizing, resize_pending, and config_change_in_progress instead, because this flag can lag after the resize has already applied.
 - `resize_pending` (Boolean) True while a resize request is queued. The provider waits for this to become false after create and update.
 - `resizing` (Boolean) True while the keyspace is actively resizing. The provider waits for this to become false after create and update.
 - `sharded` (Boolean) If the keyspace is sharded
-- `throttler` (Attributes) (see [below for nested schema](#nestedatt--throttler))
+- `throttler` (Attributes) Tablet throttler configuration (see [below for nested schema](#nestedatt--throttler))
 - `updated_at` (String) When the keyspace was last updated
 - `vector_pool_allocation` (Number) Percentage of buffer pool memory allocated to vector indexes
-- `vreplication_flags` (Attributes) (see [below for nested schema](#nestedatt--vreplication_flags))
+- `vreplication_flags` (Attributes) VReplication configuration (see [below for nested schema](#nestedatt--vreplication_flags))
 
 <a id="nestedatt--replication_durability_constraints"></a>
 ### Nested Schema for `replication_durability_constraints`

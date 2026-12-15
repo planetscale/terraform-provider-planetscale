@@ -31,12 +31,6 @@ func newDatabaseBranches(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration
 }
 
 // UpdateSafeMigrations - Update safe migrations for a branch
-// ### Authorization
-// A service token   must have at least one of the following access   in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
 func (s *DatabaseBranches) UpdateSafeMigrations(ctx context.Context, request operations.UpdateSafeMigrationsRequest, opts ...operations.Option) (*operations.UpdateSafeMigrationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -166,21 +160,6 @@ func (s *DatabaseBranches) UpdateSafeMigrations(ctx context.Context, request ope
 }
 
 // CreatePostgresBranch - Create a PostgreSQL branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_branch`, `restore_production_branch_backup`, `restore_backup`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_branches`, `restore_production_branch_backups`, `restore_backups` |
-// | Database | `write_branches`, `restore_production_branch_backups`, `restore_backups` |
-// | Branch | `restore_backups` |
 func (s *DatabaseBranches) CreatePostgresBranch(ctx context.Context, request operations.CreatePostgresBranchRequest, opts ...operations.Option) (*operations.CreatePostgresBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -329,21 +308,6 @@ func (s *DatabaseBranches) CreatePostgresBranch(ctx context.Context, request ope
 }
 
 // GetPostgresBranch - Get a PostgreSQL branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *DatabaseBranches) GetPostgresBranch(ctx context.Context, request operations.GetPostgresBranchRequest, opts ...operations.Option) (*operations.GetPostgresBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -581,21 +545,6 @@ func (s *DatabaseBranches) getPostgresBranchWaitForReady(ctx context.Context, ho
 }
 
 // UpdatePostgresBranch - Update a PostgreSQL branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`, `rename_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_branches`, `write_databases` |
-// | Database | `write_branches`, `write_database` |
-// | Branch | `write_branch` |
 func (s *DatabaseBranches) UpdatePostgresBranch(ctx context.Context, request operations.UpdatePostgresBranchRequest, opts ...operations.Option) (*operations.UpdatePostgresBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -744,21 +693,6 @@ func (s *DatabaseBranches) UpdatePostgresBranch(ctx context.Context, request ope
 }
 
 // DeletePostgresBranch - Delete a PostgreSQL branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `delete_branches`, `delete_production_branches` |
-// | Database | `delete_branches`, `delete_production_branches` |
-// | Branch | `delete_branch` |
 func (s *DatabaseBranches) DeletePostgresBranch(ctx context.Context, request operations.DeletePostgresBranchRequest, opts ...operations.Option) (*operations.DeletePostgresBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -885,21 +819,6 @@ func (s *DatabaseBranches) DeletePostgresBranch(ctx context.Context, request ope
 }
 
 // CreateVitessBranch - Create a Vitess branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_branch`, `restore_production_branch_backup`, `restore_backup`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_branches`, `restore_production_branch_backups`, `restore_backups` |
-// | Database | `write_branches`, `restore_production_branch_backups`, `restore_backups` |
-// | Branch | `restore_backups` |
 func (s *DatabaseBranches) CreateVitessBranch(ctx context.Context, request operations.CreateVitessBranchRequest, opts ...operations.Option) (*operations.CreateVitessBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1048,21 +967,6 @@ func (s *DatabaseBranches) CreateVitessBranch(ctx context.Context, request opera
 }
 
 // GetVitessBranch - Get a Vitess branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *DatabaseBranches) GetVitessBranch(ctx context.Context, request operations.GetVitessBranchRequest, opts ...operations.Option) (*operations.GetVitessBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1300,21 +1204,6 @@ func (s *DatabaseBranches) getVitessBranchWaitForReady(ctx context.Context, hook
 }
 
 // UpdateVitessBranch - Update a Vitess branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`, `rename_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_branches`, `write_databases` |
-// | Database | `write_branches`, `write_database` |
-// | Branch | `write_branch` |
 func (s *DatabaseBranches) UpdateVitessBranch(ctx context.Context, request operations.UpdateVitessBranchRequest, opts ...operations.Option) (*operations.UpdateVitessBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1463,21 +1352,6 @@ func (s *DatabaseBranches) UpdateVitessBranch(ctx context.Context, request opera
 }
 
 // DeleteVitessBranch - Delete a Vitess branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `delete_branches`, `delete_production_branches` |
-// | Database | `delete_branches`, `delete_production_branches` |
-// | Branch | `delete_branch` |
 func (s *DatabaseBranches) DeleteVitessBranch(ctx context.Context, request operations.DeleteVitessBranchRequest, opts ...operations.Option) (*operations.DeleteVitessBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1604,21 +1478,6 @@ func (s *DatabaseBranches) DeleteVitessBranch(ctx context.Context, request opera
 }
 
 // CreateNekiBranch - Create a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_branch`, `restore_production_branch_backup`, `restore_backup`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_branches`, `restore_production_branch_backups`, `restore_backups` |
-// | Database | `write_branches`, `restore_production_branch_backups`, `restore_backups` |
-// | Branch | `restore_backups` |
 func (s *DatabaseBranches) CreateNekiBranch(ctx context.Context, request operations.CreateNekiBranchRequest, opts ...operations.Option) (*operations.CreateNekiBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1767,21 +1626,6 @@ func (s *DatabaseBranches) CreateNekiBranch(ctx context.Context, request operati
 }
 
 // GetNekiBranch - Get a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *DatabaseBranches) GetNekiBranch(ctx context.Context, request operations.GetNekiBranchRequest, opts ...operations.Option) (*operations.GetNekiBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2019,21 +1863,6 @@ func (s *DatabaseBranches) getNekiBranchWaitForReady(ctx context.Context, hookCt
 }
 
 // UpdateNekiBranch - Update a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`, `rename_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_branches`, `write_databases` |
-// | Database | `write_branches`, `write_database` |
-// | Branch | `write_branch` |
 func (s *DatabaseBranches) UpdateNekiBranch(ctx context.Context, request operations.UpdateNekiBranchRequest, opts ...operations.Option) (*operations.UpdateNekiBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2182,21 +2011,6 @@ func (s *DatabaseBranches) UpdateNekiBranch(ctx context.Context, request operati
 }
 
 // DeleteNekiBranch - Delete a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `delete_branches`, `delete_production_branches` |
-// | Database | `delete_branches`, `delete_production_branches` |
-// | Branch | `delete_branch` |
 func (s *DatabaseBranches) DeleteNekiBranch(ctx context.Context, request operations.DeleteNekiBranchRequest, opts ...operations.Option) (*operations.DeleteNekiBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

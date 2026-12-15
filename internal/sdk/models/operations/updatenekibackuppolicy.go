@@ -190,13 +190,13 @@ func (u *UpdateNekiBackupPolicyRequestBody) GetScheduleWeek() *int64 {
 }
 
 type UpdateNekiBackupPolicyRequest struct {
-	// The ID of the backup policy
-	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
 	// Database name slug from `list_databases`. Example: `app-db`.
-	Database string                             `pathParam:"style=simple,explode=false,name=database"`
-	Body     *UpdateNekiBackupPolicyRequestBody `request:"mediaType=application/json"`
+	Database string `pathParam:"style=simple,explode=false,name=database"`
+	// The ID of the backup policy
+	ID   string                             `pathParam:"style=simple,explode=false,name=id"`
+	Body *UpdateNekiBackupPolicyRequestBody `request:"mediaType=application/json"`
 }
 
 func (u UpdateNekiBackupPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -208,13 +208,6 @@ func (u *UpdateNekiBackupPolicyRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
-}
-
-func (u *UpdateNekiBackupPolicyRequest) GetID() string {
-	if u == nil {
-		return ""
-	}
-	return u.ID
 }
 
 func (u *UpdateNekiBackupPolicyRequest) GetOrganization() string {
@@ -229,6 +222,13 @@ func (u *UpdateNekiBackupPolicyRequest) GetDatabase() string {
 		return ""
 	}
 	return u.Database
+}
+
+func (u *UpdateNekiBackupPolicyRequest) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
 }
 
 func (u *UpdateNekiBackupPolicyRequest) GetBody() *UpdateNekiBackupPolicyRequestBody {

@@ -152,9 +152,6 @@ func (r *VitessBranchBackupResourceModel) ToOperationsCreateVitessBranchBackupRe
 func (r *VitessBranchBackupResourceModel) ToOperationsDeleteVitessBranchBackupRequest(ctx context.Context) (*operations.DeleteVitessBranchBackupRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
@@ -164,11 +161,14 @@ func (r *VitessBranchBackupResourceModel) ToOperationsDeleteVitessBranchBackupRe
 	var branch string
 	branch = r.Branch.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.DeleteVitessBranchBackupRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
 		Branch:       branch,
+		ID:           id,
 	}
 
 	return &out, diags
@@ -177,9 +177,6 @@ func (r *VitessBranchBackupResourceModel) ToOperationsDeleteVitessBranchBackupRe
 func (r *VitessBranchBackupResourceModel) ToOperationsGetVitessBranchBackupRequest(ctx context.Context) (*operations.GetVitessBranchBackupRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
@@ -189,11 +186,14 @@ func (r *VitessBranchBackupResourceModel) ToOperationsGetVitessBranchBackupReque
 	var branch string
 	branch = r.Branch.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetVitessBranchBackupRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
 		Branch:       branch,
+		ID:           id,
 	}
 
 	return &out, diags

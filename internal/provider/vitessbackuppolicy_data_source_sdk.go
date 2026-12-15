@@ -32,19 +32,19 @@ func (r *VitessBackupPolicyDataSourceModel) RefreshFromOperationsGetVitessBackup
 func (r *VitessBackupPolicyDataSourceModel) ToOperationsGetVitessBackupPolicyRequest(ctx context.Context) (*operations.GetVitessBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetVitessBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags

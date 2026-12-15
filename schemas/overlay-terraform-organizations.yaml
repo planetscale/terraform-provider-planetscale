@@ -43,3 +43,10 @@ actions:
       prev_page_url:
         x-speakeasy-terraform-ignore: true
 
+  - target: $.paths["/organizations"].get.responses["200"].content["application/json"].schema.properties.data.items.properties.multiple_admins_required_for_database_deletion
+    description: Leave multiple_admins_required_for_database_deletion out of organizations data source for now.
+    remove: true
+  - target: $.paths["/organizations"].get.responses["200"].content["application/json"].schema.properties.data.items.required[?@ == 'multiple_admins_required_for_database_deletion']
+    description: Leave multiple_admins_required_for_database_deletion out of organizations data source for now.
+    remove: true
+

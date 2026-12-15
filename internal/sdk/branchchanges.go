@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// BranchChanges -           Resources for managing cluster changes.
+// BranchChanges - Resources for managing cluster changes.
 type BranchChanges struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -33,20 +33,6 @@ func newBranchChanges(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, h
 }
 
 // ApplyPostgresBranchChanges - Apply a PostgreSQL branch's cluster size, replicas, parameters, and storage configuration
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *BranchChanges) ApplyPostgresBranchChanges(ctx context.Context, request operations.ApplyPostgresBranchChangesRequest, opts ...operations.Option) (*operations.ApplyPostgresBranchChangesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -197,21 +183,6 @@ func (s *BranchChanges) ApplyPostgresBranchChanges(ctx context.Context, request 
 }
 
 // GetBranchChangeRequest - Get a branch change request
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *BranchChanges) GetBranchChangeRequest(ctx context.Context, request operations.GetBranchChangeRequestRequest, opts ...operations.Option) (*operations.GetBranchChangeRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

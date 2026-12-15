@@ -53,9 +53,6 @@ func (r *PostgresBranchBackupDataSourceModel) RefreshFromOperationsGetPostgresBr
 func (r *PostgresBranchBackupDataSourceModel) ToOperationsGetPostgresBranchBackupRequest(ctx context.Context) (*operations.GetPostgresBranchBackupRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
@@ -65,11 +62,14 @@ func (r *PostgresBranchBackupDataSourceModel) ToOperationsGetPostgresBranchBacku
 	var branch string
 	branch = r.Branch.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetPostgresBranchBackupRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
 		Branch:       branch,
+		ID:           id,
 	}
 
 	return &out, diags

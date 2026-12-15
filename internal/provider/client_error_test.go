@@ -27,7 +27,7 @@ func TestSDKReportsValidationErrorMessage(t *testing.T) {
 		sdk.WithSecurity(shared.Security{ServiceToken: "token", ServiceTokenID: "id"}),
 	)
 
-	res, err := client.APINekiShardConfigurationProfiles.CreateNekiConfigurationProfile(context.Background(), operations.CreateNekiConfigurationProfileRequest{
+	res, err := client.NekiShardConfigurationProfiles.CreateNekiConfigurationProfile(context.Background(), operations.CreateNekiConfigurationProfileRequest{
 		Organization: "big-bang",
 		Database:     "neki",
 		Branch:       "main",
@@ -50,7 +50,7 @@ func TestSDKStillReturnsNotFoundAsResponse(t *testing.T) {
 		sdk.WithSecurity(shared.Security{ServiceToken: "token", ServiceTokenID: "id"}),
 	)
 
-	res, err := client.APINekiShardConfigurationProfiles.GetNekiConfigurationProfile(context.Background(), operations.GetNekiConfigurationProfileRequest{
+	res, err := client.NekiShardConfigurationProfiles.GetNekiConfigurationProfile(context.Background(), operations.GetNekiConfigurationProfileRequest{
 		Organization:         "big-bang",
 		Database:             "neki",
 		Branch:               "main",

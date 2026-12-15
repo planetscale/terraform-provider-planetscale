@@ -95,10 +95,11 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The user who created the password`,
 			},
 			"branch": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the branch the password belongs to`,
+				Description: `Branch name from ` + "`" + `list_branches` + "`" + `. Example: ` + "`" + `main` + "`" + `.`,
 			},
 			"cidrs": schema.ListAttribute{
 				Computed:    true,
@@ -111,7 +112,7 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database the password belongs to`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"database_branch": schema.SingleNestedAttribute{
 				Computed: true,
@@ -137,6 +138,7 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 						Description: `Whether or not the branch is a production branch`,
 					},
 				},
+				Description: `The branch for which the password was issued`,
 			},
 			"deleted_at": schema.StringAttribute{
 				Computed:    true,
@@ -173,7 +175,7 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the password belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 			"region": schema.SingleNestedAttribute{
 				Computed: true,
@@ -228,6 +230,7 @@ func (r *VitessBranchPasswordDataSource) Schema(ctx context.Context, req datasou
 						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
+				Description: `The region in which the password's branch operates`,
 			},
 			"renewable": schema.BoolAttribute{
 				Computed:    true,
@@ -297,7 +300,7 @@ func (r *VitessBranchPasswordDataSource) Read(ctx context.Context, req datasourc
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchPasswords.GetPassword(ctx, *request)
+	res, err := r.client.BranchPasswords.GetPassword(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

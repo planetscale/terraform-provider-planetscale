@@ -84,6 +84,7 @@ func (r *PostgresBranchResource) Schema(ctx context.Context, req resource.Schema
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the branch`,
 			},
 			"backup_id": schema.StringAttribute{
 				Optional:  true,
@@ -205,6 +206,7 @@ func (r *PostgresBranchResource) Schema(ctx context.Context, req resource.Schema
 						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
+				Description: `Region in which the branch is deployed`,
 			},
 			"replicas": schema.Int64Attribute{
 				Computed:    true,

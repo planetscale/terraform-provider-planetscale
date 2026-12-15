@@ -77,6 +77,7 @@ func (r *VitessBranchBackupResource) Schema(ctx context.Context, req resource.Sc
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the backup`,
 			},
 			"backup_policy": schema.SingleNestedAttribute{
 				Computed: true,
@@ -86,13 +87,14 @@ func (r *VitessBranchBackupResource) Schema(ctx context.Context, req resource.Sc
 						Description: `The ID of the backup policy`,
 					},
 				},
+				Description: `The backup policy that created this backup`,
 			},
 			"branch": schema.StringAttribute{
 				Required: true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the branch. Requires replacement if changed.`,
+				Description: `Branch name from ` + "`" + `list_branches` + "`" + `. Example: ` + "`" + `main` + "`" + `. Requires replacement if changed.`,
 			},
 			"completed_at": schema.StringAttribute{
 				Computed:    true,
@@ -103,7 +105,7 @@ func (r *VitessBranchBackupResource) Schema(ctx context.Context, req resource.Sc
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the database the branch belongs to. Requires replacement if changed.`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `. Requires replacement if changed.`,
 			},
 			"database_branch": schema.SingleNestedAttribute{
 				Computed: true,
@@ -117,6 +119,7 @@ func (r *VitessBranchBackupResource) Schema(ctx context.Context, req resource.Sc
 						Description: `The name for the resource`,
 					},
 				},
+				Description: `The database branch that this backup belongs to`,
 			},
 			"deleted_at": schema.StringAttribute{
 				Computed:    true,
@@ -151,7 +154,7 @@ func (r *VitessBranchBackupResource) Schema(ctx context.Context, req resource.Sc
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the organization the branch belongs to. Requires replacement if changed.`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `. Requires replacement if changed.`,
 			},
 			"protected": schema.BoolAttribute{
 				Computed:    true,

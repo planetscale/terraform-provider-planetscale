@@ -15,7 +15,7 @@ import (
 	"net/http"
 )
 
-// Bouncers -           Resources for managing postgres bouncers.
+// Bouncers - Resources for managing, resizing, and restarting PgBouncers on Postgres branches.
 type Bouncers struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -31,21 +31,6 @@ func newBouncers(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // ListBouncers - List bouncers
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *Bouncers) ListBouncers(ctx context.Context, request operations.ListBouncersRequest, opts ...operations.Option) (*operations.ListBouncersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -229,20 +214,6 @@ func (s *Bouncers) ListBouncers(ctx context.Context, request operations.ListBoun
 }
 
 // CreateBouncer - Create a bouncer
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *Bouncers) CreateBouncer(ctx context.Context, request operations.CreateBouncerRequest, opts ...operations.Option) (*operations.CreateBouncerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -391,20 +362,6 @@ func (s *Bouncers) CreateBouncer(ctx context.Context, request operations.CreateB
 }
 
 // DeleteBouncer - Delete a bouncer
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *Bouncers) DeleteBouncer(ctx context.Context, request operations.DeleteBouncerRequest, opts ...operations.Option) (*operations.DeleteBouncerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

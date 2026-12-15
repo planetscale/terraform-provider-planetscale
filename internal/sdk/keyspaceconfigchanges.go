@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// KeyspaceConfigChanges -           Resources for managing keyspace-level configuration change requests.
+// KeyspaceConfigChanges - Resources for managing keyspace-level configuration change requests.
 type KeyspaceConfigChanges struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -33,21 +33,6 @@ func newKeyspaceConfigChanges(rootSDK *PlanetScale, sdkConfig config.SDKConfigur
 }
 
 // GetKeyspaceConfigChangeRequest - Get a keyspace config change request
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *KeyspaceConfigChanges) GetKeyspaceConfigChangeRequest(ctx context.Context, request operations.GetKeyspaceConfigChangeRequestRequest, opts ...operations.Option) (*operations.GetKeyspaceConfigChangeRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

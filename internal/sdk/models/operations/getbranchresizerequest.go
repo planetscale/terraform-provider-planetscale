@@ -8,11 +8,11 @@ import (
 )
 
 type GetBranchResizeRequestRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The ID of the branch resize request
 	ResizeRequestID string `pathParam:"style=simple,explode=false,name=resize"`

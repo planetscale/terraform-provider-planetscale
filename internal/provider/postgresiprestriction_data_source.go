@@ -58,15 +58,16 @@ func (r *PostgresIPRestrictionDataSource) Schema(ctx context.Context, req dataso
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the entry`,
 			},
 			"cidrs": schema.ListAttribute{
 				Computed:    true,
 				ElementType: types.StringType,
-				Description: `List of IPv4 CIDR ranges (maximum 1500 entries)`,
+				Description: `List of IPv4 CIDR ranges allowed by this rule (maximum 1500 entries)`,
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"description": schema.StringAttribute{
 				Computed:    true,
@@ -78,7 +79,7 @@ func (r *PostgresIPRestrictionDataSource) Schema(ctx context.Context, req dataso
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the database belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 			"role": schema.StringAttribute{
 				Computed:    true,

@@ -148,6 +148,7 @@ func (r *VitessKeyspaceDataSource) Schema(ctx context.Context, req datasource.Sc
 						Description: `The replication durability strategy`,
 					},
 				},
+				Description: `Replication durability configuration`,
 			},
 			"resize_in_progress": schema.BoolAttribute{
 				Computed:    true,
@@ -181,6 +182,7 @@ func (r *VitessKeyspaceDataSource) Schema(ctx context.Context, req datasource.Sc
 						Description: `Replication lag in seconds that trips the throttler`,
 					},
 				},
+				Description: `Tablet throttler configuration`,
 			},
 			"updated_at": schema.StringAttribute{
 				Computed:    true,
@@ -206,6 +208,7 @@ func (r *VitessKeyspaceDataSource) Schema(ctx context.Context, req datasource.Sc
 						Description: `Enable VPlayer batching`,
 					},
 				},
+				Description: `VReplication configuration`,
 			},
 		},
 	}
@@ -255,7 +258,7 @@ func (r *VitessKeyspaceDataSource) Read(ctx context.Context, req datasource.Read
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchKeyspaces.GetKeyspace(ctx, *request)
+	res, err := r.client.Keyspaces.GetKeyspace(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

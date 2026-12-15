@@ -14,14 +14,14 @@ type ListNekiRolesRequest struct {
 	Database string `pathParam:"style=simple,explode=false,name=database"`
 	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
-	// If provided, specifies the page offset of returned results
-	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
-	// If provided, specifies the number of returned results
-	PerPage *int64 `default:"25" queryParam:"style=form,explode=true,name=per_page"`
 	// Filter roles by status
 	Status *string `queryParam:"style=form,explode=true,name=status"`
 	// Search roles by name or username
 	Q *string `queryParam:"style=form,explode=true,name=q"`
+	// If provided, specifies the page offset of returned results
+	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
+	// If provided, specifies the number of returned results
+	PerPage *int64 `default:"25" queryParam:"style=form,explode=true,name=per_page"`
 }
 
 func (l ListNekiRolesRequest) MarshalJSON() ([]byte, error) {
@@ -56,20 +56,6 @@ func (l *ListNekiRolesRequest) GetBranch() string {
 	return l.Branch
 }
 
-func (l *ListNekiRolesRequest) GetPage() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.Page
-}
-
-func (l *ListNekiRolesRequest) GetPerPage() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.PerPage
-}
-
 func (l *ListNekiRolesRequest) GetStatus() *string {
 	if l == nil {
 		return nil
@@ -82,6 +68,20 @@ func (l *ListNekiRolesRequest) GetQ() *string {
 		return nil
 	}
 	return l.Q
+}
+
+func (l *ListNekiRolesRequest) GetPage() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.Page
+}
+
+func (l *ListNekiRolesRequest) GetPerPage() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PerPage
 }
 
 type ListNekiRolesInheritedRole string

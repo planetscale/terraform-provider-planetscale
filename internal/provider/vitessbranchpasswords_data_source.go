@@ -52,7 +52,7 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 		Attributes: map[string]schema.Attribute{
 			"branch": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the branch the password belongs to`,
+				Description: `Branch name from ` + "`" + `list_branches` + "`" + `. Example: ` + "`" + `main` + "`" + `.`,
 			},
 			"data": schema.ListNestedAttribute{
 				Computed: true,
@@ -87,6 +87,7 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 									Description: `The ID of the actor`,
 								},
 							},
+							Description: `The user who created the password`,
 						},
 						"cidrs": schema.ListAttribute{
 							Computed:    true,
@@ -121,6 +122,7 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 									Description: `Whether or not the branch is a production branch`,
 								},
 							},
+							Description: `The branch for which the password was issued`,
 						},
 						"deleted_at": schema.StringAttribute{
 							Computed:    true,
@@ -212,6 +214,7 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 									Description: `Whether the region is shared, or private to the organization (single or managed)`,
 								},
 							},
+							Description: `The region in which the password's branch operates`,
 						},
 						"renewable": schema.BoolAttribute{
 							Computed:    true,
@@ -238,11 +241,11 @@ func (r *VitessBranchPasswordsDataSource) Schema(ctx context.Context, req dataso
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database the password belongs to`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the password belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 			"q": schema.StringAttribute{
 				Optional:    true,
@@ -308,7 +311,7 @@ func (r *VitessBranchPasswordsDataSource) Read(ctx context.Context, req datasour
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchPasswords.ListPasswords(ctx, *request)
+	res, err := r.client.BranchPasswords.ListPasswords(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

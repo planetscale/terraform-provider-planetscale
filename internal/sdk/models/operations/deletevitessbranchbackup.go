@@ -7,21 +7,14 @@ import (
 )
 
 type DeleteVitessBranchBackupRequest struct {
+	// Organization name slug from `list_organizations`. Example: `acme`.
+	Organization string `pathParam:"style=simple,explode=false,name=organization"`
+	// Database name slug from `list_databases`. Example: `app-db`.
+	Database string `pathParam:"style=simple,explode=false,name=database"`
+	// Branch name from `list_branches`. Example: `main`.
+	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The ID of the backup
 	ID string `pathParam:"style=simple,explode=false,name=id"`
-	// The name of the organization the branch belongs to
-	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
-	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
-	Branch string `pathParam:"style=simple,explode=false,name=branch"`
-}
-
-func (d *DeleteVitessBranchBackupRequest) GetID() string {
-	if d == nil {
-		return ""
-	}
-	return d.ID
 }
 
 func (d *DeleteVitessBranchBackupRequest) GetOrganization() string {
@@ -43,6 +36,13 @@ func (d *DeleteVitessBranchBackupRequest) GetBranch() string {
 		return ""
 	}
 	return d.Branch
+}
+
+func (d *DeleteVitessBranchBackupRequest) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
 }
 
 type DeleteVitessBranchBackupResponse struct {

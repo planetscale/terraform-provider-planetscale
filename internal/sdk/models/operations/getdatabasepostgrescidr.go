@@ -8,9 +8,9 @@ import (
 )
 
 type GetDatabasePostgresCidrRequest struct {
-	// The name of the organization the database belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
 	// The ID of the IP restriction entry
 	ID string `pathParam:"style=simple,explode=false,name=id"`
@@ -37,6 +37,7 @@ func (g *GetDatabasePostgresCidrRequest) GetID() string {
 	return g.ID
 }
 
+// GetDatabasePostgresCidrActor - The actor who created the entry
 type GetDatabasePostgresCidrActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -57,11 +58,12 @@ type GetDatabasePostgresCidrResponseBody struct {
 	Schema string `json:"schema"`
 	// The Postgres role the entry applies to. Empty when it applies to all roles.
 	Role string `json:"role"`
-	// List of IPv4 CIDR ranges (maximum 1500 entries)
+	// List of IPv4 CIDR ranges allowed by this rule (maximum 1500 entries)
 	Cidrs []string `json:"cidrs"`
 	// An optional description for the IP restriction rule
-	Description *string                      `json:"description"`
-	Actor       GetDatabasePostgresCidrActor `json:"actor"`
+	Description *string `json:"description"`
+	// The actor who created the entry
+	Actor GetDatabasePostgresCidrActor `json:"actor"`
 }
 
 func (g *GetDatabasePostgresCidrResponseBody) GetID() string {

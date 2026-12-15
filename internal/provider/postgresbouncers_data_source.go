@@ -62,6 +62,7 @@ func (r *PostgresBouncersDataSource) Schema(ctx context.Context, req datasource.
 									Description: `The ID of the actor`,
 								},
 							},
+							Description: `The actor who created the bouncer`,
 						},
 						"bouncer_size": schema.StringAttribute{
 							Computed:    true,

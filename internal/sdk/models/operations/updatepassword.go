@@ -40,11 +40,11 @@ func (u *UpdatePasswordRequestBody) GetCidrs() []string {
 }
 
 type UpdatePasswordRequest struct {
-	// The name of the organization the password belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the password belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch the password belongs to
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The ID of the password
 	ID   string                     `pathParam:"style=simple,explode=false,name=id"`
@@ -122,6 +122,7 @@ func (e *UpdatePasswordRole) IsExact() bool {
 	return false
 }
 
+// UpdatePasswordActor - The user who created the password
 type UpdatePasswordActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -206,6 +207,7 @@ func (u *UpdatePasswordAvailabilityZone) GetDefault() bool {
 	return u.Default
 }
 
+// UpdatePasswordRegion - The region in which the password's branch operates
 type UpdatePasswordRegion struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -232,7 +234,8 @@ type UpdatePasswordRegion struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy UpdatePasswordTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                            `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []UpdatePasswordAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -345,6 +348,7 @@ func (u *UpdatePasswordRegion) GetAvailabilityZones() []UpdatePasswordAvailabili
 	return u.AvailabilityZones
 }
 
+// UpdatePasswordDatabaseBranch - The branch for which the password was issued
 type UpdatePasswordDatabaseBranch struct {
 	// The name for the branch
 	Name string `json:"name"`
@@ -424,9 +428,11 @@ type UpdatePasswordResponseBody struct {
 	// The regional host URL
 	AccessHostRegionalURL string `json:"access_host_regional_url"`
 	// The read-only replica host URLs
-	AccessHostRegionalUrls []string             `json:"access_host_regional_urls"`
-	Actor                  *UpdatePasswordActor `json:"actor"`
-	Region                 UpdatePasswordRegion `json:"region"`
+	AccessHostRegionalUrls []string `json:"access_host_regional_urls"`
+	// The user who created the password
+	Actor *UpdatePasswordActor `json:"actor"`
+	// The region in which the password's branch operates
+	Region UpdatePasswordRegion `json:"region"`
 	// The username for the password
 	Username string `json:"username"`
 	// Whether or not the password is for a read replica
@@ -434,7 +440,8 @@ type UpdatePasswordResponseBody struct {
 	// Whether or not the password is scoped to a read-only region
 	ReadOnlyRegion bool `json:"read_only_region"`
 	// Whether or not the password can be renewed
-	Renewable      bool                         `json:"renewable"`
+	Renewable bool `json:"renewable"`
+	// The branch for which the password was issued
 	DatabaseBranch UpdatePasswordDatabaseBranch `json:"database_branch"`
 }
 

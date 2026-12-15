@@ -346,6 +346,10 @@ actions:
     description: Keep extensions out of the PostgreSQL branch resource schema.
     remove: true
 
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/changes"].patch.requestBody.content["application/json"].schema.properties.auth_method
+    description: Keep auth_method out of the PostgreSQL branch resource schema for now.
+    remove: true
+
   - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/changes"].patch.requestBody.content["application/json"].schema.properties.replicas
     update:
       description: >-

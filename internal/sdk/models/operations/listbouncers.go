@@ -90,6 +90,7 @@ func (e *ListBouncersTarget) IsExact() bool {
 	return false
 }
 
+// ListBouncersActor - The actor who created the bouncer
 type ListBouncersActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -110,8 +111,9 @@ type ListBouncersData struct {
 	// The instance type the bouncer targets
 	Target ListBouncersTarget `json:"target"`
 	// The count of replicas in each cell
-	ReplicasPerCell int64             `json:"replicas_per_cell"`
-	Actor           ListBouncersActor `json:"actor"`
+	ReplicasPerCell int64 `json:"replicas_per_cell"`
+	// The actor who created the bouncer
+	Actor ListBouncersActor `json:"actor"`
 	// The bouncer size, e.g. `PGB_5`, `PGB_10`, `PGB_20`, `PGB_40`, `PGB_80`, or `PGB_160`. Defaults to `PGB_5`.
 	BouncerSize *string `json:"bouncer_size,omitzero"`
 	// PgBouncer parameter overrides, nested by namespace, e.g. { pgbouncer = { default_pool_size = "100" } }. Omitted parameters are reset to their defaults.

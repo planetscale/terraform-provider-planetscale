@@ -49,4 +49,4 @@ data "planetscale_neki_router" "my_nekirouter" {
 - `replicas_per_cell` (Number) The count of replicas in each cell
 - `router_size` (String) The router size SKU name
 - `state` (String) The current state of the router
-- `target_cpu_utilization` (Number) The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70
+- `target_cpu_utilization` (Number) The target average CPU utilization percentage when autoscaling

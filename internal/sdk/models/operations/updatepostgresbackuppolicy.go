@@ -190,13 +190,13 @@ func (u *UpdatePostgresBackupPolicyRequestBody) GetScheduleWeek() *int64 {
 }
 
 type UpdatePostgresBackupPolicyRequest struct {
-	// The ID of the backup policy
-	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
 	// Database name slug from `list_databases`. Example: `app-db`.
-	Database string                                 `pathParam:"style=simple,explode=false,name=database"`
-	Body     *UpdatePostgresBackupPolicyRequestBody `request:"mediaType=application/json"`
+	Database string `pathParam:"style=simple,explode=false,name=database"`
+	// The ID of the backup policy
+	ID   string                                 `pathParam:"style=simple,explode=false,name=id"`
+	Body *UpdatePostgresBackupPolicyRequestBody `request:"mediaType=application/json"`
 }
 
 func (u UpdatePostgresBackupPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -208,13 +208,6 @@ func (u *UpdatePostgresBackupPolicyRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
-}
-
-func (u *UpdatePostgresBackupPolicyRequest) GetID() string {
-	if u == nil {
-		return ""
-	}
-	return u.ID
 }
 
 func (u *UpdatePostgresBackupPolicyRequest) GetOrganization() string {
@@ -229,6 +222,13 @@ func (u *UpdatePostgresBackupPolicyRequest) GetDatabase() string {
 		return ""
 	}
 	return u.Database
+}
+
+func (u *UpdatePostgresBackupPolicyRequest) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
 }
 
 func (u *UpdatePostgresBackupPolicyRequest) GetBody() *UpdatePostgresBackupPolicyRequestBody {

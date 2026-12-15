@@ -25,9 +25,9 @@ data "planetscale_vitess_keyspaces" "my_vitesskeyspaces" {
 
 ### Required
 
-- `branch` (String) The name of the branch
-- `database` (String) The name of the database the branch belongs to
-- `organization` (String) The name of the organization the branch belongs to
+- `branch` (String) Branch name from `list_branches`. Example: `main`.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
 ### Read-Only
 
@@ -52,16 +52,16 @@ Read-Only:
 - `node_ttl_strategy` (String) Controls when node TTL drains are allowed
 - `ready` (Boolean) Is the keyspace provisioned and serving traffic
 - `replicas` (Number) Total number of replicas in the keyspace
-- `replication_durability_constraints` (Attributes) (see [below for nested schema](#nestedatt--data--replication_durability_constraints))
+- `replication_durability_constraints` (Attributes) Replication durability configuration (see [below for nested schema](#nestedatt--data--replication_durability_constraints))
 - `resize_in_progress` (Boolean) True while any unfinished resize request exists for the keyspace.
 - `resize_pending` (Boolean) True while a resize request is queued.
 - `resizing` (Boolean) True while the keyspace is actively resizing.
 - `sharded` (Boolean) If the keyspace is sharded
 - `shards` (Number) The number of keyspace shards
-- `throttler` (Attributes) (see [below for nested schema](#nestedatt--data--throttler))
+- `throttler` (Attributes) Tablet throttler configuration (see [below for nested schema](#nestedatt--data--throttler))
 - `updated_at` (String) When the keyspace was last updated
 - `vector_pool_allocation` (Number) Percentage of buffer pool memory allocated to vector indexes
-- `vreplication_flags` (Attributes) (see [below for nested schema](#nestedatt--data--vreplication_flags))
+- `vreplication_flags` (Attributes) VReplication configuration (see [below for nested schema](#nestedatt--data--vreplication_flags))
 
 <a id="nestedatt--data--replication_durability_constraints"></a>
 ### Nested Schema for `data.replication_durability_constraints`

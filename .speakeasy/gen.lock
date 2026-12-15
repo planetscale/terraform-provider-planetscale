@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 156e2223-c8d0-4591-922d-3e4c474de609
 management:
-  docChecksum: eb0836d963ef7d81655ae95dbd87c194
+  docChecksum: f3c48bc90d8a382c808bca2d6d5d5e52
   docVersion: v1
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
@@ -567,30 +567,20 @@ trackedFiles:
   internal/provider/vitesskeyspace_resource_sdk.go: {}
   internal/provider/vitesskeyspaces_data_source.go: {}
   internal/provider/vitesskeyspaces_data_source_sdk.go: {}
-  internal/sdk/apibranchresizes.go: {}
-  internal/sdk/apinekiadminparameters.go: {}
-  internal/sdk/apinekiadmins.go: {}
-  internal/sdk/apinekirouterparameters.go: {}
-  internal/sdk/apinekirouters.go: {}
-  internal/sdk/apinekishardconfigurationprofileextensions.go: {}
-  internal/sdk/apinekishardconfigurationprofileparameters.go: {}
   internal/sdk/apinekishardconfigurationprofiles.go: {}
-  internal/sdk/apinekishardconfigurationprofileshards.go: {}
   internal/sdk/apinekishards.go: {}
   internal/sdk/backuppolicies.go: {}
   internal/sdk/backups.go: {}
   internal/sdk/bouncers.go: {}
   internal/sdk/branchchanges.go: {}
   internal/sdk/branchconfigchanges.go: {}
+  internal/sdk/branchpasswords.go: {}
+  internal/sdk/branchresizes.go: {}
   internal/sdk/branchvitessparameters.go: {}
   internal/sdk/clusterparameters.go: {}
   internal/sdk/databasebranches.go:
     id: 0bae7875cd9d
     pristine_git_object: fa7fcf53770dfab66ff0b41fb2abc57deae178e0
-  internal/sdk/databasebranchkeyspaces.go: {}
-  internal/sdk/databasebranchpasswords.go:
-    id: a545604b52ee
-    pristine_git_object: bbdaca1bf8767c009824bd0b013ec873f22e23e9
   internal/sdk/databasepostgresiprestrictions.go: {}
   internal/sdk/databases.go:
     id: 5bb9b0f6f18a
@@ -646,6 +636,7 @@ trackedFiles:
     pristine_git_object: 0415b536598baa76c5d1a8fc32816ed1b83f9137
   internal/sdk/keyspaceconfigchanges.go: {}
   internal/sdk/keyspaceresizes.go: {}
+  internal/sdk/keyspaces.go: {}
   internal/sdk/keyspacevitessparameters.go: {}
   internal/sdk/maintenanceschedules.go: {}
   internal/sdk/models/errors/apierror.go:
@@ -821,6 +812,15 @@ trackedFiles:
   internal/sdk/models/shared/security.go:
     id: 9098af98367e
     pristine_git_object: 5bbf429fa7c73f8213d34abbf017df9f6d45b04c
+  internal/sdk/nekiadminparameters.go: {}
+  internal/sdk/nekiadmins.go: {}
+  internal/sdk/nekirouterparameters.go: {}
+  internal/sdk/nekirouters.go: {}
+  internal/sdk/nekishardconfigurationprofileextensions.go: {}
+  internal/sdk/nekishardconfigurationprofileparameters.go: {}
+  internal/sdk/nekishardconfigurationprofiles.go: {}
+  internal/sdk/nekishardconfigurationprofileshards.go: {}
+  internal/sdk/nekishards.go: {}
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     pristine_git_object: c6739be0619b6726565e0f11855ffe44b0e5607e
@@ -924,7 +924,7 @@ examples:
           per_page: 25
       responses:
         "200":
-          application/json: {"type": "<value>", "current_page": 9917.69, "per_page": 991769, "next_page": 6534.37, "next_page_url": "https://shiny-zen.org/", "prev_page": 7397.87, "prev_page_url": "https://multicolored-caption.org/", "data": [{"id": "<id>", "name": "<value>", "billing_email": "<value>", "created_at": "1708890499923", "updated_at": "1735606280846", "plan": "<value>", "valid_billing_info": true, "sso": true, "sso_directory": false, "single_tenancy": false, "managed_tenancy": true, "has_past_due_invoices": true, "database_count": 4449.15, "sso_portal_url": "https://tempting-jogging.com/", "features": {}, "idp_managed_roles": false, "invoice_budget_amount": "8943.61", "keyspace_shard_limit": 8271.3, "neki_router_replicas_per_cell_limit": 991769, "has_card": false, "payment_info_required": false, "allow_llm_usage": false, "llm_usage_blocked": false, "mcp_access_level": "<value>"}]}
+          application/json: {"type": "<value>", "current_page": 9917.69, "per_page": 991769, "next_page": 6534.37, "next_page_url": "https://shiny-zen.org/", "prev_page": 7397.87, "prev_page_url": "https://multicolored-caption.org/", "data": [{"id": "<id>", "name": "<value>", "billing_email": "<value>", "created_at": "1708890499923", "updated_at": "1735606280846", "plan": "<value>", "valid_billing_info": true, "sso": true, "sso_directory": false, "single_tenancy": false, "managed_tenancy": true, "has_past_due_invoices": true, "database_count": 4449.15, "sso_portal_url": "https://tempting-jogging.com/", "features": {}, "idp_managed_roles": false, "invoice_budget_amount": "8943.61", "keyspace_shard_limit": 8271.3, "neki_router_replicas_per_cell_limit": 991769, "has_card": false, "payment_info_required": false, "allow_llm_usage": false, "llm_usage_blocked": false, "mcp_access_level": "read_write"}]}
   get_organization:
     speakeasy-default-get-organization:
       parameters:
@@ -933,7 +933,7 @@ examples:
           organization: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "billing_email": "<value>", "created_at": "1712862666573", "updated_at": "1735661579502", "plan": "<value>", "valid_billing_info": true, "sso": false, "sso_directory": true, "single_tenancy": false, "managed_tenancy": true, "database_count": 1578.34, "features": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "idp_managed_roles": true, "invoice_budget_amount": "9516.88", "keyspace_shard_limit": 6999.24, "neki_router_replicas_per_cell_limit": 276162, "has_card": false, "payment_info_required": true, "allow_llm_usage": true, "llm_usage_blocked": false, "mcp_access_level": "<value>"}
+          application/json: {"id": "<id>", "name": "<value>", "billing_email": "<value>", "created_at": "1712862666573", "updated_at": "1735661579502", "plan": "<value>", "valid_billing_info": true, "sso": false, "sso_directory": true, "single_tenancy": false, "managed_tenancy": true, "database_count": 1578.34, "features": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "idp_managed_roles": true, "invoice_budget_amount": "9516.88", "keyspace_shard_limit": 6999.24, "neki_router_replicas_per_cell_limit": 276162, "has_card": false, "payment_info_required": true, "allow_llm_usage": true, "llm_usage_blocked": false, "mcp_access_level": "none"}
   update_organization:
     speakeasy-default-update-organization:
       parameters:
@@ -1413,6 +1413,9 @@ examples:
           branch: "<value>"
           name: "<value>"
           keyspace: "<value>"
+      responses:
+        "202":
+          application/json: {"id": "<id>", "action": "delete_database", "expires_at": "1745305629465", "approved_at": "<value>", "created_at": "1711255274385", "updated_at": "1735682189263", "target": {"id": "<id>", "name": "<value>", "created_at": "1721613164885", "updated_at": "1735616417589", "deleted_at": "<value>"}, "actor": {"id": "<id>", "display_name": "Chaz1", "avatar_url": "https://alive-bookcase.info"}, "approved_by": {"id": "<id>", "display_name": "Ethelyn92", "avatar_url": "https://liquid-pacemaker.net"}}
   get_keyspace_rollout_status:
     speakeasy-default-get-keyspace-rollout-status:
       parameters:
@@ -3067,7 +3070,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: [{"id": "<id>", "name": "<value>", "default": true, "router_size": "<value>", "replicas_per_cell": 467949, "autoscaling": false, "max_replicas_per_cell": null, "target_cpu_utilization": 297741, "state": "pending"}]
+          application/json: [{"id": "<id>", "name": "<value>", "default": true, "router_size": "<value>", "replicas_per_cell": 467949, "autoscaling": false, "max_replicas_per_cell": null, "target_cpu_utilization": 50, "state": "pending"}]
   create_router:
     speakeasy-default-create-router:
       parameters:
@@ -3077,7 +3080,7 @@ examples:
           branch: "<value>"
       responses:
         "201":
-          application/json: {"id": "<id>", "name": "<value>", "default": true, "router_size": "<value>", "replicas_per_cell": 496306, "autoscaling": true, "max_replicas_per_cell": null, "target_cpu_utilization": 722262, "state": "ready"}
+          application/json: {"id": "<id>", "name": "<value>", "default": true, "router_size": "<value>", "replicas_per_cell": 496306, "autoscaling": true, "max_replicas_per_cell": null, "target_cpu_utilization": 50, "state": "ready"}
   get_router:
     speakeasy-default-get-router:
       parameters:
@@ -3088,7 +3091,7 @@ examples:
           router: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "default": false, "router_size": "<value>", "replicas_per_cell": 977530, "autoscaling": false, "max_replicas_per_cell": 810566, "target_cpu_utilization": 118709, "state": "pending"}
+          application/json: {"id": "<id>", "name": "<value>", "default": false, "router_size": "<value>", "replicas_per_cell": 977530, "autoscaling": false, "max_replicas_per_cell": 810566, "target_cpu_utilization": 70, "state": "pending"}
   update_router:
     speakeasy-default-update-router:
       parameters:
@@ -3099,7 +3102,7 @@ examples:
           router: "<value>"
       responses:
         "200":
-          application/json: {"id": "<id>", "name": "<value>", "default": true, "router_size": "<value>", "replicas_per_cell": 46483, "autoscaling": false, "max_replicas_per_cell": 260040, "target_cpu_utilization": 386760, "state": "pending"}
+          application/json: {"id": "<id>", "name": "<value>", "default": true, "router_size": "<value>", "replicas_per_cell": 46483, "autoscaling": false, "max_replicas_per_cell": 260040, "target_cpu_utilization": 50, "state": "pending"}
   delete_router:
     speakeasy-default-delete-router:
       parameters:
@@ -3271,7 +3274,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: [{"name": "<value>", "state": "Hawaii", "replicas": 428670, "cluster_name": "<value>", "access_host_url": "https://our-presume.info", "private_access_host_url": "https://fragrant-hyena.com", "private_connection_service_name": "<value>", "minimum_storage_bytes": 119375, "maximum_storage_bytes": 112188, "storage_autoscaling": true, "storage_type": "hyperdisk_balanced", "storage_iops": 988061, "storage_throughput_mibs": 110034, "volume_modifications_blocked_until": "<value>"}]
+          application/json: [{"name": "<value>", "state": "pending", "replicas": 428670, "cluster_name": "<value>", "access_host_url": "https://our-presume.info", "private_access_host_url": "https://fragrant-hyena.com", "private_connection_service_name": "<value>", "minimum_storage_bytes": 119375, "maximum_storage_bytes": 112188, "storage_autoscaling": true, "storage_type": "hyperdisk_balanced", "storage_iops": 988061, "storage_throughput_mibs": 110034, "volume_modifications_blocked_until": "<value>"}]
   create_dedicated_read_replica:
     speakeasy-default-create-dedicated-read-replica:
       parameters:
@@ -3281,7 +3284,7 @@ examples:
           branch: "<value>"
       responses:
         "200":
-          application/json: {"name": "<value>", "state": "Arizona", "replicas": 966157, "cluster_name": "<value>", "access_host_url": "https://unhappy-merit.com/", "private_access_host_url": "https://unhappy-reservation.net/", "private_connection_service_name": "<value>", "minimum_storage_bytes": 794654, "maximum_storage_bytes": 103375, "storage_autoscaling": true, "storage_type": "pd_ssd", "storage_iops": 314569, "storage_throughput_mibs": 139710, "volume_modifications_blocked_until": null}
+          application/json: {"name": "<value>", "state": "pending", "replicas": 966157, "cluster_name": "<value>", "access_host_url": "https://unhappy-merit.com/", "private_access_host_url": "https://unhappy-reservation.net/", "private_connection_service_name": "<value>", "minimum_storage_bytes": 794654, "maximum_storage_bytes": 103375, "storage_autoscaling": true, "storage_type": "pd_ssd", "storage_iops": 314569, "storage_throughput_mibs": 139710, "volume_modifications_blocked_until": null}
   get_dedicated_read_replica:
     speakeasy-default-get-dedicated-read-replica:
       parameters:
@@ -3292,7 +3295,7 @@ examples:
           dedicated_read_replica: "<value>"
       responses:
         "200":
-          application/json: {"name": "<value>", "state": "Ohio", "replicas": 786759, "cluster_name": "<value>", "access_host_url": "https://whole-fund.name/", "private_access_host_url": "https://sorrowful-travel.name", "private_connection_service_name": null, "minimum_storage_bytes": 91225, "maximum_storage_bytes": 552672, "storage_autoscaling": false, "storage_type": "pd_ssd", "storage_iops": 441027, "storage_throughput_mibs": 577906, "volume_modifications_blocked_until": "<value>", "region_slug": "<value>"}
+          application/json: {"name": "<value>", "state": "deleting", "replicas": 786759, "cluster_name": "<value>", "access_host_url": "https://whole-fund.name/", "private_access_host_url": "https://sorrowful-travel.name", "private_connection_service_name": null, "minimum_storage_bytes": 91225, "maximum_storage_bytes": 552672, "storage_autoscaling": false, "storage_type": "pd_ssd", "storage_iops": 441027, "storage_throughput_mibs": 577906, "volume_modifications_blocked_until": "<value>", "region_slug": "<value>"}
   update_dedicated_read_replica:
     speakeasy-default-update-dedicated-read-replica:
       parameters:
@@ -3303,7 +3306,7 @@ examples:
           dedicated_read_replica: "<value>"
       responses:
         "200":
-          application/json: {"name": "<value>", "state": "Arkansas", "replicas": 895422, "cluster_name": "<value>", "access_host_url": "https://terrible-peninsula.biz/", "private_access_host_url": "https://biodegradable-loaf.net", "private_connection_service_name": "<value>", "minimum_storage_bytes": 838733, "maximum_storage_bytes": 945741, "storage_autoscaling": true, "storage_type": "premium_v2_lrs", "storage_iops": 663494, "storage_throughput_mibs": 925372, "volume_modifications_blocked_until": "<value>"}
+          application/json: {"name": "<value>", "state": "pending", "replicas": 895422, "cluster_name": "<value>", "access_host_url": "https://terrible-peninsula.biz/", "private_access_host_url": "https://biodegradable-loaf.net", "private_connection_service_name": "<value>", "minimum_storage_bytes": 838733, "maximum_storage_bytes": 945741, "storage_autoscaling": true, "storage_type": "premium_v2_lrs", "storage_iops": 663494, "storage_throughput_mibs": 925372, "volume_modifications_blocked_until": "<value>"}
   delete_dedicated_read_replica:
     speakeasy-default-delete-dedicated-read-replica:
       parameters:

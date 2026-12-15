@@ -16,7 +16,7 @@ import (
 	"net/url"
 )
 
-// Organizations -             Resources for managing organizations.
+// Organizations - Resources for managing organizations.
 type Organizations struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -33,15 +33,6 @@ func newOrganizations(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, h
 
 // ListOrganizations - List organizations
 // When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.
-// ### Authorization
-// A   OAuth token must have at least one of the following   scopes in order to use this API endpoint:
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | User | `read_organizations` |
 func (s *Organizations) ListOrganizations(ctx context.Context, request operations.ListOrganizationsRequest, opts ...operations.Option) (*operations.ListOrganizationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -225,20 +216,6 @@ func (s *Organizations) ListOrganizations(ctx context.Context, request operation
 }
 
 // GetOrganization - Get an organization
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_organization`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | User | `read_organizations` |
-// | Organization | `read_organization` |
 func (s *Organizations) GetOrganization(ctx context.Context, request operations.GetOrganizationRequest, opts ...operations.Option) (*operations.GetOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

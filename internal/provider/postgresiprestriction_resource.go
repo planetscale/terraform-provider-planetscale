@@ -65,6 +65,7 @@ func (r *PostgresIPRestrictionResource) Schema(ctx context.Context, req resource
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the entry`,
 			},
 			"cidrs": schema.ListAttribute{
 				Required:    true,
@@ -81,7 +82,7 @@ func (r *PostgresIPRestrictionResource) Schema(ctx context.Context, req resource
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the database. Requires replacement if changed.`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `. Requires replacement if changed.`,
 			},
 			"description": schema.StringAttribute{
 				Computed:    true,
@@ -101,7 +102,7 @@ func (r *PostgresIPRestrictionResource) Schema(ctx context.Context, req resource
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the organization the database belongs to. Requires replacement if changed.`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `. Requires replacement if changed.`,
 			},
 			"role": schema.StringAttribute{
 				Computed:    true,

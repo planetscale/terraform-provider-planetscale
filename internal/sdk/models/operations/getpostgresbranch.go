@@ -63,6 +63,7 @@ func (e *GetPostgresBranchState) IsExact() bool {
 	return false
 }
 
+// GetPostgresBranchActor - The actor who created the branch
 type GetPostgresBranchActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -129,6 +130,7 @@ func (g *GetPostgresBranchAvailabilityZone) GetDefault() bool {
 	return g.Default
 }
 
+// GetPostgresBranchRegionData - Region in which the branch is deployed
 type GetPostgresBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -141,7 +143,8 @@ type GetPostgresBranchRegionData struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy GetPostgresBranchTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                               `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []GetPostgresBranchAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -267,12 +270,14 @@ type GetPostgresBranchResponseBody struct {
 	// Whether or not the branch is ready to serve queries
 	Ready bool `json:"ready"`
 	// Whether deletion protection is enabled for the branch
-	DeletionProtected bool                    `json:"deletion_protected"`
-	Actor             *GetPostgresBranchActor `json:"actor"`
+	DeletionProtected bool `json:"deletion_protected"`
+	// The actor who created the branch
+	Actor *GetPostgresBranchActor `json:"actor"`
 	// Planetscale app URL for the branch
 	HTMLURL string `json:"html_url"`
 	// Planetscale API URL for the branch
-	URL        string                      `json:"url"`
+	URL string `json:"url"`
+	// Region in which the branch is deployed
 	RegionData GetPostgresBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`

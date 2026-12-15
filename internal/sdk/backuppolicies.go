@@ -15,7 +15,7 @@ import (
 	"net/http"
 )
 
-// BackupPolicies -           Resources for managing database backup policies.
+// BackupPolicies - Resources for managing database backup policies.
 type BackupPolicies struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -31,20 +31,6 @@ func newBackupPolicies(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, 
 }
 
 // ListVitessBackupPolicies - List Vitess backup policies
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
 func (s *BackupPolicies) ListVitessBackupPolicies(ctx context.Context, request operations.ListVitessBackupPoliciesRequest, opts ...operations.Option) (*operations.ListVitessBackupPoliciesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -228,20 +214,6 @@ func (s *BackupPolicies) ListVitessBackupPolicies(ctx context.Context, request o
 }
 
 // CreateVitessBackupPolicy - Create a Vitess backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) CreateVitessBackupPolicy(ctx context.Context, request operations.CreateVitessBackupPolicyRequest, opts ...operations.Option) (*operations.CreateVitessBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -390,20 +362,6 @@ func (s *BackupPolicies) CreateVitessBackupPolicy(ctx context.Context, request o
 }
 
 // GetVitessBackupPolicy - Get a Vitess backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
 func (s *BackupPolicies) GetVitessBackupPolicy(ctx context.Context, request operations.GetVitessBackupPolicyRequest, opts ...operations.Option) (*operations.GetVitessBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -545,20 +503,6 @@ func (s *BackupPolicies) GetVitessBackupPolicy(ctx context.Context, request oper
 }
 
 // UpdateVitessBackupPolicy - Update a Vitess backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) UpdateVitessBackupPolicy(ctx context.Context, request operations.UpdateVitessBackupPolicyRequest, opts ...operations.Option) (*operations.UpdateVitessBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -707,20 +651,6 @@ func (s *BackupPolicies) UpdateVitessBackupPolicy(ctx context.Context, request o
 }
 
 // DeleteVitessBackupPolicy - Delete a Vitess backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) DeleteVitessBackupPolicy(ctx context.Context, request operations.DeleteVitessBackupPolicyRequest, opts ...operations.Option) (*operations.DeleteVitessBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -843,20 +773,6 @@ func (s *BackupPolicies) DeleteVitessBackupPolicy(ctx context.Context, request o
 }
 
 // ListPostgresBackupPolicies - List Postgres backup policies
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
 func (s *BackupPolicies) ListPostgresBackupPolicies(ctx context.Context, request operations.ListPostgresBackupPoliciesRequest, opts ...operations.Option) (*operations.ListPostgresBackupPoliciesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1040,20 +956,6 @@ func (s *BackupPolicies) ListPostgresBackupPolicies(ctx context.Context, request
 }
 
 // CreatePostgresBackupPolicy - Create a Postgres backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) CreatePostgresBackupPolicy(ctx context.Context, request operations.CreatePostgresBackupPolicyRequest, opts ...operations.Option) (*operations.CreatePostgresBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1202,20 +1104,6 @@ func (s *BackupPolicies) CreatePostgresBackupPolicy(ctx context.Context, request
 }
 
 // GetPostgresBackupPolicy - Get a Postgres backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
 func (s *BackupPolicies) GetPostgresBackupPolicy(ctx context.Context, request operations.GetPostgresBackupPolicyRequest, opts ...operations.Option) (*operations.GetPostgresBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1357,20 +1245,6 @@ func (s *BackupPolicies) GetPostgresBackupPolicy(ctx context.Context, request op
 }
 
 // UpdatePostgresBackupPolicy - Update a Postgres backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) UpdatePostgresBackupPolicy(ctx context.Context, request operations.UpdatePostgresBackupPolicyRequest, opts ...operations.Option) (*operations.UpdatePostgresBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1519,20 +1393,6 @@ func (s *BackupPolicies) UpdatePostgresBackupPolicy(ctx context.Context, request
 }
 
 // DeletePostgresBackupPolicy - Delete a Postgres backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) DeletePostgresBackupPolicy(ctx context.Context, request operations.DeletePostgresBackupPolicyRequest, opts ...operations.Option) (*operations.DeletePostgresBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1655,20 +1515,6 @@ func (s *BackupPolicies) DeletePostgresBackupPolicy(ctx context.Context, request
 }
 
 // ListNekiBackupPolicies - List Neki backup policies
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
 func (s *BackupPolicies) ListNekiBackupPolicies(ctx context.Context, request operations.ListNekiBackupPoliciesRequest, opts ...operations.Option) (*operations.ListNekiBackupPoliciesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1852,20 +1698,6 @@ func (s *BackupPolicies) ListNekiBackupPolicies(ctx context.Context, request ope
 }
 
 // CreateNekiBackupPolicy - Create a Neki backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) CreateNekiBackupPolicy(ctx context.Context, request operations.CreateNekiBackupPolicyRequest, opts ...operations.Option) (*operations.CreateNekiBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2014,20 +1846,6 @@ func (s *BackupPolicies) CreateNekiBackupPolicy(ctx context.Context, request ope
 }
 
 // GetNekiBackupPolicy - Get a Neki backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
 func (s *BackupPolicies) GetNekiBackupPolicy(ctx context.Context, request operations.GetNekiBackupPolicyRequest, opts ...operations.Option) (*operations.GetNekiBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2169,20 +1987,6 @@ func (s *BackupPolicies) GetNekiBackupPolicy(ctx context.Context, request operat
 }
 
 // UpdateNekiBackupPolicy - Update a Neki backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) UpdateNekiBackupPolicy(ctx context.Context, request operations.UpdateNekiBackupPolicyRequest, opts ...operations.Option) (*operations.UpdateNekiBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2331,20 +2135,6 @@ func (s *BackupPolicies) UpdateNekiBackupPolicy(ctx context.Context, request ope
 }
 
 // DeleteNekiBackupPolicy - Delete a Neki backup policy
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
 func (s *BackupPolicies) DeleteNekiBackupPolicy(ctx context.Context, request operations.DeleteNekiBackupPolicyRequest, opts ...operations.Option) (*operations.DeleteNekiBackupPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -8,21 +8,14 @@ import (
 )
 
 type GetVitessBranchBackupRequest struct {
+	// Organization name slug from `list_organizations`. Example: `acme`.
+	Organization string `pathParam:"style=simple,explode=false,name=organization"`
+	// Database name slug from `list_databases`. Example: `app-db`.
+	Database string `pathParam:"style=simple,explode=false,name=database"`
+	// Branch name from `list_branches`. Example: `main`.
+	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The ID for the backup
 	ID string `pathParam:"style=simple,explode=false,name=id"`
-	// The name of the organization the branch belongs to
-	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
-	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
-	Branch string `pathParam:"style=simple,explode=false,name=branch"`
-}
-
-func (g *GetVitessBranchBackupRequest) GetID() string {
-	if g == nil {
-		return ""
-	}
-	return g.ID
 }
 
 func (g *GetVitessBranchBackupRequest) GetOrganization() string {
@@ -44,6 +37,13 @@ func (g *GetVitessBranchBackupRequest) GetBranch() string {
 		return ""
 	}
 	return g.Branch
+}
+
+func (g *GetVitessBranchBackupRequest) GetID() string {
+	if g == nil {
+		return ""
+	}
+	return g.ID
 }
 
 // GetVitessBranchBackupState - The current state of the backup
@@ -97,6 +97,7 @@ func (e *GetVitessBranchBackupEmergencySource) IsExact() bool {
 	return false
 }
 
+// GetVitessBranchBackupActor - The actor who created the backup
 type GetVitessBranchBackupActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -109,6 +110,7 @@ func (g *GetVitessBranchBackupActor) GetID() string {
 	return g.ID
 }
 
+// GetVitessBranchBackupBackupPolicy - The backup policy that created this backup
 type GetVitessBranchBackupBackupPolicy struct {
 	// The ID of the backup policy
 	ID string `json:"id"`
@@ -121,6 +123,7 @@ func (g *GetVitessBranchBackupBackupPolicy) GetID() string {
 	return g.ID
 }
 
+// GetVitessBranchBackupDatabaseBranch - The database branch that this backup belongs to
 type GetVitessBranchBackupDatabaseBranch struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -170,9 +173,12 @@ type GetVitessBranchBackupResponseBody struct {
 	Protected bool `json:"protected"`
 	// The tablet type a MySQL clone backup was taken from
 	EmergencySource *GetVitessBranchBackupEmergencySource `json:"emergency_source,omitzero"`
-	Actor           *GetVitessBranchBackupActor           `json:"actor"`
-	BackupPolicy    *GetVitessBranchBackupBackupPolicy    `json:"backup_policy,omitzero"`
-	DatabaseBranch  *GetVitessBranchBackupDatabaseBranch  `json:"database_branch,omitzero"`
+	// The actor who created the backup
+	Actor *GetVitessBranchBackupActor `json:"actor"`
+	// The backup policy that created this backup
+	BackupPolicy *GetVitessBranchBackupBackupPolicy `json:"backup_policy,omitzero"`
+	// The database branch that this backup belongs to
+	DatabaseBranch *GetVitessBranchBackupDatabaseBranch `json:"database_branch,omitzero"`
 }
 
 func (g GetVitessBranchBackupResponseBody) MarshalJSON() ([]byte, error) {

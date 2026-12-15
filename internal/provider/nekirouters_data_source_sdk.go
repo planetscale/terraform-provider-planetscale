@@ -26,7 +26,11 @@ func (r *NekiRoutersDataSourceModel) RefreshFromOperationsListRoutersResponseBod
 		data.ReplicasPerCell = types.Int64Value(dataItem.ReplicasPerCell)
 		data.RouterSize = types.StringValue(dataItem.RouterSize)
 		data.State = types.StringValue(string(dataItem.State))
-		data.TargetCPUUtilization = types.Int64PointerValue(dataItem.TargetCPUUtilization)
+		if dataItem.TargetCPUUtilization != nil {
+			data.TargetCPUUtilization = types.Int64Value(int64(*dataItem.TargetCPUUtilization))
+		} else {
+			data.TargetCPUUtilization = types.Int64Null()
+		}
 
 		r.Data = append(r.Data, data)
 	}

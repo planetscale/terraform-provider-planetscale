@@ -184,7 +184,7 @@ func (r *NekiRouterResource) Create(ctx context.Context, req resource.CreateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiRouters.CreateRouter(ctx, *request)
+	res, err := r.client.NekiRouters.CreateRouter(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -221,7 +221,7 @@ func (r *NekiRouterResource) Create(ctx context.Context, req resource.CreateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiRouters.UpdateRouter(ctx, *request1)
+	res1, err := r.client.NekiRouters.UpdateRouter(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -261,9 +261,9 @@ func (r *NekiRouterResource) Create(ctx context.Context, req resource.CreateRequ
 
 	getRouterOptions := make([]operations.Option, 0, 1)
 	getRouterOptions = append(getRouterOptions, operations.WithPolling(
-		r.client.APINekiRouters.GetRouterWaitForReady(),
+		r.client.NekiRouters.GetRouterWaitForReady(),
 	))
-	res2, err := r.client.APINekiRouters.GetRouter(ctx, *request2, getRouterOptions...)
+	res2, err := r.client.NekiRouters.GetRouter(ctx, *request2, getRouterOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {
@@ -300,7 +300,7 @@ func (r *NekiRouterResource) Create(ctx context.Context, req resource.CreateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res3, err := r.client.APINekiRouterParameters.GetNekiRouterParameters(ctx, *request3)
+	res3, err := r.client.NekiRouterParameters.GetNekiRouterParameters(ctx, *request3)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res3 != nil && res3.RawResponse != nil {
@@ -360,7 +360,7 @@ func (r *NekiRouterResource) Read(ctx context.Context, req resource.ReadRequest,
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiRouters.GetRouter(ctx, *request)
+	res, err := r.client.NekiRouters.GetRouter(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -395,7 +395,7 @@ func (r *NekiRouterResource) Read(ctx context.Context, req resource.ReadRequest,
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiRouterParameters.GetNekiRouterParameters(ctx, *request1)
+	res1, err := r.client.NekiRouterParameters.GetNekiRouterParameters(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -449,7 +449,7 @@ func (r *NekiRouterResource) Update(ctx context.Context, req resource.UpdateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiRouters.UpdateRouter(ctx, *request)
+	res, err := r.client.NekiRouters.UpdateRouter(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -489,9 +489,9 @@ func (r *NekiRouterResource) Update(ctx context.Context, req resource.UpdateRequ
 
 	getRouterOptions := make([]operations.Option, 0, 1)
 	getRouterOptions = append(getRouterOptions, operations.WithPolling(
-		r.client.APINekiRouters.GetRouterWaitForReady(),
+		r.client.NekiRouters.GetRouterWaitForReady(),
 	))
-	res1, err := r.client.APINekiRouters.GetRouter(ctx, *request1, getRouterOptions...)
+	res1, err := r.client.NekiRouters.GetRouter(ctx, *request1, getRouterOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -528,7 +528,7 @@ func (r *NekiRouterResource) Update(ctx context.Context, req resource.UpdateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res2, err := r.client.APINekiRouterParameters.GetNekiRouterParameters(ctx, *request2)
+	res2, err := r.client.NekiRouterParameters.GetNekiRouterParameters(ctx, *request2)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {
@@ -588,7 +588,7 @@ func (r *NekiRouterResource) Delete(ctx context.Context, req resource.DeleteRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiRouters.DeleteRouter(ctx, *request)
+	res, err := r.client.NekiRouters.DeleteRouter(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

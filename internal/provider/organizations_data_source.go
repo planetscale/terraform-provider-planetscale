@@ -104,7 +104,7 @@ func (r *OrganizationsDataSource) Schema(ctx context.Context, req datasource.Sch
 						},
 						"mcp_access_level": schema.StringAttribute{
 							Computed:    true,
-							Description: `The query access level MCP clients can be granted for the organization (none, read_only, or read_write)`,
+							Description: `The query access level MCP clients can be granted for the organization`,
 						},
 						"name": schema.StringAttribute{
 							Computed:    true,

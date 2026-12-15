@@ -14,37 +14,22 @@ import (
 	"net/http"
 )
 
-type APINekiAdminParameters struct {
+type NekiShardConfigurationProfileExtensions struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newAPINekiAdminParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *APINekiAdminParameters {
-	return &APINekiAdminParameters{
+func newNekiShardConfigurationProfileExtensions(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *NekiShardConfigurationProfileExtensions {
+	return &NekiShardConfigurationProfileExtensions{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
 	}
 }
 
-// GetNekiAdminParameters - List parameters for a Neki admin
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
-func (s *APINekiAdminParameters) GetNekiAdminParameters(ctx context.Context, request operations.GetNekiAdminParametersRequest, opts ...operations.Option) (*operations.GetNekiAdminParametersResponse, error) {
+// GetNekiConfigurationProfileExtensions - List extensions for a Neki configuration profile
+func (s *NekiShardConfigurationProfileExtensions) GetNekiConfigurationProfileExtensions(ctx context.Context, request operations.GetNekiConfigurationProfileExtensionsRequest, opts ...operations.Option) (*operations.GetNekiConfigurationProfileExtensionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -62,7 +47,7 @@ func (s *APINekiAdminParameters) GetNekiAdminParameters(ctx context.Context, req
 	} else {
 		baseURL = *o.ServerURL
 	}
-	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/admin/parameters", request, nil)
+	opURL, err := utils.GenerateURL(ctx, baseURL, "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/extensions", request, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -72,7 +57,7 @@ func (s *APINekiAdminParameters) GetNekiAdminParameters(ctx context.Context, req
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "get_neki_admin_parameters",
+		OperationID:      "get_neki_configuration_profile_extensions",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -94,10 +79,6 @@ func (s *APINekiAdminParameters) GetNekiAdminParameters(ctx context.Context, req
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
-
-	if err := utils.PopulateQueryParams(ctx, req, request, nil, nil); err != nil {
-		return nil, fmt.Errorf("error populating query params: %w", err)
-	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
 		return nil, err
@@ -136,7 +117,7 @@ func (s *APINekiAdminParameters) GetNekiAdminParameters(ctx context.Context, req
 		}
 	}
 
-	res := &operations.GetNekiAdminParametersResponse{
+	res := &operations.GetNekiConfigurationProfileExtensionsResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: httpRes.Header.Get("Content-Type"),
 		RawResponse: httpRes,
@@ -151,7 +132,7 @@ func (s *APINekiAdminParameters) GetNekiAdminParameters(ctx context.Context, req
 				return nil, err
 			}
 
-			var out operations.GetNekiAdminParametersResponseBody
+			var out operations.GetNekiConfigurationProfileExtensionsResponseBody
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}

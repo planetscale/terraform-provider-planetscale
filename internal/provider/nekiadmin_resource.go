@@ -145,7 +145,7 @@ func (r *NekiAdminResource) Create(ctx context.Context, req resource.CreateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiAdmins.UpdateNekiAdmin(ctx, *request)
+	res, err := r.client.NekiAdmins.UpdateNekiAdmin(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -185,9 +185,9 @@ func (r *NekiAdminResource) Create(ctx context.Context, req resource.CreateReque
 
 	getNekiAdminOptions := make([]operations.Option, 0, 1)
 	getNekiAdminOptions = append(getNekiAdminOptions, operations.WithPolling(
-		r.client.APINekiAdmins.GetNekiAdminWaitForReady(),
+		r.client.NekiAdmins.GetNekiAdminWaitForReady(),
 	))
-	res1, err := r.client.APINekiAdmins.GetNekiAdmin(ctx, *request1, getNekiAdminOptions...)
+	res1, err := r.client.NekiAdmins.GetNekiAdmin(ctx, *request1, getNekiAdminOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -224,7 +224,7 @@ func (r *NekiAdminResource) Create(ctx context.Context, req resource.CreateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res2, err := r.client.APINekiAdminParameters.GetNekiAdminParameters(ctx, *request2)
+	res2, err := r.client.NekiAdminParameters.GetNekiAdminParameters(ctx, *request2)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {
@@ -284,7 +284,7 @@ func (r *NekiAdminResource) Read(ctx context.Context, req resource.ReadRequest, 
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiAdmins.GetNekiAdmin(ctx, *request)
+	res, err := r.client.NekiAdmins.GetNekiAdmin(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -319,7 +319,7 @@ func (r *NekiAdminResource) Read(ctx context.Context, req resource.ReadRequest, 
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiAdminParameters.GetNekiAdminParameters(ctx, *request1)
+	res1, err := r.client.NekiAdminParameters.GetNekiAdminParameters(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -373,7 +373,7 @@ func (r *NekiAdminResource) Update(ctx context.Context, req resource.UpdateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiAdmins.UpdateNekiAdmin(ctx, *request)
+	res, err := r.client.NekiAdmins.UpdateNekiAdmin(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -413,9 +413,9 @@ func (r *NekiAdminResource) Update(ctx context.Context, req resource.UpdateReque
 
 	getNekiAdminOptions := make([]operations.Option, 0, 1)
 	getNekiAdminOptions = append(getNekiAdminOptions, operations.WithPolling(
-		r.client.APINekiAdmins.GetNekiAdminWaitForReady(),
+		r.client.NekiAdmins.GetNekiAdminWaitForReady(),
 	))
-	res1, err := r.client.APINekiAdmins.GetNekiAdmin(ctx, *request1, getNekiAdminOptions...)
+	res1, err := r.client.NekiAdmins.GetNekiAdmin(ctx, *request1, getNekiAdminOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -452,7 +452,7 @@ func (r *NekiAdminResource) Update(ctx context.Context, req resource.UpdateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res2, err := r.client.APINekiAdminParameters.GetNekiAdminParameters(ctx, *request2)
+	res2, err := r.client.NekiAdminParameters.GetNekiAdminParameters(ctx, *request2)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res2 != nil && res2.RawResponse != nil {

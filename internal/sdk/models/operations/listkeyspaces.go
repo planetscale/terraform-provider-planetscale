@@ -8,11 +8,11 @@ import (
 )
 
 type ListKeyspacesRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// If provided, specifies the page offset of returned results
 	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
@@ -114,6 +114,7 @@ func (e *ListKeyspacesDiskScalingStrategy) IsExact() bool {
 	return false
 }
 
+// ListKeyspacesStorage - Disk storage configuration for the keyspace's dedicated disks
 type ListKeyspacesStorage struct {
 	// The current provisioned disk size in bytes. Disks grow from and shrink to this size. Custom shards may have staff-set overrides
 	StorageBytes int64 `json:"storage_bytes"`
@@ -177,6 +178,7 @@ func (e *ListKeyspacesStrategy) IsExact() bool {
 	return false
 }
 
+// ListKeyspacesReplicationDurabilityConstraints - Replication durability configuration
 type ListKeyspacesReplicationDurabilityConstraints struct {
 	// The replication durability strategy
 	Strategy *ListKeyspacesStrategy `json:"strategy,omitzero"`
@@ -189,6 +191,7 @@ func (l *ListKeyspacesReplicationDurabilityConstraints) GetStrategy() *ListKeysp
 	return l.Strategy
 }
 
+// ListKeyspacesVreplicationFlags - VReplication configuration
 type ListKeyspacesVreplicationFlags struct {
 	// Enable optimized inserts
 	OptimizeInserts bool `json:"optimize_inserts"`
@@ -219,6 +222,7 @@ func (l *ListKeyspacesVreplicationFlags) GetVplayerBatching() bool {
 	return l.VplayerBatching
 }
 
+// ListKeyspacesThrottler - Tablet throttler configuration
 type ListKeyspacesThrottler struct {
 	// Whether the keyspace throttler is enabled
 	Enabled bool `json:"enabled"`
@@ -281,12 +285,16 @@ type ListKeyspacesData struct {
 	VectorPoolAllocation *float64 `json:"vector_pool_allocation"`
 	// Controls when node TTL drains are allowed
 	NodeTTLStrategy ListKeyspacesNodeTTLStrategy `json:"node_ttl_strategy"`
-	Storage         ListKeyspacesStorage         `json:"storage"`
+	// Disk storage configuration for the keyspace's dedicated disks
+	Storage ListKeyspacesStorage `json:"storage"`
 	// The maximum number of shards rolled out in parallel. Null uses the infrastructure default of 1. Effective concurrency is capped at 32.
-	MaxRollout                       *int64                                        `json:"max_rollout"`
+	MaxRollout *int64 `json:"max_rollout"`
+	// Replication durability configuration
 	ReplicationDurabilityConstraints ListKeyspacesReplicationDurabilityConstraints `json:"replication_durability_constraints"`
-	VreplicationFlags                ListKeyspacesVreplicationFlags                `json:"vreplication_flags"`
-	Throttler                        ListKeyspacesThrottler                        `json:"throttler"`
+	// VReplication configuration
+	VreplicationFlags ListKeyspacesVreplicationFlags `json:"vreplication_flags"`
+	// Tablet throttler configuration
+	Throttler ListKeyspacesThrottler `json:"throttler"`
 	// True while any unfinished resize request exists for the keyspace.
 	ResizeInProgress bool `json:"resize_in_progress"`
 }

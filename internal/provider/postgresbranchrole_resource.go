@@ -98,6 +98,7 @@ func (r *PostgresBranchRoleResource) Schema(ctx context.Context, req resource.Sc
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the role`,
 			},
 			"base_username": schema.StringAttribute{
 				Computed:    true,
@@ -123,6 +124,7 @@ func (r *PostgresBranchRoleResource) Schema(ctx context.Context, req resource.Sc
 						Description: `The name for the resource`,
 					},
 				},
+				Description: `The branch that owns the role`,
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
@@ -216,6 +218,7 @@ func (r *PostgresBranchRoleResource) Schema(ctx context.Context, req resource.Sc
 						Description: `Require WHERE clause on UPDATE statements`,
 					},
 				},
+				Description: `Query safety settings for the role`,
 			},
 			"successor": schema.StringAttribute{
 				Optional:    true,

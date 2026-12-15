@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// BranchConfigChanges -           Resources for managing branch-level configuration change requests.
+// BranchConfigChanges - Resources for managing branch-level configuration change requests.
 type BranchConfigChanges struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -33,21 +33,6 @@ func newBranchConfigChanges(rootSDK *PlanetScale, sdkConfig config.SDKConfigurat
 }
 
 // GetBranchConfigChangeRequest - Get a branch config change request
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *BranchConfigChanges) GetBranchConfigChangeRequest(ctx context.Context, request operations.GetBranchConfigChangeRequestRequest, opts ...operations.Option) (*operations.GetBranchConfigChangeRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

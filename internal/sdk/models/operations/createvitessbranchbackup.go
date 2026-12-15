@@ -76,11 +76,11 @@ func (c *CreateVitessBranchBackupRequestBody) GetRetentionValue() *int64 {
 }
 
 type CreateVitessBranchBackupRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string                               `pathParam:"style=simple,explode=false,name=branch"`
 	Body   *CreateVitessBranchBackupRequestBody `request:"mediaType=application/json"`
 }
@@ -175,6 +175,7 @@ func (e *CreateVitessBranchBackupEmergencySource) IsExact() bool {
 	return false
 }
 
+// CreateVitessBranchBackupActor - The actor who created the backup
 type CreateVitessBranchBackupActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -187,6 +188,7 @@ func (c *CreateVitessBranchBackupActor) GetID() string {
 	return c.ID
 }
 
+// CreateVitessBranchBackupBackupPolicy - The backup policy that created this backup
 type CreateVitessBranchBackupBackupPolicy struct {
 	// The ID of the backup policy
 	ID string `json:"id"`
@@ -199,6 +201,7 @@ func (c *CreateVitessBranchBackupBackupPolicy) GetID() string {
 	return c.ID
 }
 
+// CreateVitessBranchBackupDatabaseBranch - The database branch that this backup belongs to
 type CreateVitessBranchBackupDatabaseBranch struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -248,9 +251,12 @@ type CreateVitessBranchBackupResponseBody struct {
 	Protected bool `json:"protected"`
 	// The tablet type a MySQL clone backup was taken from
 	EmergencySource *CreateVitessBranchBackupEmergencySource `json:"emergency_source,omitzero"`
-	Actor           *CreateVitessBranchBackupActor           `json:"actor"`
-	BackupPolicy    *CreateVitessBranchBackupBackupPolicy    `json:"backup_policy,omitzero"`
-	DatabaseBranch  *CreateVitessBranchBackupDatabaseBranch  `json:"database_branch,omitzero"`
+	// The actor who created the backup
+	Actor *CreateVitessBranchBackupActor `json:"actor"`
+	// The backup policy that created this backup
+	BackupPolicy *CreateVitessBranchBackupBackupPolicy `json:"backup_policy,omitzero"`
+	// The database branch that this backup belongs to
+	DatabaseBranch *CreateVitessBranchBackupDatabaseBranch `json:"database_branch,omitzero"`
 }
 
 func (c CreateVitessBranchBackupResponseBody) MarshalJSON() ([]byte, error) {

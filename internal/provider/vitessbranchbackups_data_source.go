@@ -61,7 +61,7 @@ func (r *VitessBranchBackupsDataSource) Schema(ctx context.Context, req datasour
 			},
 			"branch": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the branch`,
+				Description: `Branch name from ` + "`" + `list_branches` + "`" + `. Example: ` + "`" + `main` + "`" + `.`,
 			},
 			"data": schema.ListNestedAttribute{
 				Computed: true,
@@ -75,6 +75,7 @@ func (r *VitessBranchBackupsDataSource) Schema(ctx context.Context, req datasour
 									Description: `The ID of the actor`,
 								},
 							},
+							Description: `The actor who created the backup`,
 						},
 						"backup_policy": schema.SingleNestedAttribute{
 							Computed: true,
@@ -84,6 +85,7 @@ func (r *VitessBranchBackupsDataSource) Schema(ctx context.Context, req datasour
 									Description: `The ID of the backup policy`,
 								},
 							},
+							Description: `The backup policy that created this backup`,
 						},
 						"completed_at": schema.StringAttribute{
 							Computed:    true,
@@ -101,6 +103,7 @@ func (r *VitessBranchBackupsDataSource) Schema(ctx context.Context, req datasour
 									Description: `The name for the resource`,
 								},
 							},
+							Description: `The database branch that this backup belongs to`,
 						},
 						"deleted_at": schema.StringAttribute{
 							Computed:    true,
@@ -151,7 +154,7 @@ func (r *VitessBranchBackupsDataSource) Schema(ctx context.Context, req datasour
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database the branch belongs to`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"from": schema.StringAttribute{
 				Optional:    true,
@@ -159,7 +162,7 @@ func (r *VitessBranchBackupsDataSource) Schema(ctx context.Context, req datasour
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the branch belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 			"policy": schema.StringAttribute{
 				Optional:    true,

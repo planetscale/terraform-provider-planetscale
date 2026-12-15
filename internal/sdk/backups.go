@@ -18,7 +18,7 @@ import (
 	"time"
 )
 
-// Backups -           Resources for managing database branch backups.
+// Backups - Resources for managing database branch backups.
 type Backups struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -34,21 +34,6 @@ func newBackups(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // ListVitessBranchBackups - List Vitess branch backups
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
-// | Branch | `read_backups` |
 func (s *Backups) ListVitessBranchBackups(ctx context.Context, request operations.ListVitessBranchBackupsRequest, opts ...operations.Option) (*operations.ListVitessBranchBackupsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -232,21 +217,6 @@ func (s *Backups) ListVitessBranchBackups(ctx context.Context, request operation
 }
 
 // CreateVitessBranchBackup - Create a Vitess branch backup
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
-// | Branch | `write_backups` |
 func (s *Backups) CreateVitessBranchBackup(ctx context.Context, request operations.CreateVitessBranchBackupRequest, opts ...operations.Option) (*operations.CreateVitessBranchBackupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -395,21 +365,6 @@ func (s *Backups) CreateVitessBranchBackup(ctx context.Context, request operatio
 }
 
 // GetVitessBranchBackup - Get a Vitess branch backup
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
-// | Branch | `read_backups` |
 func (s *Backups) GetVitessBranchBackup(ctx context.Context, request operations.GetVitessBranchBackupRequest, opts ...operations.Option) (*operations.GetVitessBranchBackupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -664,21 +619,6 @@ func (s *Backups) getVitessBranchBackupWaitForComplete(ctx context.Context, hook
 }
 
 // DeleteVitessBranchBackup - Delete a Vitess branch backup
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_backups`, `delete_production_branch_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `delete_backups`, `delete_production_branch_backups` |
-// | Database | `delete_backups`, `delete_production_branch_backups` |
-// | Branch | `delete_backups` |
 func (s *Backups) DeleteVitessBranchBackup(ctx context.Context, request operations.DeleteVitessBranchBackupRequest, opts ...operations.Option) (*operations.DeleteVitessBranchBackupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -801,21 +741,6 @@ func (s *Backups) DeleteVitessBranchBackup(ctx context.Context, request operatio
 }
 
 // ListPostgresBranchBackups - List Postgres branch backups
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
-// | Branch | `read_backups` |
 func (s *Backups) ListPostgresBranchBackups(ctx context.Context, request operations.ListPostgresBranchBackupsRequest, opts ...operations.Option) (*operations.ListPostgresBranchBackupsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -999,21 +924,6 @@ func (s *Backups) ListPostgresBranchBackups(ctx context.Context, request operati
 }
 
 // CreatePostgresBranchBackup - Create a Postgres branch backup
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_backups` |
-// | Database | `write_backups` |
-// | Branch | `write_backups` |
 func (s *Backups) CreatePostgresBranchBackup(ctx context.Context, request operations.CreatePostgresBranchBackupRequest, opts ...operations.Option) (*operations.CreatePostgresBranchBackupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1162,21 +1072,6 @@ func (s *Backups) CreatePostgresBranchBackup(ctx context.Context, request operat
 }
 
 // GetPostgresBranchBackup - Get a Postgres branch backup
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_backups` |
-// | Database | `read_backups` |
-// | Branch | `read_backups` |
 func (s *Backups) GetPostgresBranchBackup(ctx context.Context, request operations.GetPostgresBranchBackupRequest, opts ...operations.Option) (*operations.GetPostgresBranchBackupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1431,21 +1326,6 @@ func (s *Backups) getPostgresBranchBackupWaitForComplete(ctx context.Context, ho
 }
 
 // DeletePostgresBranchBackup - Delete a Postgres branch backup
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_backups`, `delete_production_branch_backups`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `delete_backups`, `delete_production_branch_backups` |
-// | Database | `delete_backups`, `delete_production_branch_backups` |
-// | Branch | `delete_backups` |
 func (s *Backups) DeletePostgresBranchBackup(ctx context.Context, request operations.DeletePostgresBranchBackupRequest, opts ...operations.Option) (*operations.DeletePostgresBranchBackupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

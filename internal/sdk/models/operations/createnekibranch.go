@@ -109,9 +109,9 @@ func (c *CreateNekiBranchRequestBody) GetKind() *string {
 }
 
 type CreateNekiBranchRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string                       `pathParam:"style=simple,explode=false,name=database"`
 	Body     *CreateNekiBranchRequestBody `request:"mediaType=application/json"`
 }

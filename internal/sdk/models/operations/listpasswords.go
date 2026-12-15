@@ -8,11 +8,11 @@ import (
 )
 
 type ListPasswordsRequest struct {
-	// The name of the organization the password belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the password belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch the password belongs to
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// A read-only region of the database branch. If present, the password results will be filtered to only those in the region
 	ReadOnlyRegionID *string `queryParam:"style=form,explode=true,name=read_only_region_id"`
@@ -118,6 +118,7 @@ func (e *ListPasswordsRole) IsExact() bool {
 	return false
 }
 
+// ListPasswordsActor - The user who created the password
 type ListPasswordsActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -202,6 +203,7 @@ func (l *ListPasswordsAvailabilityZone) GetDefault() bool {
 	return l.Default
 }
 
+// ListPasswordsRegion - The region in which the password's branch operates
 type ListPasswordsRegion struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -228,7 +230,8 @@ type ListPasswordsRegion struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy ListPasswordsTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                           `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []ListPasswordsAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -341,6 +344,7 @@ func (l *ListPasswordsRegion) GetAvailabilityZones() []ListPasswordsAvailability
 	return l.AvailabilityZones
 }
 
+// ListPasswordsDatabaseBranch - The branch for which the password was issued
 type ListPasswordsDatabaseBranch struct {
 	// The name for the branch
 	Name string `json:"name"`
@@ -419,9 +423,11 @@ type ListPasswordsData struct {
 	// The regional host URL
 	AccessHostRegionalURL string `json:"access_host_regional_url"`
 	// The read-only replica host URLs
-	AccessHostRegionalUrls []string            `json:"access_host_regional_urls"`
-	Actor                  *ListPasswordsActor `json:"actor"`
-	Region                 ListPasswordsRegion `json:"region"`
+	AccessHostRegionalUrls []string `json:"access_host_regional_urls"`
+	// The user who created the password
+	Actor *ListPasswordsActor `json:"actor"`
+	// The region in which the password's branch operates
+	Region ListPasswordsRegion `json:"region"`
 	// The username for the password
 	Username string `json:"username"`
 	// The plaintext password. Null except in the response from the create endpoint.
@@ -431,7 +437,8 @@ type ListPasswordsData struct {
 	// Whether or not the password is scoped to a read-only region
 	ReadOnlyRegion bool `json:"read_only_region"`
 	// Whether or not the password can be renewed
-	Renewable      bool                        `json:"renewable"`
+	Renewable bool `json:"renewable"`
+	// The branch for which the password was issued
 	DatabaseBranch ListPasswordsDatabaseBranch `json:"database_branch"`
 }
 

@@ -14,7 +14,8 @@ import (
 	"net/http"
 )
 
-// MaintenanceSchedules -           Resources for viewing and updating database maintenance schedules, for PostgreSQL databases and Vitess databases (Enterprise only).
+// MaintenanceSchedules - Resources for viewing and updating database maintenance schedules, for PostgreSQL databases
+// and Vitess databases (Enterprise only).
 type MaintenanceSchedules struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -30,23 +31,7 @@ func newMaintenanceSchedules(rootSDK *PlanetScale, sdkConfig config.SDKConfigura
 }
 
 // GetBranchMaintenanceWindow - Get a branch's maintenance window
-//
-//	Returns the weekly maintenance window of a PostgreSQL production branch.
-//
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_databases` |
-// | Database | `read_database` |
+// Returns the weekly maintenance window of a PostgreSQL production branch.
 func (s *MaintenanceSchedules) GetBranchMaintenanceWindow(ctx context.Context, request operations.GetBranchMaintenanceWindowRequest, opts ...operations.Option) (*operations.GetBranchMaintenanceWindowResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -188,23 +173,7 @@ func (s *MaintenanceSchedules) GetBranchMaintenanceWindow(ctx context.Context, r
 }
 
 // UpdateBranchMaintenanceWindow - Update a branch's maintenance window
-//
-//	Changes the day and hour of a PostgreSQL production branch's weekly maintenance window.
-//
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
+// Changes the day and hour of a PostgreSQL production branch's weekly maintenance window.
 func (s *MaintenanceSchedules) UpdateBranchMaintenanceWindow(ctx context.Context, request operations.UpdateBranchMaintenanceWindowRequest, opts ...operations.Option) (*operations.UpdateBranchMaintenanceWindowResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -315,3 +315,9 @@ actions:
   - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/bouncers"].post.requestBody.content["application/json"].schema.properties.dedicated_read_replica_id
     update:
       x-speakeasy-terraform-ignore: true
+
+  # replicas_per_zone arrived upstream; not exposed yet.
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/bouncers"].post.requestBody.content["application/json"].schema.properties.replicas_per_zone
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/bouncers"].post.responses["200"].content["application/json"].schema.properties.replicas_per_zone
+    remove: true

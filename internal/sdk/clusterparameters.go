@@ -14,7 +14,7 @@ import (
 	"net/http"
 )
 
-// ClusterParameters -           Resources for managing cluster configuration parameters.
+// ClusterParameters - Resources for managing cluster configuration parameters.
 type ClusterParameters struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -30,24 +30,7 @@ func newClusterParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguratio
 }
 
 // GetPostgresBranchParameters - List cluster parameters
-//
-//	Returns the parameters for a branch. To update the parameters, use the "update_branch_change_request" endpoint.
-//
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
+// Returns the parameters for a branch. To update the parameters, use the "update_branch_change_request" endpoint.
 func (s *ClusterParameters) GetPostgresBranchParameters(ctx context.Context, request operations.GetPostgresBranchParametersRequest, opts ...operations.Option) (*operations.GetPostgresBranchParametersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

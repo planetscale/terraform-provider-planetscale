@@ -82,6 +82,7 @@ func (g *GetVitessDatabaseAvailabilityZone) GetDefault() bool {
 	return g.Default
 }
 
+// GetVitessDatabaseRegionData - The default branch region
 type GetVitessDatabaseRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -108,7 +109,8 @@ type GetVitessDatabaseRegionData struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy GetVitessDatabaseTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                               `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []GetVitessDatabaseAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -276,8 +278,9 @@ type GetVitessDatabaseResponseBody struct {
 	// If the database has reached its backup restored branch limit
 	AtBackupRestoreBranchesLimit bool `json:"at_backup_restore_branches_limit"`
 	// If the database has reached its development branch limit
-	AtDevelopmentBranchUsageLimit bool                        `json:"at_development_branch_usage_limit"`
-	RegionData                    GetVitessDatabaseRegionData `json:"region"`
+	AtDevelopmentBranchUsageLimit bool `json:"at_development_branch_usage_limit"`
+	// The default branch region
+	RegionData GetVitessDatabaseRegionData `json:"region"`
 	// The URL to see this database's branches in the web UI
 	HTMLURL string `json:"html_url"`
 	// Name of the database

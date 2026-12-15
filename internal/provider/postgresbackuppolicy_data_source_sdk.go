@@ -32,19 +32,19 @@ func (r *PostgresBackupPolicyDataSourceModel) RefreshFromOperationsGetPostgresBa
 func (r *PostgresBackupPolicyDataSourceModel) ToOperationsGetPostgresBackupPolicyRequest(ctx context.Context) (*operations.GetPostgresBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetPostgresBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags

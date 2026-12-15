@@ -90,6 +90,7 @@ func (r *VitessBranchResource) Schema(ctx context.Context, req resource.SchemaRe
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the branch`,
 			},
 			"backup_id": schema.StringAttribute{
 				Optional: true,
@@ -112,7 +113,7 @@ func (r *VitessBranchResource) Schema(ctx context.Context, req resource.SchemaRe
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database the branch belongs to`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"delete_descendants": schema.BoolAttribute{
 				Optional:    true,
@@ -149,7 +150,7 @@ func (r *VitessBranchResource) Schema(ctx context.Context, req resource.SchemaRe
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the branch belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 			"parameters": schema.MapAttribute{
 				Computed: true,
@@ -209,6 +210,7 @@ func (r *VitessBranchResource) Schema(ctx context.Context, req resource.SchemaRe
 						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
+				Description: `Region in which the branch is deployed`,
 			},
 			"safe_migrations": schema.BoolAttribute{
 				Computed:    true,
@@ -415,7 +417,7 @@ func (r *VitessBranchResource) Create(ctx context.Context, req resource.CreateRe
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res3, err := r.client.APIBranchResizes.UpdateBranchResizeRequest(ctx, *request3)
+	res3, err := r.client.BranchResizes.UpdateBranchResizeRequest(ctx, *request3)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res3 != nil && res3.RawResponse != nil {
@@ -458,9 +460,9 @@ func (r *VitessBranchResource) Create(ctx context.Context, req resource.CreateRe
 
 	getBranchResizeRequestOptions := make([]operations.Option, 0, 1)
 	getBranchResizeRequestOptions = append(getBranchResizeRequestOptions, operations.WithPolling(
-		r.client.APIBranchResizes.GetBranchResizeRequestWaitForResizeComplete(),
+		r.client.BranchResizes.GetBranchResizeRequestWaitForResizeComplete(),
 	))
-	res4, err := r.client.APIBranchResizes.GetBranchResizeRequest(ctx, *request4, getBranchResizeRequestOptions...)
+	res4, err := r.client.BranchResizes.GetBranchResizeRequest(ctx, *request4, getBranchResizeRequestOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res4 != nil && res4.RawResponse != nil {
@@ -688,7 +690,7 @@ func (r *VitessBranchResource) Update(ctx context.Context, req resource.UpdateRe
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APIBranchResizes.UpdateBranchResizeRequest(ctx, *request)
+	res, err := r.client.BranchResizes.UpdateBranchResizeRequest(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -731,9 +733,9 @@ func (r *VitessBranchResource) Update(ctx context.Context, req resource.UpdateRe
 
 	getBranchResizeRequestOptions := make([]operations.Option, 0, 1)
 	getBranchResizeRequestOptions = append(getBranchResizeRequestOptions, operations.WithPolling(
-		r.client.APIBranchResizes.GetBranchResizeRequestWaitForResizeComplete(),
+		r.client.BranchResizes.GetBranchResizeRequestWaitForResizeComplete(),
 	))
-	res1, err := r.client.APIBranchResizes.GetBranchResizeRequest(ctx, *request1, getBranchResizeRequestOptions...)
+	res1, err := r.client.BranchResizes.GetBranchResizeRequest(ctx, *request1, getBranchResizeRequestOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {

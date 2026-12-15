@@ -68,6 +68,7 @@ func (r *PostgresBouncerResource) Schema(ctx context.Context, req resource.Schem
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the bouncer`,
 			},
 			"bouncer_size": schema.StringAttribute{
 				Computed:    true,
