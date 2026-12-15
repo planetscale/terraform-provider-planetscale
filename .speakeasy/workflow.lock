@@ -2,8 +2,8 @@ speakeasyVersion: 1.802.0
 sources:
     PlanetScale API:
         sourceNamespace: planet-scale-api
-        sourceRevisionDigest: sha256:cfa8e708001442d206049875edd4ce3130786df18f90496382e5a626963804e6
-        sourceBlobDigest: sha256:d96e343e98cd9b9a9d1141c286852c3b5f7720fbc714b21954647fca05f79390
+        sourceRevisionDigest: sha256:8f3bcacb64ff1cab7b671c16c82374142d30f8a75c208b2609ff95b19c4e7b25
+        sourceBlobDigest: sha256:c27064eff4140fbb049d290c012fa58d4c3cd31f0f6e994ff46cf4a6598e381c
         tags:
             - latest
             - v1
@@ -11,8 +11,8 @@ targets:
     planetscale:
         source: PlanetScale API
         sourceNamespace: planet-scale-api
-        sourceRevisionDigest: sha256:cfa8e708001442d206049875edd4ce3130786df18f90496382e5a626963804e6
-        sourceBlobDigest: sha256:d96e343e98cd9b9a9d1141c286852c3b5f7720fbc714b21954647fca05f79390
+        sourceRevisionDigest: sha256:8f3bcacb64ff1cab7b671c16c82374142d30f8a75c208b2609ff95b19c4e7b25
+        sourceBlobDigest: sha256:c27064eff4140fbb049d290c012fa58d4c3cd31f0f6e994ff46cf4a6598e381c
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.802.0
@@ -48,6 +48,7 @@ workflow:
                 - location: schemas/overlay-terraform-vitess-keyspaces.yaml
                 - location: schemas/overlay-terraform-vitess-branch-parameters.yaml
                 - location: schemas/overlay-terraform-vitess-keyspace-parameters.yaml
+                - location: schemas/overlay-terraform-vitess-keyspace-shard-sizes.yaml
                 - location: schemas/overlay-terraform-backup-policies.yaml
                 - location: schemas/overlay-terraform-vitess-backup-policy.yaml
                 - location: schemas/overlay-terraform-postgres-backup-policy.yaml

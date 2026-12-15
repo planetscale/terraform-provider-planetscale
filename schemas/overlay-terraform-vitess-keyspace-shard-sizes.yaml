@@ -1,0 +1,349 @@
+overlay: 1.1.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Terraform generation overlay for planetscale_vitess_keyspace per-shard cluster sizes
+  version: 0.0.1
+actions:
+  # The API exposes custom shards and per-shard resize requests on separate
+  # endpoints. This keyspace-scoped path exists only in this overlay;
+  # VitessShardSizesHook answers it:
+  # - GET lists custom shards (across all pages) and reports each shard with a
+  #   cluster size override, always as a map so a keyspace without overrides
+  #   replaces stale state.
+  # - PATCH (create) converts the keyspace to per-shard sizing when needed,
+  #   submits shard resize requests for configured overrides, and returns their
+  #   IDs.
+  # - PUT (update) does the same and also resets overrides removed from the map
+  #   back to inheriting the keyspace cluster_size.
+  # Neither PATCH nor PUT changes anything when `shard_cluster_sizes` is unset.
+  - target: $.paths
+    update:
+      "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/vitess-shard-sizes":
+        get:
+          tags:
+            - Keyspace shard sizes
+          operationId: get_vitess_keyspace_shard_sizes
+          summary: Get keyspace per-shard cluster size overrides
+          x-speakeasy-entity-operation: VitessKeyspace#read#3
+          parameters:
+            - name: organization
+              in: path
+              required: true
+              description: The name of the organization the branch belongs to
+              schema:
+                type: string
+            - name: database
+              in: path
+              required: true
+              description: The name of the database the branch belongs to
+              schema:
+                type: string
+            - name: branch
+              in: path
+              required: true
+              description: The name of the branch
+              schema:
+                type: string
+            - name: keyspace
+              in: path
+              required: true
+              description: The name of the keyspace
+              x-speakeasy-match: name
+              schema:
+                type: string
+          responses:
+            "200":
+              description: Returns the per-shard cluster size overrides
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      shard_cluster_sizes:
+                        type: object
+                        nullable: true
+                        additionalProperties:
+                          type: string
+                        description: >-
+                          Per-shard cluster size overrides keyed by lowercase
+                          shard key range (for example, `"-80" = "PS_20"`).
+                          Shards omitted from this map inherit `cluster_size`.
+                    required:
+                      - shard_cluster_sizes
+            "401":
+              description: Unauthorized
+            "403":
+              description: Forbidden
+            "404":
+              description: Not Found
+            "500":
+              description: Internal Server Error
+        patch:
+          tags:
+            - Keyspace shard sizes
+          operationId: set_vitess_keyspace_shard_sizes
+          summary: Set keyspace per-shard cluster size overrides
+          x-speakeasy-entity-operation: VitessKeyspace#create#5
+          parameters:
+            - name: organization
+              in: path
+              required: true
+              description: The name of the organization the branch belongs to
+              schema:
+                type: string
+            - name: database
+              in: path
+              required: true
+              description: The name of the database the branch belongs to
+              schema:
+                type: string
+            - name: branch
+              in: path
+              required: true
+              description: The name of the branch
+              schema:
+                type: string
+            - name: keyspace
+              in: path
+              required: true
+              description: The name of the keyspace
+              x-speakeasy-match: name
+              schema:
+                type: string
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    shard_cluster_sizes:
+                      type: object
+                      nullable: true
+                      additionalProperties:
+                        type: string
+                        x-speakeasy-plan-validators: VitessClusterSizeValidator
+                      description: >-
+                        Per-shard cluster size overrides keyed by lowercase
+                        shard key range (for example, `{ "-80" = "PS_20",
+                        "80-" = "PS_40" }`). Requires a sharded keyspace with
+                        more than one shard; setting overrides automatically
+                        enables per-shard sizing on an equally sharded
+                        keyspace. Shards omitted from this map inherit
+                        `cluster_size`. When unset, Terraform leaves shard
+                        sizes unchanged and only reports current overrides.
+                        When set, removing a shard from the map resets it to
+                        inherit `cluster_size`. Changes roll out via shard
+                        resize requests; apply waits until they complete or are
+                        queued for the branch's maintenance window.
+          responses:
+            "200":
+              description: Returns the configured per-shard cluster sizes and submitted shard resize IDs
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      shard_cluster_sizes:
+                        type: object
+                        nullable: true
+                        additionalProperties:
+                          type: string
+                        description: >-
+                          Per-shard cluster size overrides keyed by lowercase
+                          shard key range (for example, `{ "-80" = "PS_20",
+                          "80-" = "PS_40" }`). Requires a sharded keyspace with
+                          more than one shard; setting overrides automatically
+                          enables per-shard sizing on an equally sharded
+                          keyspace. Shards omitted from this map inherit
+                          `cluster_size`. When unset, Terraform leaves shard
+                          sizes unchanged and only reports current overrides.
+                          When set, removing a shard from the map resets it to
+                          inherit `cluster_size`. Changes roll out via shard
+                          resize requests; apply waits until they complete or
+                          are queued for the branch's maintenance window.
+                      shard_resize_id:
+                        type: string
+                        description: The submitted shard resize requests, used to wait for their rollout.
+                        x-speakeasy-terraform-ignore: schema
+                    required:
+                      - shard_cluster_sizes
+                      - shard_resize_id
+            "401":
+              description: Unauthorized
+            "403":
+              description: Forbidden
+            "404":
+              description: Not Found
+            "422":
+              description: Unprocessable Entity
+            "429":
+              description: Too Many Requests. Reduce the frequency of requests and try again soon.
+            "500":
+              description: Internal Server Error
+        put:
+          tags:
+            - Keyspace shard sizes
+          operationId: replace_vitess_keyspace_shard_sizes
+          summary: Replace keyspace per-shard cluster size overrides
+          x-speakeasy-entity-operation: VitessKeyspace#update#5
+          parameters:
+            - name: organization
+              in: path
+              required: true
+              description: The name of the organization the branch belongs to
+              schema:
+                type: string
+            - name: database
+              in: path
+              required: true
+              description: The name of the database the branch belongs to
+              schema:
+                type: string
+            - name: branch
+              in: path
+              required: true
+              description: The name of the branch
+              schema:
+                type: string
+            - name: keyspace
+              in: path
+              required: true
+              description: The name of the keyspace
+              x-speakeasy-match: name
+              schema:
+                type: string
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    shard_cluster_sizes:
+                      type: object
+                      nullable: true
+                      additionalProperties:
+                        type: string
+                        x-speakeasy-plan-validators: VitessClusterSizeValidator
+                      description: >-
+                        Per-shard cluster size overrides keyed by lowercase
+                        shard key range (for example, `{ "-80" = "PS_20",
+                        "80-" = "PS_40" }`). Requires a sharded keyspace with
+                        more than one shard; setting overrides automatically
+                        enables per-shard sizing on an equally sharded
+                        keyspace. Shards omitted from this map inherit
+                        `cluster_size`. When unset, Terraform leaves shard
+                        sizes unchanged and only reports current overrides.
+                        When set, removing a shard from the map resets it to
+                        inherit `cluster_size`. Changes roll out via shard
+                        resize requests; apply waits until they complete or are
+                        queued for the branch's maintenance window.
+          responses:
+            "200":
+              description: Returns the configured per-shard cluster sizes and submitted shard resize IDs
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      shard_cluster_sizes:
+                        type: object
+                        nullable: true
+                        additionalProperties:
+                          type: string
+                        description: >-
+                          Per-shard cluster size overrides keyed by lowercase
+                          shard key range (for example, `{ "-80" = "PS_20",
+                          "80-" = "PS_40" }`). Requires a sharded keyspace with
+                          more than one shard; setting overrides automatically
+                          enables per-shard sizing on an equally sharded
+                          keyspace. Shards omitted from this map inherit
+                          `cluster_size`. When unset, Terraform leaves shard
+                          sizes unchanged and only reports current overrides.
+                          When set, removing a shard from the map resets it to
+                          inherit `cluster_size`. Changes roll out via shard
+                          resize requests; apply waits until they complete or
+                          are queued for the branch's maintenance window.
+                      shard_resize_id:
+                        type: string
+                        description: The submitted shard resize requests, used to wait for their rollout.
+                        x-speakeasy-terraform-ignore: schema
+                    required:
+                      - shard_cluster_sizes
+                      - shard_resize_id
+            "401":
+              description: Unauthorized
+            "403":
+              description: Forbidden
+            "404":
+              description: Not Found
+            "422":
+              description: Unprocessable Entity
+            "429":
+              description: Too Many Requests. Reduce the frequency of requests and try again soon.
+            "500":
+              description: Internal Server Error
+
+  # The `id` path segment carries every shard resize request the create or
+  # update submitted, comma-separated. VitessShardSizesHook reads each one,
+  # reports the group as completed once all are completed or queued, and turns
+  # canceled requests into errors.
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}"].get.parameters[?@.name == 'keyspace']
+    update:
+      x-speakeasy-match: name
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}"].get.parameters[?@.name == 'id']
+    update:
+      x-speakeasy-name-override: shard_resize_id
+      x-speakeasy-terraform-ignore: schema
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}"].get.responses["200"].content["application/json"].schema
+    description: Keep only the fields needed to wait for the shard resizes.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}"].get
+    description: Wait for submitted shard resize requests during create and update.
+    update:
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    x-speakeasy-name-override: shard_resize_id
+                    x-speakeasy-terraform-ignore: schema
+                  state:
+                    type: string
+                    x-speakeasy-name-override: shard_resize_state
+                    x-speakeasy-terraform-ignore: schema
+                required:
+                  - id
+                  - state
+      x-speakeasy-entity-operation:
+        - entityOperation: VitessKeyspace#create#6
+          options:
+            polling:
+              name: WaitForShardResize
+        - entityOperation: VitessKeyspace#update#6
+          options:
+            polling:
+              name: WaitForShardResize
+      x-speakeasy-retries:
+        strategy: backoff
+        backoff:
+          initialInterval: 1000
+          maxInterval: 30000
+          maxElapsedTime: 300000
+          exponent: 2
+        statusCodes:
+          - 5XX
+        retryConnectionErrors: true
+      x-speakeasy-polling:
+        - name: WaitForShardResize
+          delaySeconds: 0
+          intervalSeconds: 10
+          limitCount: 360
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.body#/shard_resize_state == "completed"

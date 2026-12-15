@@ -50,6 +50,7 @@ data "planetscale_vitess_keyspace" "my_vitesskeyspace" {
 - `resize_in_progress` (Boolean) True while any unfinished resize request exists for the keyspace. Computed for observability; apply waits on ready, resizing, resize_pending, and config_change_in_progress instead, because this flag can lag after the resize has already applied.
 - `resize_pending` (Boolean) True while a resize request is queued. The provider waits for this to become false after create and update.
 - `resizing` (Boolean) True while the keyspace is actively resizing. The provider waits for this to become false after create and update.
+- `shard_cluster_sizes` (Map of String) Per-shard cluster size overrides keyed by lowercase shard key range (for example, `"-80" = "PS_20"`). Shards omitted from this map inherit `cluster_size`.
 - `sharded` (Boolean) If the keyspace is sharded
 - `shards` (Number) The number of shards. Set only at create time; changing this value requires replacement.
 - `throttler` (Attributes) Tablet throttler configuration (see [below for nested schema](#nestedatt--throttler))

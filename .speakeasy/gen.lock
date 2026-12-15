@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 156e2223-c8d0-4591-922d-3e4c474de609
 management:
-  docChecksum: f3c48bc90d8a382c808bca2d6d5d5e52
+  docChecksum: ca5238dcd77f2772eabf083e78fdcf33
   docVersion: v1
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
@@ -637,6 +637,7 @@ trackedFiles:
   internal/sdk/keyspaceconfigchanges.go: {}
   internal/sdk/keyspaceresizes.go: {}
   internal/sdk/keyspaces.go: {}
+  internal/sdk/keyspaceshardsizes.go: {}
   internal/sdk/keyspacevitessparameters.go: {}
   internal/sdk/maintenanceschedules.go: {}
   internal/sdk/models/errors/apierror.go:
@@ -738,6 +739,7 @@ trackedFiles:
     id: a854350465dd
     pristine_git_object: 019cd3b4fa0b8af2ac8f806b8f0b8ce776a2588e
   internal/sdk/models/operations/getrouter.go: {}
+  internal/sdk/models/operations/getshardresizerequest.go: {}
   internal/sdk/models/operations/getvitessbackuppolicy.go: {}
   internal/sdk/models/operations/getvitessbranch.go:
     id: 91f8cc51ecc6
@@ -748,6 +750,7 @@ trackedFiles:
     id: c46fe7ab51ba
     pristine_git_object: be96b47a67d020a8a2b0d5198abfd4db9b7db3bf
   internal/sdk/models/operations/getvitesskeyspaceparameters.go: {}
+  internal/sdk/models/operations/getvitesskeyspaceshardsizes.go: {}
   internal/sdk/models/operations/listbouncers.go: {}
   internal/sdk/models/operations/listdatabasepostgrescidrs.go: {}
   internal/sdk/models/operations/listdatabases.go:
@@ -779,9 +782,11 @@ trackedFiles:
   internal/sdk/models/operations/reassignnekishard.go: {}
   internal/sdk/models/operations/replacevitessbranchvtgateparameters.go: {}
   internal/sdk/models/operations/replacevitesskeyspaceparameters.go: {}
+  internal/sdk/models/operations/replacevitesskeyspaceshardsizes.go: {}
   internal/sdk/models/operations/runnekiconfigurationprofilemaintenance.go: {}
   internal/sdk/models/operations/setvitessbranchvtgateparameters.go: {}
   internal/sdk/models/operations/setvitesskeyspaceparameters.go: {}
+  internal/sdk/models/operations/setvitesskeyspaceshardsizes.go: {}
   internal/sdk/models/operations/updatebranchmaintenancewindow.go: {}
   internal/sdk/models/operations/updatebranchresizerequest.go: {}
   internal/sdk/models/operations/updatedatabasepostgrescidr.go: {}
@@ -849,6 +854,7 @@ trackedFiles:
   internal/sdk/roles.go:
     id: 5b6a722e8819
     pristine_git_object: 0794e2965f876221aee0895ac586d5501a9b06f6
+  internal/sdk/shardresizes.go: {}
   internal/sdk/types/bigint.go:
     id: fc530b70337e
     pristine_git_object: 9c6a086d51595888a6ff787ebcb8693559afee95
@@ -3509,6 +3515,55 @@ examples:
       responses:
         "200":
           application/json: {"parameters": {"key": {"key": "<value>"}}}
+  get_shard_resize_request:
+    speakeasy-default-get-shard-resize-request:
+      parameters:
+        path:
+          organization: "<value>"
+          database: "<value>"
+          branch: "<value>"
+          keyspace: "<value>"
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "state": "<value>"}
+  get_vitess_keyspace_shard_sizes:
+    speakeasy-default-get-vitess-keyspace-shard-sizes:
+      parameters:
+        path:
+          organization: "<value>"
+          database: "<value>"
+          branch: "<value>"
+          keyspace: "<value>"
+      responses:
+        "200":
+          application/json: {"shard_cluster_sizes": {"key": "<value>"}}
+  set_vitess_keyspace_shard_sizes:
+    speakeasy-default-set-vitess-keyspace-shard-sizes:
+      parameters:
+        path:
+          organization: "<value>"
+          database: "<value>"
+          branch: "<value>"
+          keyspace: "<value>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"shard_cluster_sizes": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "shard_resize_id": "<id>"}
+  replace_vitess_keyspace_shard_sizes:
+    speakeasy-default-replace-vitess-keyspace-shard-sizes:
+      parameters:
+        path:
+          organization: "<value>"
+          database: "<value>"
+          branch: "<value>"
+          keyspace: "<value>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"shard_cluster_sizes": {"key": "<value>", "key1": "<value>"}, "shard_resize_id": "<id>"}
 examplesVersion: 1.0.2
 generatedFiles:
   - .gitattributes
