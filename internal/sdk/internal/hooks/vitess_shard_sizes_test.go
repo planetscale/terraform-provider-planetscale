@@ -27,14 +27,15 @@ func (f *fakeShardSizesServer) Do(req *http.Request) (*http.Response, error) {
 			if page == "" {
 				page = "1"
 			}
-			var nextPage *string
+			var nextPage, nextPageURL any
 			if page == "1" {
-				next := "https://api.planetscale.com/v1/organizations/org/databases/db/branches/main/keyspaces/shop/shards?page=2&per_page=100"
-				nextPage = &next
+				nextPage = 2
+				nextPageURL = "https://api.planetscale.com/v1/organizations/org/databases/db/branches/main/keyspaces/shop/shards?page=2&per_page=100"
 			}
 			return syntheticJSONResponse(req, http.StatusOK, map[string]any{
-				"next_page": nextPage,
-				"data":      f.pages[page],
+				"next_page":     nextPage,
+				"next_page_url": nextPageURL,
+				"data":          f.pages[page],
 			})
 		}
 		return syntheticJSONResponse(req, http.StatusOK, map[string]any{

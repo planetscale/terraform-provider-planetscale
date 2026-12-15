@@ -232,8 +232,8 @@ func (c *vitessShardSizesClient) fetchCustomShards(req *http.Request, keyspacePa
 		}
 
 		var page struct {
-			NextPage *string       `json:"next_page"`
-			Data     []customShard `json:"data"`
+			NextPageURL *string       `json:"next_page_url"`
+			Data        []customShard `json:"data"`
 		}
 		if err := decodeAndClose(res.Body, &page); err != nil {
 			return nil, nil, nil, fmt.Errorf("decode custom shards response: %w", err)
@@ -241,10 +241,10 @@ func (c *vitessShardSizesClient) fetchCustomShards(req *http.Request, keyspacePa
 
 		allShards = append(allShards, page.Data...)
 
-		if page.NextPage == nil || *page.NextPage == "" {
+		if page.NextPageURL == nil || *page.NextPageURL == "" {
 			break
 		}
-		nextURL, err := url.Parse(*page.NextPage)
+		nextURL, err := url.Parse(*page.NextPageURL)
 		if err != nil {
 			return nil, nil, nil, fmt.Errorf("parse custom shards next_page: %w", err)
 		}
