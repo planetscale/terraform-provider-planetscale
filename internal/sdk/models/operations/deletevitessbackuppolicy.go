@@ -7,19 +7,12 @@ import (
 )
 
 type DeleteVitessBackupPolicyRequest struct {
-	// The ID of the backup policy
-	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
 	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-}
-
-func (d *DeleteVitessBackupPolicyRequest) GetID() string {
-	if d == nil {
-		return ""
-	}
-	return d.ID
+	// The ID of the backup policy
+	ID string `pathParam:"style=simple,explode=false,name=id"`
 }
 
 func (d *DeleteVitessBackupPolicyRequest) GetOrganization() string {
@@ -34,6 +27,13 @@ func (d *DeleteVitessBackupPolicyRequest) GetDatabase() string {
 		return ""
 	}
 	return d.Database
+}
+
+func (d *DeleteVitessBackupPolicyRequest) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
 }
 
 type DeleteVitessBackupPolicyResponse struct {

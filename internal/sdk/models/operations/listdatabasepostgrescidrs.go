@@ -8,9 +8,9 @@ import (
 )
 
 type ListDatabasePostgresCidrsRequest struct {
-	// The name of the organization the database belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
 	// If provided, specifies the page offset of returned results
 	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
@@ -57,6 +57,7 @@ func (l *ListDatabasePostgresCidrsRequest) GetPerPage() *int64 {
 	return l.PerPage
 }
 
+// ListDatabasePostgresCidrsActor - The actor who created the entry
 type ListDatabasePostgresCidrsActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -79,8 +80,9 @@ type ListDatabasePostgresCidrsData struct {
 	// The IPv4 ranges allowed to connect, in CIDR notation.
 	Cidrs []string `json:"cidrs"`
 	// A description of the entry.
-	Description *string                        `json:"description"`
-	Actor       ListDatabasePostgresCidrsActor `json:"actor"`
+	Description *string `json:"description"`
+	// The actor who created the entry
+	Actor ListDatabasePostgresCidrsActor `json:"actor"`
 }
 
 func (l *ListDatabasePostgresCidrsData) GetID() string {

@@ -50,70 +50,64 @@ func Pointer[T any](v T) *T { return &v }
 // PlanetScale - Terraform Provider for PlanetScale: Manage your PlanetScale resources with Terraform
 type PlanetScale struct {
 	SDKVersion string
-	//             Resources for managing organizations.
-	//
+	// Resources for managing organizations.
 	Organizations *Organizations
-	//             Resources for managing databases within an organization.
-	//
-	Databases              *Databases
-	APINekiAdmins          *APINekiAdmins
-	APINekiAdminParameters *APINekiAdminParameters
-	//           Resources for managing postgres bouncers.
-	//
+	// Resources for managing databases within an organization.
+	Databases           *Databases
+	NekiAdmins          *NekiAdmins
+	NekiAdminParameters *NekiAdminParameters
+	// Resources for managing, resizing, and restarting PgBouncers on Postgres branches.
 	Bouncers *Bouncers
-	//           Resources for managing cluster changes.
-	//
+	// Resources for managing cluster changes.
 	BranchChanges *BranchChanges
-	//           Resources for managing branch-level configuration change requests.
-	//
-	BranchConfigChanges                        *BranchConfigChanges
-	APINekiShardConfigurationProfiles          *APINekiShardConfigurationProfiles
-	APINekiShardConfigurationProfileExtensions *APINekiShardConfigurationProfileExtensions
-	APINekiShardConfigurationProfileParameters *APINekiShardConfigurationProfileParameters
-	APINekiShardConfigurationProfileShards     *APINekiShardConfigurationProfileShards
-	//           Resources for managing Postgres dedicated read replicas.
-	//
+	// Resources for managing branch-level configuration change requests.
+	BranchConfigChanges                     *BranchConfigChanges
+	NekiShardConfigurationProfiles          *NekiShardConfigurationProfiles
+	NekiShardConfigurationProfileExtensions *NekiShardConfigurationProfileExtensions
+	NekiShardConfigurationProfileParameters *NekiShardConfigurationProfileParameters
+	NekiShardConfigurationProfileShards     *NekiShardConfigurationProfileShards
+	// Resources for managing Postgres dedicated read replicas.
 	DedicatedReadReplicas *DedicatedReadReplicas
-	//           Resources for managing keyspaces.
-	//
-	DatabaseBranchKeyspaces *DatabaseBranchKeyspaces
-	//           Resources for managing keyspace-level configuration change requests.
-	//
+	// Resources for managing keyspaces.
+	Keyspaces *Keyspaces
+	// Resources for managing keyspace-level configuration change requests.
 	KeyspaceConfigChanges *KeyspaceConfigChanges
-	//           Resources for managing keyspace resize requests.
-	//
+	// Resources for managing keyspace resize requests.
 	KeyspaceResizes *KeyspaceResizes
-	//           Resources for viewing and updating database maintenance schedules, for PostgreSQL databases and Vitess databases (Enterprise only).
-	//
+	// Resources for viewing and updating database maintenance schedules, for PostgreSQL databases
+	// and Vitess databases (Enterprise only).
 	MaintenanceSchedules *MaintenanceSchedules
-	//           Resources for managing cluster configuration parameters.
-	//
+	// Resources for managing cluster configuration parameters.
 	ClusterParameters *ClusterParameters
-	//           Resources for managing database branch passwords.
-	//
-	DatabaseBranchPasswords *DatabaseBranchPasswords
-	APIBranchResizes        *APIBranchResizes
-	//           Resources for managing role credentials.
-	//
-	Roles                   *Roles
-	APINekiRouters          *APINekiRouters
-	APINekiRouterParameters *APINekiRouterParameters
-	DatabaseBranches        *DatabaseBranches
-	APINekiShards           *APINekiShards
-	//           Returns all editable Vitess parameter definitions with their current effective values for a branch.
-	//
+	// Resources for managing database branch passwords.
+	BranchPasswords *BranchPasswords
+	BranchResizes   *BranchResizes
+	// Resources for managing role credentials.
+	Roles                *Roles
+	NekiRouters          *NekiRouters
+	NekiRouterParameters *NekiRouterParameters
+	DatabaseBranches     *DatabaseBranches
+	NekiShards           *NekiShards
+	APINekiShards        *APINekiShards
+	// Returns all editable Vitess parameter definitions with their current effective values for a
+	// branch.
 	BranchVitessParameters *BranchVitessParameters
-	//           Resources for managing Postgres IP restriction entries for databases.
+	// Resources for managing Postgres IP allowlist (restriction) entries for databases.
 	//
-	//           Note: This endpoint is only available for PostgreSQL databases. For MySQL databases, use the Database Branch Passwords endpoint.
+	// Rules are an allowlist that applies to all branches of the database, including branches created
+	// later. With no rules, every connection is allowed. With one or more rules, a connection must
+	// match at least one rule (IP in `cidrs`, matching `role` if set, and matching `schema` database
+	// name if set) or it is blocked — scoping a rule to one role or database blocks all other roles
+	// and databases unless another rule allows them.
 	//
-	DatabasePostgresIPRestrictions *DatabasePostgresIPRestrictions
-	KeyspaceVitessParameters       *KeyspaceVitessParameters
-	//           Resources for managing database backup policies.
-	//
+	// Note: This endpoint is only available for PostgreSQL databases. For MySQL databases, use the
+	// Database Branch Passwords endpoint.
+	DatabasePostgresIPRestrictions    *DatabasePostgresIPRestrictions
+	APINekiShardConfigurationProfiles *APINekiShardConfigurationProfiles
+	KeyspaceVitessParameters          *KeyspaceVitessParameters
+	// Resources for managing database backup policies.
 	BackupPolicies *BackupPolicies
-	//           Resources for managing database branch backups.
-	//
+	// Resources for managing database branch backups.
 	Backups *Backups
 
 	sdkConfiguration config.SDKConfiguration
@@ -218,30 +212,32 @@ func New(opts ...SDKOption) *PlanetScale {
 
 	sdk.Organizations = newOrganizations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Databases = newDatabases(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiAdmins = newAPINekiAdmins(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiAdminParameters = newAPINekiAdminParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiAdmins = newNekiAdmins(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiAdminParameters = newNekiAdminParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Bouncers = newBouncers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BranchChanges = newBranchChanges(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BranchConfigChanges = newBranchConfigChanges(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiShardConfigurationProfiles = newAPINekiShardConfigurationProfiles(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiShardConfigurationProfileExtensions = newAPINekiShardConfigurationProfileExtensions(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiShardConfigurationProfileParameters = newAPINekiShardConfigurationProfileParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiShardConfigurationProfileShards = newAPINekiShardConfigurationProfileShards(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiShardConfigurationProfiles = newNekiShardConfigurationProfiles(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiShardConfigurationProfileExtensions = newNekiShardConfigurationProfileExtensions(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiShardConfigurationProfileParameters = newNekiShardConfigurationProfileParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiShardConfigurationProfileShards = newNekiShardConfigurationProfileShards(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DedicatedReadReplicas = newDedicatedReadReplicas(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.DatabaseBranchKeyspaces = newDatabaseBranchKeyspaces(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Keyspaces = newKeyspaces(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceConfigChanges = newKeyspaceConfigChanges(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceResizes = newKeyspaceResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.MaintenanceSchedules = newMaintenanceSchedules(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ClusterParameters = newClusterParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.DatabaseBranchPasswords = newDatabaseBranchPasswords(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APIBranchResizes = newAPIBranchResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.BranchPasswords = newBranchPasswords(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.BranchResizes = newBranchResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Roles = newRoles(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiRouters = newAPINekiRouters(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.APINekiRouterParameters = newAPINekiRouterParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiRouters = newNekiRouters(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiRouterParameters = newNekiRouterParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DatabaseBranches = newDatabaseBranches(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.NekiShards = newNekiShards(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.APINekiShards = newAPINekiShards(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BranchVitessParameters = newBranchVitessParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DatabasePostgresIPRestrictions = newDatabasePostgresIPRestrictions(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.APINekiShardConfigurationProfiles = newAPINekiShardConfigurationProfiles(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceVitessParameters = newKeyspaceVitessParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BackupPolicies = newBackupPolicies(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Backups = newBackups(sdk, sdk.sdkConfiguration, sdk.hooks)

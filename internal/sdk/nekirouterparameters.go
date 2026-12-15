@@ -14,14 +14,14 @@ import (
 	"net/http"
 )
 
-type APINekiRouterParameters struct {
+type NekiRouterParameters struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newAPINekiRouterParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *APINekiRouterParameters {
-	return &APINekiRouterParameters{
+func newNekiRouterParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *NekiRouterParameters {
+	return &NekiRouterParameters{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -29,22 +29,7 @@ func newAPINekiRouterParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfig
 }
 
 // GetNekiRouterParameters - List parameters for a Neki router
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
-func (s *APINekiRouterParameters) GetNekiRouterParameters(ctx context.Context, request operations.GetNekiRouterParametersRequest, opts ...operations.Option) (*operations.GetNekiRouterParametersResponse, error) {
+func (s *NekiRouterParameters) GetNekiRouterParameters(ctx context.Context, request operations.GetNekiRouterParametersRequest, opts ...operations.Option) (*operations.GetNekiRouterParametersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,

@@ -38,8 +38,8 @@ resource "planetscale_postgres_ip_restriction" "reporting" {
 ### Required
 
 - `cidrs` (List of String) The IPv4 ranges allowed to connect, in CIDR notation, e.g. `["203.0.113.0/24", "198.51.100.7/32"]`. Use `/32` for a single address.
-- `database` (String) The name of the database. Requires replacement if changed.
-- `organization` (String) The name of the organization the database belongs to. Requires replacement if changed.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`. Requires replacement if changed.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`. Requires replacement if changed.
 
 ### Optional
 
@@ -49,7 +49,7 @@ resource "planetscale_postgres_ip_restriction" "reporting" {
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The actor who created the entry (see [below for nested schema](#nestedatt--actor))
 - `id` (String) The ID of the IP restriction entry
 
 <a id="nestedatt--actor"></a>

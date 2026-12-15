@@ -46,6 +46,7 @@ func (g *GetNekiConfigurationProfileRequest) GetConfigurationProfile() string {
 	return g.ConfigurationProfile
 }
 
+// GetNekiConfigurationProfileStorage - The storage configuration for the configuration profile
 type GetNekiConfigurationProfileStorage struct {
 	// The minimum storage size in bytes
 	MinimumStorageBytes *int64 `json:"minimum_storage_bytes"`
@@ -150,8 +151,9 @@ type GetNekiConfigurationProfileResponseBody struct {
 	// The latest PostgreSQL minor version available to the configuration profile
 	LatestPostgresMinorVersion int64 `json:"latest_postgres_minor_version"`
 	// The number of shards using this configuration profile
-	ShardCount int64                              `json:"shards"`
-	Storage    GetNekiConfigurationProfileStorage `json:"storage"`
+	ShardCount int64 `json:"shards"`
+	// The storage configuration for the configuration profile
+	Storage GetNekiConfigurationProfileStorage `json:"storage"`
 	// The current state of the configuration profile
 	State GetNekiConfigurationProfileState `json:"state"`
 	// When the configuration profile was created

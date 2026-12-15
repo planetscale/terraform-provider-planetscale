@@ -40,7 +40,7 @@ data "planetscale_postgres_branch" "my_postgresbranch" {
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The actor who created the branch (see [below for nested schema](#nestedatt--actor))
 - `cluster_size` (String) The SKU representing the branch's cluster size
 - `deletion_protected` (Boolean) Whether deletion protection is enabled for the branch
 - `encryption_key_id` (String) Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)
@@ -49,7 +49,7 @@ data "planetscale_postgres_branch" "my_postgresbranch" {
 - `parent_branch` (String) The name of the parent branch from which the branch was created
 - `ready` (Boolean) Whether or not the branch is ready to serve queries
 - `region` (String) The region slug where the branch is hosted.
-- `region_data` (Attributes) (see [below for nested schema](#nestedatt--region_data))
+- `region_data` (Attributes) Region in which the branch is deployed (see [below for nested schema](#nestedatt--region_data))
 - `replicas` (Number) The number of replicas. 0 is a single-node branch with no replicas. 2-8 is HA.
 - `state` (String) The current state of the branch
 - `storage` (Attributes) Storage configuration for non-Metal branches. These values are null for Metal cluster sizes. (see [below for nested schema](#nestedatt--storage))

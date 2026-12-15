@@ -32,19 +32,19 @@ func (r *NekiBackupPolicyDataSourceModel) RefreshFromOperationsGetNekiBackupPoli
 func (r *NekiBackupPolicyDataSourceModel) ToOperationsGetNekiBackupPolicyRequest(ctx context.Context) (*operations.GetNekiBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetNekiBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags

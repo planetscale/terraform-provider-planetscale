@@ -49,11 +49,11 @@ func (e *ListVitessBranchBackupsQueryParamState) UnmarshalJSON(data []byte) erro
 }
 
 type ListVitessBranchBackupsRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// Whether to include all backups, including deleted ones
 	All *bool `queryParam:"style=form,explode=true,name=all"`
@@ -221,6 +221,7 @@ func (e *ListVitessBranchBackupsEmergencySource) IsExact() bool {
 	return false
 }
 
+// ListVitessBranchBackupsActor - The actor who created the backup
 type ListVitessBranchBackupsActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -233,6 +234,7 @@ func (l *ListVitessBranchBackupsActor) GetID() string {
 	return l.ID
 }
 
+// ListVitessBranchBackupsBackupPolicy - The backup policy that created this backup
 type ListVitessBranchBackupsBackupPolicy struct {
 	// The ID of the backup policy
 	ID string `json:"id"`
@@ -245,6 +247,7 @@ func (l *ListVitessBranchBackupsBackupPolicy) GetID() string {
 	return l.ID
 }
 
+// ListVitessBranchBackupsDatabaseBranch - The database branch that this backup belongs to
 type ListVitessBranchBackupsDatabaseBranch struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -293,9 +296,12 @@ type ListVitessBranchBackupsData struct {
 	Protected bool `json:"protected"`
 	// The tablet type a MySQL clone backup was taken from
 	EmergencySource *ListVitessBranchBackupsEmergencySource `json:"emergency_source,omitzero"`
-	Actor           *ListVitessBranchBackupsActor           `json:"actor"`
-	BackupPolicy    *ListVitessBranchBackupsBackupPolicy    `json:"backup_policy,omitzero"`
-	DatabaseBranch  *ListVitessBranchBackupsDatabaseBranch  `json:"database_branch,omitzero"`
+	// The actor who created the backup
+	Actor *ListVitessBranchBackupsActor `json:"actor"`
+	// The backup policy that created this backup
+	BackupPolicy *ListVitessBranchBackupsBackupPolicy `json:"backup_policy,omitzero"`
+	// The database branch that this backup belongs to
+	DatabaseBranch *ListVitessBranchBackupsDatabaseBranch `json:"database_branch,omitzero"`
 }
 
 func (l ListVitessBranchBackupsData) MarshalJSON() ([]byte, error) {

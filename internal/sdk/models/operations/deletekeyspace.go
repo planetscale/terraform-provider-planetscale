@@ -3,15 +3,16 @@
 package operations
 
 import (
+	"github.com/planetscale/terraform-provider-planetscale/internal/sdk/internal/utils"
 	"net/http"
 )
 
 type DeleteKeyspaceRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The name of the keyspace
 	Keyspace string `pathParam:"style=simple,explode=false,name=keyspace"`
@@ -45,6 +46,226 @@ func (d *DeleteKeyspaceRequest) GetKeyspace() string {
 	return d.Keyspace
 }
 
+// Action - The action that needs approval
+type Action string
+
+const (
+	ActionDisableMultiAdminDeletion Action = "disable_multi_admin_deletion"
+	ActionDeleteKeyspace            Action = "delete_keyspace"
+	ActionDeleteDatabase            Action = "delete_database"
+)
+
+func (e Action) ToPointer() *Action {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Action) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "disable_multi_admin_deletion", "delete_keyspace", "delete_database":
+			return true
+		}
+	}
+	return false
+}
+
+// DeleteKeyspaceTarget - The organization, database or keyspace the action applies to
+type DeleteKeyspaceTarget struct {
+	// The ID for the resource
+	ID string `json:"id"`
+	// The name for the resource
+	Name string `json:"name"`
+	// When the resource was created
+	CreatedAt string `json:"created_at"`
+	// When the resource was last updated
+	UpdatedAt string `json:"updated_at"`
+	// When the resource was deleted, if deleted
+	DeletedAt *string `json:"deleted_at"`
+}
+
+func (d *DeleteKeyspaceTarget) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteKeyspaceTarget) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DeleteKeyspaceTarget) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DeleteKeyspaceTarget) GetUpdatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.UpdatedAt
+}
+
+func (d *DeleteKeyspaceTarget) GetDeletedAt() *string {
+	if d == nil {
+		return nil
+	}
+	return d.DeletedAt
+}
+
+// DeleteKeyspaceActor - The user who requested the action
+type DeleteKeyspaceActor struct {
+	// The ID of the actor
+	ID string `json:"id"`
+	// The name of the actor
+	DisplayName string `json:"display_name"`
+	// The URL of the actor's avatar
+	AvatarURL string `json:"avatar_url"`
+}
+
+func (d *DeleteKeyspaceActor) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteKeyspaceActor) GetDisplayName() string {
+	if d == nil {
+		return ""
+	}
+	return d.DisplayName
+}
+
+func (d *DeleteKeyspaceActor) GetAvatarURL() string {
+	if d == nil {
+		return ""
+	}
+	return d.AvatarURL
+}
+
+// ApprovedBy - The admin who approved the request
+type ApprovedBy struct {
+	// The ID of the actor
+	ID string `json:"id"`
+	// The name of the actor
+	DisplayName string `json:"display_name"`
+	// The URL of the actor's avatar
+	AvatarURL string `json:"avatar_url"`
+}
+
+func (a *ApprovedBy) GetID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ID
+}
+
+func (a *ApprovedBy) GetDisplayName() string {
+	if a == nil {
+		return ""
+	}
+	return a.DisplayName
+}
+
+func (a *ApprovedBy) GetAvatarURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.AvatarURL
+}
+
+// DeleteKeyspaceResponseBody - Returns a pending keyspace deletion request
+type DeleteKeyspaceResponseBody struct {
+	// The ID of the approval request
+	ID string `json:"id"`
+	// The action that needs approval
+	Action Action `json:"action"`
+	// When the request expires
+	ExpiresAt string `json:"expires_at"`
+	// When the request was approved
+	ApprovedAt *string `json:"approved_at"`
+	// When the request was created
+	CreatedAt string `json:"created_at"`
+	// When the request was last updated
+	UpdatedAt string `json:"updated_at"`
+	// The organization, database or keyspace the action applies to
+	Target DeleteKeyspaceTarget `json:"target"`
+	// The user who requested the action
+	Actor DeleteKeyspaceActor `json:"actor"`
+	// The admin who approved the request
+	ApprovedBy *ApprovedBy `json:"approved_by"`
+}
+
+func (d *DeleteKeyspaceResponseBody) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteKeyspaceResponseBody) GetAction() Action {
+	if d == nil {
+		return Action("")
+	}
+	return d.Action
+}
+
+func (d *DeleteKeyspaceResponseBody) GetExpiresAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.ExpiresAt
+}
+
+func (d *DeleteKeyspaceResponseBody) GetApprovedAt() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ApprovedAt
+}
+
+func (d *DeleteKeyspaceResponseBody) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DeleteKeyspaceResponseBody) GetUpdatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.UpdatedAt
+}
+
+func (d *DeleteKeyspaceResponseBody) GetTarget() DeleteKeyspaceTarget {
+	if d == nil {
+		return DeleteKeyspaceTarget{}
+	}
+	return d.Target
+}
+
+func (d *DeleteKeyspaceResponseBody) GetActor() DeleteKeyspaceActor {
+	if d == nil {
+		return DeleteKeyspaceActor{}
+	}
+	return d.Actor
+}
+
+func (d *DeleteKeyspaceResponseBody) GetApprovedBy() *ApprovedBy {
+	if d == nil {
+		return nil
+	}
+	return d.ApprovedBy
+}
+
 type DeleteKeyspaceResponse struct {
 	// HTTP response content type for this operation
 	ContentType string
@@ -52,6 +273,19 @@ type DeleteKeyspaceResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
+	// Returns a pending keyspace deletion request
+	Object *DeleteKeyspaceResponseBody
+}
+
+func (d DeleteKeyspaceResponse) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DeleteKeyspaceResponse) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (d *DeleteKeyspaceResponse) GetContentType() string {
@@ -73,4 +307,11 @@ func (d *DeleteKeyspaceResponse) GetRawResponse() *http.Response {
 		return nil
 	}
 	return d.RawResponse
+}
+
+func (d *DeleteKeyspaceResponse) GetObject() *DeleteKeyspaceResponseBody {
+	if d == nil {
+		return nil
+	}
+	return d.Object
 }

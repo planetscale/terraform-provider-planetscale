@@ -21,7 +21,7 @@ func (r *NekiRouterResourceModel) RefreshFromOperationsCreateRouterResponseBody(
 		r.ReplicasPerCell = types.Int64Value(resp.ReplicasPerCell)
 		r.RouterSize = types.StringValue(resp.RouterSize)
 		r.State = types.StringValue(string(resp.State))
-		r.TargetCPUUtilization = types.Int64PointerValue(resp.TargetCPUUtilization)
+		r.TargetCPUUtilization = types.Int64PointerValue((*int64)(resp.TargetCPUUtilization))
 	}
 
 	return diags
@@ -62,7 +62,7 @@ func (r *NekiRouterResourceModel) RefreshFromOperationsGetRouterResponseBody(ctx
 		r.ReplicasPerCell = types.Int64Value(resp.ReplicasPerCell)
 		r.RouterSize = types.StringValue(resp.RouterSize)
 		r.State = types.StringValue(string(resp.State))
-		r.TargetCPUUtilization = types.Int64PointerValue(resp.TargetCPUUtilization)
+		r.TargetCPUUtilization = types.Int64PointerValue((*int64)(resp.TargetCPUUtilization))
 	}
 
 	return diags
@@ -80,7 +80,7 @@ func (r *NekiRouterResourceModel) RefreshFromOperationsUpdateRouterResponseBody(
 		r.ReplicasPerCell = types.Int64Value(resp.ReplicasPerCell)
 		r.RouterSize = types.StringValue(resp.RouterSize)
 		r.State = types.StringValue(string(resp.State))
-		r.TargetCPUUtilization = types.Int64PointerValue(resp.TargetCPUUtilization)
+		r.TargetCPUUtilization = types.Int64PointerValue((*int64)(resp.TargetCPUUtilization))
 	}
 
 	return diags

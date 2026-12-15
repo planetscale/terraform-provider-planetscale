@@ -50,7 +50,7 @@ resource "planetscale_postgres_bouncer" "my_bouncer" {
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The actor who created the bouncer (see [below for nested schema](#nestedatt--actor))
 - `id` (String) The ID of the bouncer
 
 <a id="nestedatt--actor"></a>

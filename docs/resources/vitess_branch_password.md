@@ -27,9 +27,9 @@ resource "planetscale_vitess_branch_password" "my_vitessbranchpassword" {
 
 ### Required
 
-- `branch` (String) The name of the branch the password belongs to
-- `database` (String) The name of the database the password belongs to
-- `organization` (String) The name of the organization the password belongs to
+- `branch` (String) Branch name from `list_branches`. Example: `main`.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
 ### Optional
 
@@ -45,9 +45,9 @@ resource "planetscale_vitess_branch_password" "my_vitessbranchpassword" {
 - `access_host_regional_url` (String) The regional host URL
 - `access_host_regional_urls` (List of String) The read-only replica host URLs
 - `access_host_url` (String) The host URL for the password
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The user who created the password (see [below for nested schema](#nestedatt--actor))
 - `created_at` (String) When the password was created
-- `database_branch` (Attributes) (see [below for nested schema](#nestedatt--database_branch))
+- `database_branch` (Attributes) The branch for which the password was issued (see [below for nested schema](#nestedatt--database_branch))
 - `deleted_at` (String) When the password was deleted
 - `direct_vtgate_addresses` (List of String) The list of hosts in each availability zone providing direct access to a vtgate
 - `expired` (Boolean) True if the credentials are expired
@@ -55,7 +55,7 @@ resource "planetscale_vitess_branch_password" "my_vitessbranchpassword" {
 - `id` (String) The ID of the password
 - `last_used_at` (String) When the password last connected
 - `plain_text` (String, Sensitive) The plaintext password. Null except in the response from the create endpoint.
-- `region` (Attributes) (see [below for nested schema](#nestedatt--region))
+- `region` (Attributes) The region in which the password's branch operates (see [below for nested schema](#nestedatt--region))
 - `renewable` (Boolean) Whether or not the password can be renewed
 - `ttl_seconds` (Number) Time to live (in seconds) for the password. The password will be invalid when TTL has passed
 - `username` (String) The username for the password

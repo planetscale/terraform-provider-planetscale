@@ -42,9 +42,9 @@ resource "planetscale_vitess_branch" "my_vitessbranch" {
 
 ### Required
 
-- `database` (String) The name of the database the branch belongs to
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`.
 - `name` (String) The name of the branch to create
-- `organization` (String) The name of the organization the branch belongs to
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
 ### Optional
 
@@ -65,14 +65,14 @@ resource "planetscale_vitess_branch" "my_vitessbranch" {
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The actor who created the branch (see [below for nested schema](#nestedatt--actor))
 - `html_url` (String) Planetscale app URL for the branch
 - `id` (String) The ID of the branch
 - `keyspace_count` (Number) The number of keyspaces in the branch
 - `mysql_address` (String) The MySQL address for the branch
 - `mysql_edge_address` (String) The address of the MySQL provider for the branch
 - `ready` (Boolean) Whether or not the branch is ready to serve queries
-- `region_data` (Attributes) (see [below for nested schema](#nestedatt--region_data))
+- `region_data` (Attributes) Region in which the branch is deployed (see [below for nested schema](#nestedatt--region_data))
 - `state` (String) The current state of the branch
 - `url` (String) Planetscale API URL for the branch
 

@@ -73,6 +73,7 @@ func (r *VitessBranchDataSource) Schema(ctx context.Context, req datasource.Sche
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the branch`,
 			},
 			"cluster_size": schema.StringAttribute{
 				Computed:    true,
@@ -153,6 +154,7 @@ func (r *VitessBranchDataSource) Schema(ctx context.Context, req datasource.Sche
 						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
+				Description: `Region in which the branch is deployed`,
 			},
 			"safe_migrations": schema.BoolAttribute{
 				Computed:    true,

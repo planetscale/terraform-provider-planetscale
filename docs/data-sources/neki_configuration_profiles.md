@@ -48,7 +48,7 @@ Read-Only:
 - `replicas` (Number) The number of replicas for shards using this configuration profile
 - `shard_count` (Number) The number of shards using this configuration profile
 - `state` (String) The current state of the configuration profile
-- `storage` (Attributes) (see [below for nested schema](#nestedatt--data--storage))
+- `storage` (Attributes) The storage configuration for the configuration profile (see [below for nested schema](#nestedatt--data--storage))
 
 <a id="nestedatt--data--storage"></a>
 ### Nested Schema for `data.storage`

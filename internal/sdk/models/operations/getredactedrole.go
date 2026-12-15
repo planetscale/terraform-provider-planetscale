@@ -79,6 +79,7 @@ func (e *GetRedactedRoleInheritedRole) IsExact() bool {
 	return false
 }
 
+// GetRedactedRoleBranchData - The branch that owns the role
 type GetRedactedRoleBranchData struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -109,6 +110,7 @@ func (g *GetRedactedRoleBranchData) GetDeletedAt() *string {
 	return g.DeletedAt
 }
 
+// GetRedactedRoleActorData - The actor who created the role
 type GetRedactedRoleActorData struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -187,6 +189,7 @@ func (e *GetRedactedRoleRequireWhereOnUpdate) IsExact() bool {
 	return false
 }
 
+// GetRedactedRoleQuerySafetySettings - Query safety settings for the role
 type GetRedactedRoleQuerySafetySettings struct {
 	// Require WHERE clause on DELETE statements
 	RequireWhereOnDelete GetRedactedRoleRequireWhereOnDelete `json:"require_where_on_delete"`
@@ -253,9 +256,12 @@ type GetRedactedRoleResponseBody struct {
 	// Database roles these credentials inherit
 	InheritedRoles []GetRedactedRoleInheritedRole `json:"inherited_roles"`
 	// Whether the role has the REPLICATION attribute
-	WithReplication     bool                               `json:"with_replication"`
-	BranchData          GetRedactedRoleBranchData          `json:"branch"`
-	ActorData           GetRedactedRoleActorData           `json:"actor"`
+	WithReplication bool `json:"with_replication"`
+	// The branch that owns the role
+	BranchData GetRedactedRoleBranchData `json:"branch"`
+	// The actor who created the role
+	ActorData GetRedactedRoleActorData `json:"actor"`
+	// Query safety settings for the role
 	QuerySafetySettings GetRedactedRoleQuerySafetySettings `json:"query_safety_settings"`
 }
 

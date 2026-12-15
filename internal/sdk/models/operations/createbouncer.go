@@ -160,6 +160,7 @@ func (e *CreateBouncerTargetResponseBody) IsExact() bool {
 	return false
 }
 
+// CreateBouncerActor - The actor who created the bouncer
 type CreateBouncerActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -181,8 +182,9 @@ type CreateBouncerResponseBody struct {
 	// The instance type the bouncer targets
 	Target CreateBouncerTargetResponseBody `json:"target"`
 	// The count of replicas in each cell
-	ReplicasPerCell int64              `json:"replicas_per_cell"`
-	Actor           CreateBouncerActor `json:"actor"`
+	ReplicasPerCell int64 `json:"replicas_per_cell"`
+	// The actor who created the bouncer
+	Actor CreateBouncerActor `json:"actor"`
 	// The bouncer size, e.g. `PGB_5`, `PGB_10`, `PGB_20`, `PGB_40`, `PGB_80`, or `PGB_160`. Defaults to `PGB_5`.
 	BouncerSize *string `json:"bouncer_size,omitzero"`
 }

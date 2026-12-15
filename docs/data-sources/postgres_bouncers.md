@@ -38,7 +38,7 @@ data "planetscale_postgres_bouncers" "my_postgresbouncers" {
 
 Read-Only:
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--data--actor))
+- `actor` (Attributes) The actor who created the bouncer (see [below for nested schema](#nestedatt--data--actor))
 - `bouncer_size` (String) The bouncer size, e.g. `PGB_5`, `PGB_10`, `PGB_20`, `PGB_40`, `PGB_80`, or `PGB_160`. Defaults to `PGB_5`.
 - `id` (String) The ID of the bouncer
 - `name` (String) The name of the bouncer

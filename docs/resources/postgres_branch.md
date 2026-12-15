@@ -60,11 +60,11 @@ resource "planetscale_postgres_branch" "my_postgresbranch" {
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The actor who created the branch (see [below for nested schema](#nestedatt--actor))
 - `html_url` (String) Planetscale app URL for the branch
 - `id` (String) The ID of the branch
 - `ready` (Boolean) Whether or not the branch is ready to serve queries
-- `region_data` (Attributes) (see [below for nested schema](#nestedatt--region_data))
+- `region_data` (Attributes) Region in which the branch is deployed (see [below for nested schema](#nestedatt--region_data))
 - `state` (String) The current state of the branch
 - `url` (String) Planetscale API URL for the branch
 

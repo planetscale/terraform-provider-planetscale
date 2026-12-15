@@ -43,7 +43,7 @@ func TestUpdateNekiConfigurationProfileUsesTerraformProviderUserAgent(t *testing
 			ServiceTokenID: "token-id",
 		}),
 	)
-	_, err := client.APINekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(
+	_, err := client.NekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(
 		context.Background(),
 		operations.UpdateNekiConfigurationProfileRequest{
 			Organization:         "org",
@@ -83,7 +83,7 @@ func TestUpdateNekiConfigurationProfilePreservesExplicitEmptyParameters(t *testi
 			ServiceTokenID: "token-id",
 		}),
 	)
-	_, err := client.APINekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(
+	_, err := client.NekiShardConfigurationProfiles.UpdateNekiConfigurationProfile(
 		context.Background(),
 		operations.UpdateNekiConfigurationProfileRequest{
 			Organization:         "org",

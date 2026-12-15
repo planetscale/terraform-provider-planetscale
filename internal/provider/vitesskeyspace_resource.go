@@ -86,7 +86,7 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the branch. Requires replacement if changed.`,
+				Description: `Branch name from ` + "`" + `list_branches` + "`" + `. Example: ` + "`" + `main` + "`" + `. Requires replacement if changed.`,
 			},
 			"cluster_display_name": schema.StringAttribute{
 				Computed:    true,
@@ -112,7 +112,7 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the database the branch belongs to. Requires replacement if changed.`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `. Requires replacement if changed.`,
 			},
 			"extra_replicas": schema.Int64Attribute{
 				Computed:    true,
@@ -152,7 +152,7 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
-				Description: `The name of the organization the branch belongs to. Requires replacement if changed.`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `. Requires replacement if changed.`,
 			},
 			"parameters": schema.MapAttribute{
 				Computed: true,
@@ -184,6 +184,7 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 						Description: `The replication durability strategy`,
 					},
 				},
+				Description: `Replication durability configuration`,
 			},
 			"resize_in_progress": schema.BoolAttribute{
 				Computed:    true,
@@ -222,6 +223,7 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 						Description: `Replication lag in seconds that trips the throttler`,
 					},
 				},
+				Description: `Tablet throttler configuration`,
 			},
 			"updated_at": schema.StringAttribute{
 				Computed:    true,
@@ -247,6 +249,7 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 						Description: `Enable VPlayer batching`,
 					},
 				},
+				Description: `VReplication configuration`,
 			},
 		},
 	}
@@ -296,7 +299,7 @@ func (r *VitessKeyspaceResource) Create(ctx context.Context, req resource.Create
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchKeyspaces.CreateKeyspace(ctx, *request)
+	res, err := r.client.Keyspaces.CreateKeyspace(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -336,9 +339,9 @@ func (r *VitessKeyspaceResource) Create(ctx context.Context, req resource.Create
 
 	getKeyspaceOptions := make([]operations.Option, 0, 1)
 	getKeyspaceOptions = append(getKeyspaceOptions, operations.WithPolling(
-		r.client.DatabaseBranchKeyspaces.GetKeyspaceWaitForReady(),
+		r.client.Keyspaces.GetKeyspaceWaitForReady(),
 	))
-	res1, err := r.client.DatabaseBranchKeyspaces.GetKeyspace(ctx, *request1, getKeyspaceOptions...)
+	res1, err := r.client.Keyspaces.GetKeyspace(ctx, *request1, getKeyspaceOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -477,7 +480,7 @@ func (r *VitessKeyspaceResource) Read(ctx context.Context, req resource.ReadRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchKeyspaces.GetKeyspace(ctx, *request)
+	res, err := r.client.Keyspaces.GetKeyspace(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -601,9 +604,9 @@ func (r *VitessKeyspaceResource) Update(ctx context.Context, req resource.Update
 
 	getKeyspaceOptions := make([]operations.Option, 0, 1)
 	getKeyspaceOptions = append(getKeyspaceOptions, operations.WithPolling(
-		r.client.DatabaseBranchKeyspaces.GetKeyspaceWaitForReady(),
+		r.client.Keyspaces.GetKeyspaceWaitForReady(),
 	))
-	res1, err := r.client.DatabaseBranchKeyspaces.GetKeyspace(ctx, *request1, getKeyspaceOptions...)
+	res1, err := r.client.Keyspaces.GetKeyspace(ctx, *request1, getKeyspaceOptions...)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -742,7 +745,7 @@ func (r *VitessKeyspaceResource) Delete(ctx context.Context, req resource.Delete
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.DatabaseBranchKeyspaces.DeleteKeyspace(ctx, *request)
+	res, err := r.client.Keyspaces.DeleteKeyspace(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -755,7 +758,7 @@ func (r *VitessKeyspaceResource) Delete(ctx context.Context, req resource.Delete
 		return
 	}
 	switch res.StatusCode {
-	case 204, 404:
+	case 202, 204, 404:
 		break
 	default:
 		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res.StatusCode), debugResponse(res.RawResponse))

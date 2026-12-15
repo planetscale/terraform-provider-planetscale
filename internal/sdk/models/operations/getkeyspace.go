@@ -8,11 +8,11 @@ import (
 )
 
 type GetKeyspaceRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The name of the keyspace
 	Keyspace string `pathParam:"style=simple,explode=false,name=keyspace"`
@@ -94,6 +94,7 @@ func (e *GetKeyspaceDiskScalingStrategy) IsExact() bool {
 	return false
 }
 
+// GetKeyspaceStorage - Disk storage configuration for the keyspace's dedicated disks
 type GetKeyspaceStorage struct {
 	// The current provisioned disk size in bytes. Disks grow from and shrink to this size. Custom shards may have staff-set overrides
 	StorageBytes int64 `json:"storage_bytes"`
@@ -157,6 +158,7 @@ func (e *GetKeyspaceStrategy) IsExact() bool {
 	return false
 }
 
+// GetKeyspaceReplicationDurabilityConstraints - Replication durability configuration
 type GetKeyspaceReplicationDurabilityConstraints struct {
 	// The replication durability strategy
 	Strategy *GetKeyspaceStrategy `json:"strategy,omitzero"`
@@ -169,6 +171,7 @@ func (g *GetKeyspaceReplicationDurabilityConstraints) GetStrategy() *GetKeyspace
 	return g.Strategy
 }
 
+// GetKeyspaceVreplicationFlags - VReplication configuration
 type GetKeyspaceVreplicationFlags struct {
 	// Enable optimized inserts
 	OptimizeInserts bool `json:"optimize_inserts"`
@@ -199,6 +202,7 @@ func (g *GetKeyspaceVreplicationFlags) GetVplayerBatching() bool {
 	return g.VplayerBatching
 }
 
+// GetKeyspaceThrottler - Tablet throttler configuration
 type GetKeyspaceThrottler struct {
 	// Whether the keyspace throttler is enabled
 	Enabled bool `json:"enabled"`
@@ -262,12 +266,16 @@ type GetKeyspaceResponseBody struct {
 	VectorPoolAllocation *float64 `json:"vector_pool_allocation"`
 	// Controls when node TTL drains are allowed
 	NodeTTLStrategy GetKeyspaceNodeTTLStrategy `json:"node_ttl_strategy"`
-	Storage         GetKeyspaceStorage         `json:"storage"`
+	// Disk storage configuration for the keyspace's dedicated disks
+	Storage GetKeyspaceStorage `json:"storage"`
 	// The maximum number of shards rolled out in parallel. Null uses the infrastructure default of 1. Effective concurrency is capped at 32.
-	MaxRollout                       *int64                                      `json:"max_rollout"`
+	MaxRollout *int64 `json:"max_rollout"`
+	// Replication durability configuration
 	ReplicationDurabilityConstraints GetKeyspaceReplicationDurabilityConstraints `json:"replication_durability_constraints"`
-	VreplicationFlags                GetKeyspaceVreplicationFlags                `json:"vreplication_flags"`
-	Throttler                        GetKeyspaceThrottler                        `json:"throttler"`
+	// VReplication configuration
+	VreplicationFlags GetKeyspaceVreplicationFlags `json:"vreplication_flags"`
+	// Tablet throttler configuration
+	Throttler GetKeyspaceThrottler `json:"throttler"`
 	// True while any unfinished resize request exists for the keyspace. Computed for observability; apply waits on ready, resizing, resize_pending, and config_change_in_progress instead, because this flag can lag after the resize has already applied.
 	ResizeInProgress bool `json:"resize_in_progress"`
 }

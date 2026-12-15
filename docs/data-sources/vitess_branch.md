@@ -31,7 +31,7 @@ data "planetscale_vitess_branch" "my_vitessbranch" {
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
+- `actor` (Attributes) The actor who created the branch (see [below for nested schema](#nestedatt--actor))
 - `cluster_size` (String) The SKU representing the branch's cluster size
 - `deletion_protected` (Boolean) Whether deletion protection is enabled for the branch
 - `html_url` (String) Planetscale app URL for the branch
@@ -42,7 +42,7 @@ data "planetscale_vitess_branch" "my_vitessbranch" {
 - `parameters` (Map of Map of String) VTGate parameter overrides, nested under the `vtgate` namespace. Values are strings in the API's format: byte sizes as plain integers and durations such as `30s`.
 - `parent_branch` (String) The name of the parent branch from which the branch was created
 - `ready` (Boolean) Whether or not the branch is ready to serve queries
-- `region_data` (Attributes) (see [below for nested schema](#nestedatt--region_data))
+- `region_data` (Attributes) Region in which the branch is deployed (see [below for nested schema](#nestedatt--region_data))
 - `safe_migrations` (Boolean) Whether or not the branch has safe migrations enabled
 - `state` (String) The current state of the branch
 - `url` (String) Planetscale API URL for the branch

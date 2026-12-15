@@ -28,9 +28,9 @@ data "planetscale_vitess_branch_passwords" "my_vitessbranchpasswords" {
 
 ### Required
 
-- `branch` (String) The name of the branch the password belongs to
-- `database` (String) The name of the database the password belongs to
-- `organization` (String) The name of the organization the password belongs to
+- `branch` (String) Branch name from `list_branches`. Example: `main`.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
 ### Optional
 
@@ -51,10 +51,10 @@ Read-Only:
 - `access_host_regional_url` (String) The regional host URL
 - `access_host_regional_urls` (List of String) The read-only replica host URLs
 - `access_host_url` (String) The host URL for the password
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--data--actor))
+- `actor` (Attributes) The user who created the password (see [below for nested schema](#nestedatt--data--actor))
 - `cidrs` (List of String) List of IP addresses or CIDR ranges that can use this password
 - `created_at` (String) When the password was created
-- `database_branch` (Attributes) (see [below for nested schema](#nestedatt--data--database_branch))
+- `database_branch` (Attributes) The branch for which the password was issued (see [below for nested schema](#nestedatt--data--database_branch))
 - `deleted_at` (String) When the password was deleted
 - `direct_vtgate` (Boolean) True if the credentials connect directly to a vtgate, bypassing load balancers
 - `direct_vtgate_addresses` (List of String) The list of hosts in each availability zone providing direct access to a vtgate
@@ -64,7 +64,7 @@ Read-Only:
 - `last_used_at` (String) When the password last connected
 - `name` (String) The display name for the password
 - `plain_text` (String) The plaintext password. Null except in the response from the create endpoint.
-- `region` (Attributes) (see [below for nested schema](#nestedatt--data--region))
+- `region` (Attributes) The region in which the password's branch operates (see [below for nested schema](#nestedatt--data--region))
 - `renewable` (Boolean) Whether or not the password can be renewed
 - `replica` (Boolean) Whether or not the password is for a read replica
 - `role` (String) The role for the password

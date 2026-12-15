@@ -29,11 +29,11 @@ func (u *UpdatePostgresBranchRequestBody) GetDeletionProtected() *bool {
 }
 
 type UpdatePostgresBranchRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string                           `pathParam:"style=simple,explode=false,name=branch"`
 	Body   *UpdatePostgresBranchRequestBody `request:"mediaType=application/json"`
 }
@@ -103,6 +103,7 @@ func (e *UpdatePostgresBranchState) IsExact() bool {
 	return false
 }
 
+// UpdatePostgresBranchActor - The actor who created the branch
 type UpdatePostgresBranchActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -169,6 +170,7 @@ func (u *UpdatePostgresBranchAvailabilityZone) GetDefault() bool {
 	return u.Default
 }
 
+// UpdatePostgresBranchRegionData - Region in which the branch is deployed
 type UpdatePostgresBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -181,7 +183,8 @@ type UpdatePostgresBranchRegionData struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy UpdatePostgresBranchTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                                  `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []UpdatePostgresBranchAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -258,12 +261,14 @@ type UpdatePostgresBranchResponseBody struct {
 	// Whether or not the branch is ready to serve queries
 	Ready bool `json:"ready"`
 	// Whether deletion protection is enabled for the branch
-	DeletionProtected bool                       `json:"deletion_protected"`
-	Actor             *UpdatePostgresBranchActor `json:"actor"`
+	DeletionProtected bool `json:"deletion_protected"`
+	// The actor who created the branch
+	Actor *UpdatePostgresBranchActor `json:"actor"`
 	// Planetscale app URL for the branch
 	HTMLURL string `json:"html_url"`
 	// Planetscale API URL for the branch
-	URL        string                         `json:"url"`
+	URL string `json:"url"`
+	// Region in which the branch is deployed
 	RegionData UpdatePostgresBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`

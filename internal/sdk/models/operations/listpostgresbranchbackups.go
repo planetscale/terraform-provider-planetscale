@@ -49,11 +49,11 @@ func (e *ListPostgresBranchBackupsQueryParamState) UnmarshalJSON(data []byte) er
 }
 
 type ListPostgresBranchBackupsRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// Whether to include all backups, including deleted ones
 	All *bool `queryParam:"style=form,explode=true,name=all"`
@@ -221,6 +221,7 @@ func (e *ListPostgresBranchBackupsEmergencySource) IsExact() bool {
 	return false
 }
 
+// ListPostgresBranchBackupsActor - The actor who created the backup
 type ListPostgresBranchBackupsActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -233,6 +234,7 @@ func (l *ListPostgresBranchBackupsActor) GetID() string {
 	return l.ID
 }
 
+// ListPostgresBranchBackupsBackupPolicy - The backup policy that created this backup
 type ListPostgresBranchBackupsBackupPolicy struct {
 	// The ID of the backup policy
 	ID string `json:"id"`
@@ -245,6 +247,7 @@ func (l *ListPostgresBranchBackupsBackupPolicy) GetID() string {
 	return l.ID
 }
 
+// ListPostgresBranchBackupsDatabaseBranch - The database branch that this backup belongs to
 type ListPostgresBranchBackupsDatabaseBranch struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -293,9 +296,12 @@ type ListPostgresBranchBackupsData struct {
 	Protected bool `json:"protected"`
 	// The tablet type a MySQL clone backup was taken from
 	EmergencySource *ListPostgresBranchBackupsEmergencySource `json:"emergency_source,omitzero"`
-	Actor           *ListPostgresBranchBackupsActor           `json:"actor"`
-	BackupPolicy    *ListPostgresBranchBackupsBackupPolicy    `json:"backup_policy,omitzero"`
-	DatabaseBranch  *ListPostgresBranchBackupsDatabaseBranch  `json:"database_branch,omitzero"`
+	// The actor who created the backup
+	Actor *ListPostgresBranchBackupsActor `json:"actor"`
+	// The backup policy that created this backup
+	BackupPolicy *ListPostgresBranchBackupsBackupPolicy `json:"backup_policy,omitzero"`
+	// The database branch that this backup belongs to
+	DatabaseBranch *ListPostgresBranchBackupsDatabaseBranch `json:"database_branch,omitzero"`
 }
 
 func (l ListPostgresBranchBackupsData) MarshalJSON() ([]byte, error) {

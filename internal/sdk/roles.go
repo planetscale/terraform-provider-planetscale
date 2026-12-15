@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// Roles -           Resources for managing role credentials.
+// Roles - Resources for managing role credentials.
 type Roles struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -33,21 +33,6 @@ func newRoles(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // ListRoles - List roles
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) ListRoles(ctx context.Context, request operations.ListRolesRequest, opts ...operations.Option) (*operations.ListRolesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -231,21 +216,6 @@ func (s *Roles) ListRoles(ctx context.Context, request operations.ListRolesReque
 }
 
 // CreateRole - Create role credentials
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_production_branch_password`, `create_production_read_only_branch_password`, `create_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) CreateRole(ctx context.Context, request operations.CreateRoleRequest, opts ...operations.Option) (*operations.CreateRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -395,21 +365,6 @@ func (s *Roles) CreateRole(ctx context.Context, request operations.CreateRoleReq
 }
 
 // GetRole - Get a role
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) GetRole(ctx context.Context, request operations.GetRoleRequest, opts ...operations.Option) (*operations.GetRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -551,21 +506,6 @@ func (s *Roles) GetRole(ctx context.Context, request operations.GetRoleRequest, 
 }
 
 // UpdateRole - Update role name
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_production_branch_password`, `create_production_read_only_branch_password`, `create_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) UpdateRole(ctx context.Context, request operations.UpdateRoleRequest, opts ...operations.Option) (*operations.UpdateRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -714,21 +654,6 @@ func (s *Roles) UpdateRole(ctx context.Context, request operations.UpdateRoleReq
 }
 
 // DeleteRole - Delete role credentials
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_production_branch_password`, `delete_production_read_only_branch_password`, `delete_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) DeleteRole(ctx context.Context, request operations.DeleteRoleRequest, opts ...operations.Option) (*operations.DeleteRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -855,21 +780,6 @@ func (s *Roles) DeleteRole(ctx context.Context, request operations.DeleteRoleReq
 }
 
 // CreateRedactedRole - Create a Postgres role without a password
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_production_branch_password`, `create_production_read_only_branch_password`, `create_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) CreateRedactedRole(ctx context.Context, request operations.CreateRedactedRoleRequest, opts ...operations.Option) (*operations.CreateRedactedRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1019,21 +929,6 @@ func (s *Roles) CreateRedactedRole(ctx context.Context, request operations.Creat
 }
 
 // GetRedactedRole - Get a Postgres role without a password
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) GetRedactedRole(ctx context.Context, request operations.GetRedactedRoleRequest, opts ...operations.Option) (*operations.GetRedactedRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1175,21 +1070,6 @@ func (s *Roles) GetRedactedRole(ctx context.Context, request operations.GetRedac
 }
 
 // UpdateRedactedRole - Update a Postgres role
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_production_branch_password`, `create_production_read_only_branch_password`, `create_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) UpdateRedactedRole(ctx context.Context, request operations.UpdateRedactedRoleRequest, opts ...operations.Option) (*operations.UpdateRedactedRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1338,21 +1218,6 @@ func (s *Roles) UpdateRedactedRole(ctx context.Context, request operations.Updat
 }
 
 // DeleteRedactedRole - Delete a redacted role
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_production_branch_password`, `delete_production_read_only_branch_password`, `delete_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) DeleteRedactedRole(ctx context.Context, request operations.DeleteRedactedRoleRequest, opts ...operations.Option) (*operations.DeleteRedactedRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1479,21 +1344,6 @@ func (s *Roles) DeleteRedactedRole(ctx context.Context, request operations.Delet
 }
 
 // ListNekiRoles - List Neki roles
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) ListNekiRoles(ctx context.Context, request operations.ListNekiRolesRequest, opts ...operations.Option) (*operations.ListNekiRolesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1677,21 +1527,6 @@ func (s *Roles) ListNekiRoles(ctx context.Context, request operations.ListNekiRo
 }
 
 // CreateNekiRole - Create Neki role credentials
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_production_branch_password`, `create_production_read_only_branch_password`, `create_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) CreateNekiRole(ctx context.Context, request operations.CreateNekiRoleRequest, opts ...operations.Option) (*operations.CreateNekiRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1841,21 +1676,6 @@ func (s *Roles) CreateNekiRole(ctx context.Context, request operations.CreateNek
 }
 
 // GetNekiRole - Get a Neki role
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) GetNekiRole(ctx context.Context, request operations.GetNekiRoleRequest, opts ...operations.Option) (*operations.GetNekiRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2093,21 +1913,6 @@ func (s *Roles) getNekiRoleWaitForReady(ctx context.Context, hookCtx hooks.HookC
 }
 
 // UpdateNekiRole - Update a Neki role name
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`create_production_branch_password`, `create_production_read_only_branch_password`, `create_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) UpdateNekiRole(ctx context.Context, request operations.UpdateNekiRoleRequest, opts ...operations.Option) (*operations.UpdateNekiRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2256,21 +2061,6 @@ func (s *Roles) UpdateNekiRole(ctx context.Context, request operations.UpdateNek
 }
 
 // DeleteNekiRole - Delete Neki role credentials
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`delete_production_branch_password`, `delete_production_read_only_branch_password`, `delete_branch_password`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |
-// | Branch | `manage_passwords`, `manage_read_only_passwords` |
 func (s *Roles) DeleteNekiRole(ctx context.Context, request operations.DeleteNekiRoleRequest, opts ...operations.Option) (*operations.DeleteNekiRoleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

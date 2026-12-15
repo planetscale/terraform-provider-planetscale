@@ -17,9 +17,9 @@ VitessBranchBackup Resource
 
 ### Required
 
-- `branch` (String) The name of the branch. Requires replacement if changed.
-- `database` (String) The name of the database the branch belongs to. Requires replacement if changed.
-- `organization` (String) The name of the organization the branch belongs to. Requires replacement if changed.
+- `branch` (String) Branch name from `list_branches`. Example: `main`. Requires replacement if changed.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`. Requires replacement if changed.
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`. Requires replacement if changed.
 
 ### Optional
 
@@ -29,10 +29,10 @@ VitessBranchBackup Resource
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
-- `backup_policy` (Attributes) (see [below for nested schema](#nestedatt--backup_policy))
+- `actor` (Attributes) The actor who created the backup (see [below for nested schema](#nestedatt--actor))
+- `backup_policy` (Attributes) The backup policy that created this backup (see [below for nested schema](#nestedatt--backup_policy))
 - `completed_at` (String) When the backup completed
-- `database_branch` (Attributes) (see [below for nested schema](#nestedatt--database_branch))
+- `database_branch` (Attributes) The database branch that this backup belongs to (see [below for nested schema](#nestedatt--database_branch))
 - `deleted_at` (String) When the backup was deleted
 - `estimated_storage_cost` (Number) The estimated storage cost of the backup
 - `expires_at` (String) When the backup expires

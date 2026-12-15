@@ -16,14 +16,14 @@ import (
 	"time"
 )
 
-type APINekiRouters struct {
+type NekiRouters struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newAPINekiRouters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *APINekiRouters {
-	return &APINekiRouters{
+func newNekiRouters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *NekiRouters {
+	return &NekiRouters{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -31,22 +31,7 @@ func newAPINekiRouters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, 
 }
 
 // ListRouters - List routers for a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
-func (s *APINekiRouters) ListRouters(ctx context.Context, request operations.ListRoutersRequest, opts ...operations.Option) (*operations.ListRoutersResponse, error) {
+func (s *NekiRouters) ListRouters(ctx context.Context, request operations.ListRoutersRequest, opts ...operations.Option) (*operations.ListRoutersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -187,21 +172,7 @@ func (s *APINekiRouters) ListRouters(ctx context.Context, request operations.Lis
 }
 
 // CreateRouter - Create a router for a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiRouters) CreateRouter(ctx context.Context, request operations.CreateRouterRequest, opts ...operations.Option) (*operations.CreateRouterResponse, error) {
+func (s *NekiRouters) CreateRouter(ctx context.Context, request operations.CreateRouterRequest, opts ...operations.Option) (*operations.CreateRouterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -349,22 +320,7 @@ func (s *APINekiRouters) CreateRouter(ctx context.Context, request operations.Cr
 }
 
 // GetRouter - Get a router for a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
-func (s *APINekiRouters) GetRouter(ctx context.Context, request operations.GetRouterRequest, opts ...operations.Option) (*operations.GetRouterResponse, error) {
+func (s *NekiRouters) GetRouter(ctx context.Context, request operations.GetRouterRequest, opts ...operations.Option) (*operations.GetRouterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionPolling,
@@ -433,7 +389,7 @@ func (s *APINekiRouters) GetRouter(ctx context.Context, request operations.GetRo
 
 	return s.getRouter(ctx, hookCtx, req, o)
 }
-func (s *APINekiRouters) getRouter(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetRouterResponse, error) {
+func (s *NekiRouters) getRouter(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetRouterResponse, error) {
 	var err error
 
 	req, err = s.hooks.BeforeRequest(hooks.BeforeRequestContext{HookContext: hookCtx}, req)
@@ -525,7 +481,7 @@ func (s *APINekiRouters) getRouter(ctx context.Context, hookCtx hooks.HookContex
 //   - polling.LimitCountError: When polling has reached the maximum number of
 //     attempts. Use the polling.WithLimitCountOverride polling option to
 //     override the predefined limit.
-func (s *APINekiRouters) GetRouterWaitForReady() polling.ConfigFunc {
+func (s *NekiRouters) GetRouterWaitForReady() polling.ConfigFunc {
 	return func(pollingOpts ...polling.Option) (*polling.Config, error) {
 		defaultDelaySeconds := 10
 		defaultIntervalSeconds := 10
@@ -547,7 +503,7 @@ func (s *APINekiRouters) GetRouterWaitForReady() polling.ConfigFunc {
 	}
 }
 
-func (s *APINekiRouters) getRouterWaitForReady(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetRouterResponse, error) {
+func (s *NekiRouters) getRouterWaitForReady(ctx context.Context, hookCtx hooks.HookContext, req *http.Request, o operations.Options) (*operations.GetRouterResponse, error) {
 	if o.Polling == nil || o.Polling.LimitCount == nil {
 		return s.getRouter(ctx, hookCtx, req, o)
 	}
@@ -601,21 +557,7 @@ func (s *APINekiRouters) getRouterWaitForReady(ctx context.Context, hookCtx hook
 }
 
 // UpdateRouter - Update a router for a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiRouters) UpdateRouter(ctx context.Context, request operations.UpdateRouterRequest, opts ...operations.Option) (*operations.UpdateRouterResponse, error) {
+func (s *NekiRouters) UpdateRouter(ctx context.Context, request operations.UpdateRouterRequest, opts ...operations.Option) (*operations.UpdateRouterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -763,21 +705,7 @@ func (s *APINekiRouters) UpdateRouter(ctx context.Context, request operations.Up
 }
 
 // DeleteRouter - Delete a router from a Neki branch
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
-func (s *APINekiRouters) DeleteRouter(ctx context.Context, request operations.DeleteRouterRequest, opts ...operations.Option) (*operations.DeleteRouterResponse, error) {
+func (s *NekiRouters) DeleteRouter(ctx context.Context, request operations.DeleteRouterRequest, opts ...operations.Option) (*operations.DeleteRouterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,

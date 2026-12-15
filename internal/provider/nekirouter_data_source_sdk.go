@@ -44,7 +44,11 @@ func (r *NekiRouterDataSourceModel) RefreshFromOperationsGetRouterResponseBody(c
 		r.ReplicasPerCell = types.Int64Value(resp.ReplicasPerCell)
 		r.RouterSize = types.StringValue(resp.RouterSize)
 		r.State = types.StringValue(string(resp.State))
-		r.TargetCPUUtilization = types.Int64PointerValue(resp.TargetCPUUtilization)
+		if resp.TargetCPUUtilization != nil {
+			r.TargetCPUUtilization = types.Int64Value(int64(*resp.TargetCPUUtilization))
+		} else {
+			r.TargetCPUUtilization = types.Int64Null()
+		}
 	}
 
 	return diags

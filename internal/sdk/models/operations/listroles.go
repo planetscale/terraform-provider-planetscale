@@ -14,14 +14,14 @@ type ListRolesRequest struct {
 	Database string `pathParam:"style=simple,explode=false,name=database"`
 	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
-	// If provided, specifies the page offset of returned results
-	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
-	// If provided, specifies the number of returned results
-	PerPage *int64 `default:"25" queryParam:"style=form,explode=true,name=per_page"`
 	// Filter roles by status
 	Status *string `queryParam:"style=form,explode=true,name=status"`
 	// Search roles by name or username
 	Q *string `queryParam:"style=form,explode=true,name=q"`
+	// If provided, specifies the page offset of returned results
+	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
+	// If provided, specifies the number of returned results
+	PerPage *int64 `default:"25" queryParam:"style=form,explode=true,name=per_page"`
 }
 
 func (l ListRolesRequest) MarshalJSON() ([]byte, error) {
@@ -56,20 +56,6 @@ func (l *ListRolesRequest) GetBranch() string {
 	return l.Branch
 }
 
-func (l *ListRolesRequest) GetPage() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.Page
-}
-
-func (l *ListRolesRequest) GetPerPage() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.PerPage
-}
-
 func (l *ListRolesRequest) GetStatus() *string {
 	if l == nil {
 		return nil
@@ -82,6 +68,20 @@ func (l *ListRolesRequest) GetQ() *string {
 		return nil
 	}
 	return l.Q
+}
+
+func (l *ListRolesRequest) GetPage() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.Page
+}
+
+func (l *ListRolesRequest) GetPerPage() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PerPage
 }
 
 type ListRolesInheritedRole string
@@ -117,6 +117,7 @@ func (e *ListRolesInheritedRole) IsExact() bool {
 	return false
 }
 
+// Branch - The branch that owns the role
 type Branch struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -165,6 +166,7 @@ func (b *Branch) GetDeletedAt() *string {
 	return b.DeletedAt
 }
 
+// ListRolesActor - The actor who created the role
 type ListRolesActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -243,6 +245,7 @@ func (e *ListRolesRequireWhereOnUpdate) IsExact() bool {
 	return false
 }
 
+// ListRolesQuerySafetySettings - Query safety settings for the role
 type ListRolesQuerySafetySettings struct {
 	// Require WHERE clause on DELETE statements
 	RequireWhereOnDelete ListRolesRequireWhereOnDelete `json:"require_where_on_delete"`
@@ -310,9 +313,12 @@ type ListRolesData struct {
 	// Database roles these credentials inherit
 	InheritedRoles []ListRolesInheritedRole `json:"inherited_roles"`
 	// Whether the role has the REPLICATION attribute
-	WithReplication     bool                         `json:"with_replication"`
-	Branch              Branch                       `json:"branch"`
-	Actor               ListRolesActor               `json:"actor"`
+	WithReplication bool `json:"with_replication"`
+	// The branch that owns the role
+	Branch Branch `json:"branch"`
+	// The actor who created the role
+	Actor ListRolesActor `json:"actor"`
+	// Query safety settings for the role
 	QuerySafetySettings ListRolesQuerySafetySettings `json:"query_safety_settings"`
 }
 

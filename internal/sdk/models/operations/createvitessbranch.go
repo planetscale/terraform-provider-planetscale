@@ -165,9 +165,9 @@ func (c *CreateVitessBranchRequestBody) GetSafeMigrations() *bool {
 }
 
 type CreateVitessBranchRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string                         `pathParam:"style=simple,explode=false,name=database"`
 	Body     *CreateVitessBranchRequestBody `request:"mediaType=application/json"`
 }
@@ -230,6 +230,7 @@ func (e *CreateVitessBranchState) IsExact() bool {
 	return false
 }
 
+// CreateVitessBranchActor - The actor who created the branch
 type CreateVitessBranchActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -296,6 +297,7 @@ func (c *CreateVitessBranchAvailabilityZone) GetDefault() bool {
 	return c.Default
 }
 
+// CreateVitessBranchRegionData - Region in which the branch is deployed
 type CreateVitessBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -308,7 +310,8 @@ type CreateVitessBranchRegionData struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy CreateVitessBranchTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                                `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []CreateVitessBranchAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -403,12 +406,14 @@ type CreateVitessBranchResponseBody struct {
 	// Whether deletion protection is enabled for the branch
 	DeletionProtected bool `json:"deletion_protected"`
 	// The number of keyspaces in the branch
-	KeyspaceCount int64                    `json:"keyspace_count"`
-	Actor         *CreateVitessBranchActor `json:"actor"`
+	KeyspaceCount int64 `json:"keyspace_count"`
+	// The actor who created the branch
+	Actor *CreateVitessBranchActor `json:"actor"`
 	// Planetscale app URL for the branch
 	HTMLURL string `json:"html_url"`
 	// Planetscale API URL for the branch
-	URL        string                       `json:"url"`
+	URL string `json:"url"`
+	// Region in which the branch is deployed
 	RegionData CreateVitessBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`

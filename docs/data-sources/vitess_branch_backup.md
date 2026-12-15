@@ -26,17 +26,17 @@ data "planetscale_vitess_branch_backup" "my_vitessbranchbackup" {
 
 ### Required
 
-- `branch` (String) The name of the branch
-- `database` (String) The name of the database the branch belongs to
+- `branch` (String) Branch name from `list_branches`. Example: `main`.
+- `database` (String) Database name slug from `list_databases`. Example: `app-db`.
 - `id` (String) The ID of the backup
-- `organization` (String) The name of the organization the branch belongs to
+- `organization` (String) Organization name slug from `list_organizations`. Example: `acme`.
 
 ### Read-Only
 
-- `actor` (Attributes) (see [below for nested schema](#nestedatt--actor))
-- `backup_policy` (Attributes) (see [below for nested schema](#nestedatt--backup_policy))
+- `actor` (Attributes) The actor who created the backup (see [below for nested schema](#nestedatt--actor))
+- `backup_policy` (Attributes) The backup policy that created this backup (see [below for nested schema](#nestedatt--backup_policy))
 - `completed_at` (String) When the backup completed
-- `database_branch` (Attributes) (see [below for nested schema](#nestedatt--database_branch))
+- `database_branch` (Attributes) The database branch that this backup belongs to (see [below for nested schema](#nestedatt--database_branch))
 - `deleted_at` (String) When the backup was deleted
 - `estimated_storage_cost` (Number) The estimated storage cost of the backup
 - `expires_at` (String) When the backup expires

@@ -128,7 +128,7 @@ func (r *NekiAdminDataSource) Read(ctx context.Context, req datasource.ReadReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiAdmins.GetNekiAdmin(ctx, *request)
+	res, err := r.client.NekiAdmins.GetNekiAdmin(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -159,7 +159,7 @@ func (r *NekiAdminDataSource) Read(ctx context.Context, req datasource.ReadReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiAdminParameters.GetNekiAdminParameters(ctx, *request1)
+	res1, err := r.client.NekiAdminParameters.GetNekiAdminParameters(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {

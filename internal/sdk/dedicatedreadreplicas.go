@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-// DedicatedReadReplicas -           Resources for managing Postgres dedicated read replicas.
+// DedicatedReadReplicas - Resources for managing Postgres dedicated read replicas.
 type DedicatedReadReplicas struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -32,21 +32,6 @@ func newDedicatedReadReplicas(rootSDK *PlanetScale, sdkConfig config.SDKConfigur
 }
 
 // ListDedicatedReadReplicas - List dedicated read replicas
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *DedicatedReadReplicas) ListDedicatedReadReplicas(ctx context.Context, request operations.ListDedicatedReadReplicasRequest, opts ...operations.Option) (*operations.ListDedicatedReadReplicasResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -188,20 +173,6 @@ func (s *DedicatedReadReplicas) ListDedicatedReadReplicas(ctx context.Context, r
 }
 
 // CreateDedicatedReadReplica - Create a dedicated read replica
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *DedicatedReadReplicas) CreateDedicatedReadReplica(ctx context.Context, request operations.CreateDedicatedReadReplicaRequest, opts ...operations.Option) (*operations.CreateDedicatedReadReplicaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -350,21 +321,6 @@ func (s *DedicatedReadReplicas) CreateDedicatedReadReplica(ctx context.Context, 
 }
 
 // GetDedicatedReadReplica - Get a dedicated read replica
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
 func (s *DedicatedReadReplicas) GetDedicatedReadReplica(ctx context.Context, request operations.GetDedicatedReadReplicaRequest, opts ...operations.Option) (*operations.GetDedicatedReadReplicaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -683,20 +639,6 @@ func (s *DedicatedReadReplicas) getDedicatedReadReplicaWaitForDeleted(ctx contex
 }
 
 // UpdateDedicatedReadReplica - Update a dedicated read replica
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *DedicatedReadReplicas) UpdateDedicatedReadReplica(ctx context.Context, request operations.UpdateDedicatedReadReplicaRequest, opts ...operations.Option) (*operations.UpdateDedicatedReadReplicaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -845,20 +787,6 @@ func (s *DedicatedReadReplicas) UpdateDedicatedReadReplica(ctx context.Context, 
 }
 
 // DeleteDedicatedReadReplica - Delete a dedicated read replica
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *DedicatedReadReplicas) DeleteDedicatedReadReplica(ctx context.Context, request operations.DeleteDedicatedReadReplicaRequest, opts ...operations.Option) (*operations.DeleteDedicatedReadReplicaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

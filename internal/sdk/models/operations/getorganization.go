@@ -19,6 +19,30 @@ func (g *GetOrganizationRequest) GetOrganization() string {
 	return g.Organization
 }
 
+// GetOrganizationMcpAccessLevel - The query access level MCP clients can be granted for the organization
+type GetOrganizationMcpAccessLevel string
+
+const (
+	GetOrganizationMcpAccessLevelNone      GetOrganizationMcpAccessLevel = "none"
+	GetOrganizationMcpAccessLevelReadOnly  GetOrganizationMcpAccessLevel = "read_only"
+	GetOrganizationMcpAccessLevelReadWrite GetOrganizationMcpAccessLevel = "read_write"
+)
+
+func (e GetOrganizationMcpAccessLevel) ToPointer() *GetOrganizationMcpAccessLevel {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetOrganizationMcpAccessLevel) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "read_only", "read_write":
+			return true
+		}
+	}
+	return false
+}
+
 // GetOrganizationResponseBody - Returns an organization
 type GetOrganizationResponseBody struct {
 	// The ID for the organization
@@ -67,8 +91,8 @@ type GetOrganizationResponseBody struct {
 	AllowLlmUsage bool `json:"allow_llm_usage"`
 	// Whether or not LLM usage is blocked for the organization. When true, LLM-powered features are disabled and can't be enabled
 	LlmUsageBlocked bool `json:"llm_usage_blocked"`
-	// The query access level MCP clients can be granted for the organization (none, read_only, or read_write)
-	McpAccessLevel string `json:"mcp_access_level"`
+	// The query access level MCP clients can be granted for the organization
+	McpAccessLevel GetOrganizationMcpAccessLevel `json:"mcp_access_level"`
 }
 
 func (g *GetOrganizationResponseBody) GetID() string {
@@ -232,9 +256,9 @@ func (g *GetOrganizationResponseBody) GetLlmUsageBlocked() bool {
 	return g.LlmUsageBlocked
 }
 
-func (g *GetOrganizationResponseBody) GetMcpAccessLevel() string {
+func (g *GetOrganizationResponseBody) GetMcpAccessLevel() GetOrganizationMcpAccessLevel {
 	if g == nil {
-		return ""
+		return GetOrganizationMcpAccessLevel("")
 	}
 	return g.McpAccessLevel
 }

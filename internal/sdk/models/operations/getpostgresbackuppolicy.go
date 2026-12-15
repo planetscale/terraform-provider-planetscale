@@ -8,19 +8,12 @@ import (
 )
 
 type GetPostgresBackupPolicyRequest struct {
-	// The ID of the backup policy
-	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
 	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-}
-
-func (g *GetPostgresBackupPolicyRequest) GetID() string {
-	if g == nil {
-		return ""
-	}
-	return g.ID
+	// The ID of the backup policy
+	ID string `pathParam:"style=simple,explode=false,name=id"`
 }
 
 func (g *GetPostgresBackupPolicyRequest) GetOrganization() string {
@@ -35,6 +28,13 @@ func (g *GetPostgresBackupPolicyRequest) GetDatabase() string {
 		return ""
 	}
 	return g.Database
+}
+
+func (g *GetPostgresBackupPolicyRequest) GetID() string {
+	if g == nil {
+		return ""
+	}
+	return g.ID
 }
 
 // GetPostgresBackupPolicyTarget - Whether the policy is for production or development branches

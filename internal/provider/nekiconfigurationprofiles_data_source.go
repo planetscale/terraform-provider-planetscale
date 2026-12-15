@@ -118,6 +118,7 @@ func (r *NekiConfigurationProfilesDataSource) Schema(ctx context.Context, req da
 									Description: `The storage throughput in MiB/s`,
 								},
 							},
+							Description: `The storage configuration for the configuration profile`,
 						},
 					},
 				},
@@ -179,7 +180,7 @@ func (r *NekiConfigurationProfilesDataSource) Read(ctx context.Context, req data
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfiles.ListNekiConfigurationProfiles(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfiles.ListNekiConfigurationProfiles(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

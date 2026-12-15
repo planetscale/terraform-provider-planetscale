@@ -142,7 +142,7 @@ func (r *NekiShardResource) Create(ctx context.Context, req resource.CreateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfileShards.CreateNekiShard(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfileShards.CreateNekiShard(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -298,7 +298,7 @@ func (r *NekiShardResource) Update(ctx context.Context, req resource.UpdateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfileShards.ReassignNekiShard(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfileShards.ReassignNekiShard(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -335,7 +335,7 @@ func (r *NekiShardResource) Update(ctx context.Context, req resource.UpdateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res1, err := r.client.APINekiShardConfigurationProfileShards.UpdateNekiShard(ctx, *request1)
+	res1, err := r.client.NekiShardConfigurationProfileShards.UpdateNekiShard(ctx, *request1)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
@@ -469,7 +469,7 @@ func (r *NekiShardResource) Delete(ctx context.Context, req resource.DeleteReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.APINekiShardConfigurationProfileShards.DeleteNekiShard(ctx, *request)
+	res, err := r.client.NekiShardConfigurationProfileShards.DeleteNekiShard(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

@@ -8,11 +8,11 @@ import (
 )
 
 type GetPasswordRequest struct {
-	// The name of the organization the password belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the password belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch the password belongs to
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
 	// The ID of the password
 	ID string `pathParam:"style=simple,explode=false,name=id"`
@@ -71,6 +71,7 @@ func (e *GetPasswordRole) IsExact() bool {
 	return false
 }
 
+// GetPasswordActor - The user who created the password
 type GetPasswordActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -155,6 +156,7 @@ func (g *GetPasswordAvailabilityZone) GetDefault() bool {
 	return g.Default
 }
 
+// GetPasswordRegion - The region in which the password's branch operates
 type GetPasswordRegion struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -181,7 +183,8 @@ type GetPasswordRegion struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy GetPasswordTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                         `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []GetPasswordAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -294,6 +297,7 @@ func (g *GetPasswordRegion) GetAvailabilityZones() []GetPasswordAvailabilityZone
 	return g.AvailabilityZones
 }
 
+// GetPasswordDatabaseBranch - The branch for which the password was issued
 type GetPasswordDatabaseBranch struct {
 	// The name for the branch
 	Name string `json:"name"`
@@ -373,9 +377,11 @@ type GetPasswordResponseBody struct {
 	// The regional host URL
 	AccessHostRegionalURL string `json:"access_host_regional_url"`
 	// The read-only replica host URLs
-	AccessHostRegionalUrls []string          `json:"access_host_regional_urls"`
-	Actor                  *GetPasswordActor `json:"actor"`
-	Region                 GetPasswordRegion `json:"region"`
+	AccessHostRegionalUrls []string `json:"access_host_regional_urls"`
+	// The user who created the password
+	Actor *GetPasswordActor `json:"actor"`
+	// The region in which the password's branch operates
+	Region GetPasswordRegion `json:"region"`
 	// The username for the password
 	Username string `json:"username"`
 	// Whether or not the password is for a read replica
@@ -383,7 +389,8 @@ type GetPasswordResponseBody struct {
 	// Whether or not the password is scoped to a read-only region
 	ReadOnlyRegion bool `json:"read_only_region"`
 	// Whether or not the password can be renewed
-	Renewable      bool                      `json:"renewable"`
+	Renewable bool `json:"renewable"`
+	// The branch for which the password was issued
 	DatabaseBranch GetPasswordDatabaseBranch `json:"database_branch"`
 }
 

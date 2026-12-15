@@ -15,9 +15,16 @@ import (
 	"net/http"
 )
 
-// DatabasePostgresIPRestrictions -           Resources for managing Postgres IP restriction entries for databases.
+// DatabasePostgresIPRestrictions - Resources for managing Postgres IP allowlist (restriction) entries for databases.
 //
-//	Note: This endpoint is only available for PostgreSQL databases. For MySQL databases, use the Database Branch Passwords endpoint.
+// Rules are an allowlist that applies to all branches of the database, including branches created
+// later. With no rules, every connection is allowed. With one or more rules, a connection must
+// match at least one rule (IP in `cidrs`, matching `role` if set, and matching `schema` database
+// name if set) or it is blocked — scoping a rule to one role or database blocks all other roles
+// and databases unless another rule allows them.
+//
+// Note: This endpoint is only available for PostgreSQL databases. For MySQL databases, use the
+// Database Branch Passwords endpoint.
 type DatabasePostgresIPRestrictions struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -33,20 +40,6 @@ func newDatabasePostgresIPRestrictions(rootSDK *PlanetScale, sdkConfig config.SD
 }
 
 // ListDatabasePostgresCidrs - List IP restriction entries
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_database`, `read_databases`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_databases` |
-// | Database | `read_database` |
 func (s *DatabasePostgresIPRestrictions) ListDatabasePostgresCidrs(ctx context.Context, request operations.ListDatabasePostgresCidrsRequest, opts ...operations.Option) (*operations.ListDatabasePostgresCidrsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -230,20 +223,7 @@ func (s *DatabasePostgresIPRestrictions) ListDatabasePostgresCidrs(ctx context.C
 }
 
 // CreateDatabasePostgresCidr - Create an IP restriction entry
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
+// Creates an IP allowlist rule that applies to all branches of the database, including branches created later. With no rules, all connections are allowed. With one or more rules, a connection must match at least one rule (IP in `cidrs`, matching `role` if set, and matching `schema` database name if set) or it is blocked.
 func (s *DatabasePostgresIPRestrictions) CreateDatabasePostgresCidr(ctx context.Context, request operations.CreateDatabasePostgresCidrRequest, opts ...operations.Option) (*operations.CreateDatabasePostgresCidrResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -392,20 +372,6 @@ func (s *DatabasePostgresIPRestrictions) CreateDatabasePostgresCidr(ctx context.
 }
 
 // GetDatabasePostgresCidr - Get an IP restriction entry
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_database`, `read_databases`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_databases` |
-// | Database | `read_database` |
 func (s *DatabasePostgresIPRestrictions) GetDatabasePostgresCidr(ctx context.Context, request operations.GetDatabasePostgresCidrRequest, opts ...operations.Option) (*operations.GetDatabasePostgresCidrResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -547,20 +513,7 @@ func (s *DatabasePostgresIPRestrictions) GetDatabasePostgresCidr(ctx context.Con
 }
 
 // UpdateDatabasePostgresCidr - Update an IP restriction entry
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
+// Updates an IP allowlist rule across all branches of the database. Only provided fields are updated. With one or more rules, a connection must match at least one rule or it is blocked.
 func (s *DatabasePostgresIPRestrictions) UpdateDatabasePostgresCidr(ctx context.Context, request operations.UpdateDatabasePostgresCidrRequest, opts ...operations.Option) (*operations.UpdateDatabasePostgresCidrResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -709,20 +662,6 @@ func (s *DatabasePostgresIPRestrictions) UpdateDatabasePostgresCidr(ctx context.
 }
 
 // DeleteDatabasePostgresCidr - Delete an IP restriction entry
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `write_databases` |
-// | Database | `write_database` |
 func (s *DatabasePostgresIPRestrictions) DeleteDatabasePostgresCidr(ctx context.Context, request operations.DeleteDatabasePostgresCidrRequest, opts ...operations.Option) (*operations.DeleteDatabasePostgresCidrResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

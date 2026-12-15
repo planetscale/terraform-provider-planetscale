@@ -51,7 +51,7 @@ output "enabled_extensions" {
 - `replicas` (Number) The number of replicas for shards using this configuration profile
 - `shard_count` (Number) The number of shards using this configuration profile
 - `state` (String) The current state of the configuration profile
-- `storage` (Attributes) (see [below for nested schema](#nestedatt--storage))
+- `storage` (Attributes) The storage configuration for the configuration profile (see [below for nested schema](#nestedatt--storage))
 
 <a id="nestedatt--storage"></a>
 ### Nested Schema for `storage`

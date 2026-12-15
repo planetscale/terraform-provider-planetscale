@@ -50,7 +50,7 @@ data "planetscale_database_postgres" "my_databasepostgres" {
 - `production_branch_web_console` (Boolean) Whether web console is enabled for production branches
 - `production_branches_count` (Number) The total number of database production branches
 - `ready` (Boolean) If the database is ready to be used
-- `region_data` (Attributes) (see [below for nested schema](#nestedatt--region_data))
+- `region_data` (Attributes) The default branch region (see [below for nested schema](#nestedatt--region_data))
 - `require_approval_for_deploy` (Boolean) Whether an approval is required to deploy schema changes to this database
 - `resize_queued` (Boolean) True if a branch has a queued resize request
 - `resizing` (Boolean) True if a branch is currently resizing

@@ -169,19 +169,19 @@ func (r *PostgresBackupPolicyResourceModel) ToOperationsCreatePostgresBackupPoli
 func (r *PostgresBackupPolicyResourceModel) ToOperationsDeletePostgresBackupPolicyRequest(ctx context.Context) (*operations.DeletePostgresBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.DeletePostgresBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags
@@ -190,19 +190,19 @@ func (r *PostgresBackupPolicyResourceModel) ToOperationsDeletePostgresBackupPoli
 func (r *PostgresBackupPolicyResourceModel) ToOperationsGetPostgresBackupPolicyRequest(ctx context.Context) (*operations.GetPostgresBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
 
+	var id string
+	id = r.ID.ValueString()
+
 	out := operations.GetPostgresBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 	}
 
 	return &out, diags
@@ -211,14 +211,14 @@ func (r *PostgresBackupPolicyResourceModel) ToOperationsGetPostgresBackupPolicyR
 func (r *PostgresBackupPolicyResourceModel) ToOperationsUpdatePostgresBackupPolicyRequest(ctx context.Context) (*operations.UpdatePostgresBackupPolicyRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var id string
-	id = r.ID.ValueString()
-
 	var organization string
 	organization = r.Organization.ValueString()
 
 	var database string
 	database = r.Database.ValueString()
+
+	var id string
+	id = r.ID.ValueString()
 
 	body, bodyDiags := r.ToOperationsUpdatePostgresBackupPolicyRequestBody(ctx)
 	diags.Append(bodyDiags...)
@@ -228,9 +228,9 @@ func (r *PostgresBackupPolicyResourceModel) ToOperationsUpdatePostgresBackupPoli
 	}
 
 	out := operations.UpdatePostgresBackupPolicyRequest{
-		ID:           id,
 		Organization: organization,
 		Database:     database,
+		ID:           id,
 		Body:         body,
 	}
 

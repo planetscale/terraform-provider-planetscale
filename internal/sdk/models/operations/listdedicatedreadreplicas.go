@@ -37,6 +37,30 @@ func (l *ListDedicatedReadReplicasRequest) GetBranch() string {
 	return l.Branch
 }
 
+// ListDedicatedReadReplicasState - The state of the dedicated read replica
+type ListDedicatedReadReplicasState string
+
+const (
+	ListDedicatedReadReplicasStatePending  ListDedicatedReadReplicasState = "pending"
+	ListDedicatedReadReplicasStateReady    ListDedicatedReadReplicasState = "ready"
+	ListDedicatedReadReplicasStateDeleting ListDedicatedReadReplicasState = "deleting"
+)
+
+func (e ListDedicatedReadReplicasState) ToPointer() *ListDedicatedReadReplicasState {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListDedicatedReadReplicasState) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "ready", "deleting":
+			return true
+		}
+	}
+	return false
+}
+
 // ListDedicatedReadReplicasStorageType - The storage type
 type ListDedicatedReadReplicasStorageType string
 
@@ -66,8 +90,8 @@ func (e *ListDedicatedReadReplicasStorageType) IsExact() bool {
 type ListDedicatedReadReplicasResponseBody struct {
 	// The name of the dedicated read replica.
 	Name string `json:"name"`
-	// The state of the dedicated read replica: pending, ready, or deleting
-	State string `json:"state"`
+	// The state of the dedicated read replica
+	State ListDedicatedReadReplicasState `json:"state"`
 	// The number of instances serving reads in this dedicated read replica.
 	Replicas int64 `json:"replicas"`
 	// The cluster size SKU, e.g. `PS_10_AWS_ARM`. Defaults to the primary's cluster size.
@@ -101,9 +125,9 @@ func (l *ListDedicatedReadReplicasResponseBody) GetName() string {
 	return l.Name
 }
 
-func (l *ListDedicatedReadReplicasResponseBody) GetState() string {
+func (l *ListDedicatedReadReplicasResponseBody) GetState() ListDedicatedReadReplicasState {
 	if l == nil {
-		return ""
+		return ListDedicatedReadReplicasState("")
 	}
 	return l.State
 }

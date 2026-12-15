@@ -200,6 +200,7 @@ func (e *CreateRoleInheritedRoleResponse) IsExact() bool {
 	return false
 }
 
+// CreateRoleBranchData - The branch that owns the role
 type CreateRoleBranchData struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -230,6 +231,7 @@ func (c *CreateRoleBranchData) GetDeletedAt() *string {
 	return c.DeletedAt
 }
 
+// CreateRoleActorData - The actor who created the role
 type CreateRoleActorData struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -308,6 +310,7 @@ func (e *CreateRoleRequireWhereOnUpdate) IsExact() bool {
 	return false
 }
 
+// CreateRoleQuerySafetySettings - Query safety settings for the role
 type CreateRoleQuerySafetySettings struct {
 	// Require WHERE clause on DELETE statements
 	RequireWhereOnDelete CreateRoleRequireWhereOnDelete `json:"require_where_on_delete"`
@@ -376,9 +379,12 @@ type CreateRoleResponseBody struct {
 	// Database roles these credentials inherit
 	InheritedRoles []CreateRoleInheritedRoleResponse `json:"inherited_roles"`
 	// Whether the role has the REPLICATION attribute
-	WithReplication     bool                          `json:"with_replication"`
-	BranchData          CreateRoleBranchData          `json:"branch"`
-	ActorData           CreateRoleActorData           `json:"actor"`
+	WithReplication bool `json:"with_replication"`
+	// The branch that owns the role
+	BranchData CreateRoleBranchData `json:"branch"`
+	// The actor who created the role
+	ActorData CreateRoleActorData `json:"actor"`
+	// Query safety settings for the role
 	QuerySafetySettings CreateRoleQuerySafetySettings `json:"query_safety_settings"`
 }
 

@@ -85,11 +85,11 @@ func (c *CreatePostgresBranchBackupRequestBody) GetEmergency() *bool {
 }
 
 type CreatePostgresBranchBackupRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string `pathParam:"style=simple,explode=false,name=database"`
-	// The name of the branch
+	// Branch name from `list_branches`. Example: `main`.
 	Branch string                                 `pathParam:"style=simple,explode=false,name=branch"`
 	Body   *CreatePostgresBranchBackupRequestBody `request:"mediaType=application/json"`
 }
@@ -184,6 +184,7 @@ func (e *CreatePostgresBranchBackupEmergencySource) IsExact() bool {
 	return false
 }
 
+// CreatePostgresBranchBackupActor - The actor who created the backup
 type CreatePostgresBranchBackupActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -196,6 +197,7 @@ func (c *CreatePostgresBranchBackupActor) GetID() string {
 	return c.ID
 }
 
+// CreatePostgresBranchBackupBackupPolicy - The backup policy that created this backup
 type CreatePostgresBranchBackupBackupPolicy struct {
 	// The ID of the backup policy
 	ID string `json:"id"`
@@ -208,6 +210,7 @@ func (c *CreatePostgresBranchBackupBackupPolicy) GetID() string {
 	return c.ID
 }
 
+// CreatePostgresBranchBackupDatabaseBranch - The database branch that this backup belongs to
 type CreatePostgresBranchBackupDatabaseBranch struct {
 	// The ID for the resource
 	ID string `json:"id"`
@@ -257,9 +260,12 @@ type CreatePostgresBranchBackupResponseBody struct {
 	Protected bool `json:"protected"`
 	// The tablet type a MySQL clone backup was taken from
 	EmergencySource *CreatePostgresBranchBackupEmergencySource `json:"emergency_source,omitzero"`
-	Actor           *CreatePostgresBranchBackupActor           `json:"actor"`
-	BackupPolicy    *CreatePostgresBranchBackupBackupPolicy    `json:"backup_policy,omitzero"`
-	DatabaseBranch  *CreatePostgresBranchBackupDatabaseBranch  `json:"database_branch,omitzero"`
+	// The actor who created the backup
+	Actor *CreatePostgresBranchBackupActor `json:"actor"`
+	// The backup policy that created this backup
+	BackupPolicy *CreatePostgresBranchBackupBackupPolicy `json:"backup_policy,omitzero"`
+	// The database branch that this backup belongs to
+	DatabaseBranch *CreatePostgresBranchBackupDatabaseBranch `json:"database_branch,omitzero"`
 }
 
 func (c CreatePostgresBranchBackupResponseBody) MarshalJSON() ([]byte, error) {

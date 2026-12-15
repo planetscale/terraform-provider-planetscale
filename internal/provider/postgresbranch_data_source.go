@@ -68,6 +68,7 @@ func (r *PostgresBranchDataSource) Schema(ctx context.Context, req datasource.Sc
 						Description: `The ID of the actor`,
 					},
 				},
+				Description: `The actor who created the branch`,
 			},
 			"cluster_size": schema.StringAttribute{
 				Computed:    true,
@@ -145,6 +146,7 @@ func (r *PostgresBranchDataSource) Schema(ctx context.Context, req datasource.Sc
 						Description: `Whether the region is shared, or private to the organization (single or managed)`,
 					},
 				},
+				Description: `Region in which the branch is deployed`,
 			},
 			"replicas": schema.Int64Attribute{
 				Computed:    true,

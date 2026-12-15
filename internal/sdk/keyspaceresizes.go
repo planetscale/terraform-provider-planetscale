@@ -14,7 +14,7 @@ import (
 	"net/http"
 )
 
-// KeyspaceResizes -           Resources for managing keyspace resize requests.
+// KeyspaceResizes - Resources for managing keyspace resize requests.
 type KeyspaceResizes struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
@@ -30,12 +30,6 @@ func newKeyspaceResizes(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration,
 }
 
 // UpdateKeyspaceResizeRequest - Upsert a resize request
-// ### Authorization
-// A service token   must have at least one of the following access   in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`write_database`
 func (s *KeyspaceResizes) UpdateKeyspaceResizeRequest(ctx context.Context, request operations.UpdateKeyspaceResizeRequestRequest, opts ...operations.Option) (*operations.UpdateKeyspaceResizeRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

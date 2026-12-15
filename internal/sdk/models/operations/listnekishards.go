@@ -14,14 +14,14 @@ type ListNekiShardsRequest struct {
 	Database string `pathParam:"style=simple,explode=false,name=database"`
 	// Branch name from `list_branches`. Example: `main`.
 	Branch string `pathParam:"style=simple,explode=false,name=branch"`
-	// If provided, specifies the page offset of returned results
-	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
-	// If provided, specifies the number of returned results
-	PerPage *int64 `default:"25" queryParam:"style=form,explode=true,name=per_page"`
 	// Exclude shards in this configuration profile
 	ExcludeConfigurationProfile *string `queryParam:"style=form,explode=true,name=exclude_configuration_profile"`
 	// Search shards by name, display name, or configuration profile
 	Q *string `queryParam:"style=form,explode=true,name=q"`
+	// If provided, specifies the page offset of returned results
+	Page *int64 `default:"1" queryParam:"style=form,explode=true,name=page"`
+	// If provided, specifies the number of returned results
+	PerPage *int64 `default:"25" queryParam:"style=form,explode=true,name=per_page"`
 }
 
 func (l ListNekiShardsRequest) MarshalJSON() ([]byte, error) {
@@ -56,20 +56,6 @@ func (l *ListNekiShardsRequest) GetBranch() string {
 	return l.Branch
 }
 
-func (l *ListNekiShardsRequest) GetPage() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.Page
-}
-
-func (l *ListNekiShardsRequest) GetPerPage() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.PerPage
-}
-
 func (l *ListNekiShardsRequest) GetExcludeConfigurationProfile() *string {
 	if l == nil {
 		return nil
@@ -82,6 +68,20 @@ func (l *ListNekiShardsRequest) GetQ() *string {
 		return nil
 	}
 	return l.Q
+}
+
+func (l *ListNekiShardsRequest) GetPage() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.Page
+}
+
+func (l *ListNekiShardsRequest) GetPerPage() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PerPage
 }
 
 type ListNekiShardsData struct {

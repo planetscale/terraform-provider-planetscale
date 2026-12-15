@@ -34,7 +34,7 @@ func (r *OrganizationDataSourceModel) RefreshFromOperationsGetOrganizationRespon
 		r.KeyspaceShardLimit = types.Int64Value(resp.KeyspaceShardLimit)
 		r.LlmUsageBlocked = types.BoolValue(resp.LlmUsageBlocked)
 		r.ManagedTenancy = types.BoolValue(resp.ManagedTenancy)
-		r.McpAccessLevel = types.StringValue(resp.McpAccessLevel)
+		r.McpAccessLevel = types.StringValue(string(resp.McpAccessLevel))
 		r.Name = types.StringValue(resp.Name)
 		r.NekiRouterReplicasPerCellLimit = types.Int64Value(resp.NekiRouterReplicasPerCellLimit)
 		r.PaymentInfoRequired = types.BoolValue(resp.PaymentInfoRequired)

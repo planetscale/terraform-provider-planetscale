@@ -57,6 +57,7 @@ func (r *PostgresIPRestrictionsDataSource) Schema(ctx context.Context, req datas
 									Description: `The ID of the actor`,
 								},
 							},
+							Description: `The actor who created the entry`,
 						},
 						"cidrs": schema.ListAttribute{
 							Computed:    true,
@@ -84,11 +85,11 @@ func (r *PostgresIPRestrictionsDataSource) Schema(ctx context.Context, req datas
 			},
 			"database": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the database`,
+				Description: `Database name slug from ` + "`" + `list_databases` + "`" + `. Example: ` + "`" + `app-db` + "`" + `.`,
 			},
 			"organization": schema.StringAttribute{
 				Required:    true,
-				Description: `The name of the organization the database belongs to`,
+				Description: `Organization name slug from ` + "`" + `list_organizations` + "`" + `. Example: ` + "`" + `acme` + "`" + `.`,
 			},
 		},
 	}

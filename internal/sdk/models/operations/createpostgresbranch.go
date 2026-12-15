@@ -190,9 +190,9 @@ func (c *CreatePostgresBranchRequestBody) GetStorage() *CreatePostgresBranchStor
 }
 
 type CreatePostgresBranchRequest struct {
-	// The name of the organization the branch belongs to
+	// Organization name slug from `list_organizations`. Example: `acme`.
 	Organization string `pathParam:"style=simple,explode=false,name=organization"`
-	// The name of the database the branch belongs to
+	// Database name slug from `list_databases`. Example: `app-db`.
 	Database string                           `pathParam:"style=simple,explode=false,name=database"`
 	Body     *CreatePostgresBranchRequestBody `request:"mediaType=application/json"`
 }
@@ -255,6 +255,7 @@ func (e *CreatePostgresBranchState) IsExact() bool {
 	return false
 }
 
+// CreatePostgresBranchActor - The actor who created the branch
 type CreatePostgresBranchActor struct {
 	// The ID of the actor
 	ID string `json:"id"`
@@ -321,6 +322,7 @@ func (c *CreatePostgresBranchAvailabilityZone) GetDefault() bool {
 	return c.Default
 }
 
+// CreatePostgresBranchRegionData - Region in which the branch is deployed
 type CreatePostgresBranchRegionData struct {
 	// The ID of the region
 	ID string `json:"id"`
@@ -333,7 +335,8 @@ type CreatePostgresBranchRegionData struct {
 	// Whether the region is shared, or private to the organization (single or managed)
 	Tenancy CreatePostgresBranchTenancy `json:"tenancy"`
 	// Whether new databases can be created in the region
-	Available         *bool                                  `json:"available,omitzero"`
+	Available *bool `json:"available,omitzero"`
+	// Availability zones in this region
 	AvailabilityZones []CreatePostgresBranchAvailabilityZone `json:"availability_zones,omitzero"`
 }
 
@@ -410,12 +413,14 @@ type CreatePostgresBranchResponseBody struct {
 	// Whether or not the branch is ready to serve queries
 	Ready bool `json:"ready"`
 	// Whether deletion protection is enabled for the branch
-	DeletionProtected bool                       `json:"deletion_protected"`
-	Actor             *CreatePostgresBranchActor `json:"actor"`
+	DeletionProtected bool `json:"deletion_protected"`
+	// The actor who created the branch
+	Actor *CreatePostgresBranchActor `json:"actor"`
 	// Planetscale app URL for the branch
 	HTMLURL string `json:"html_url"`
 	// Planetscale API URL for the branch
-	URL        string                         `json:"url"`
+	URL string `json:"url"`
+	// Region in which the branch is deployed
 	RegionData CreatePostgresBranchRegionData `json:"region"`
 	// The name of the parent branch from which the branch was created
 	ParentBranch *string `json:"parent_branch"`

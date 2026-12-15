@@ -133,6 +133,31 @@ func (u *UpdateRouterRequest) GetBody() *UpdateRouterRequestBody {
 	return u.Body
 }
 
+// UpdateRouterTargetCPUUtilization - The target average CPU utilization percentage when autoscaling
+type UpdateRouterTargetCPUUtilization int64
+
+const (
+	UpdateRouterTargetCPUUtilizationForty   UpdateRouterTargetCPUUtilization = 40
+	UpdateRouterTargetCPUUtilizationFifty   UpdateRouterTargetCPUUtilization = 50
+	UpdateRouterTargetCPUUtilizationSixty   UpdateRouterTargetCPUUtilization = 60
+	UpdateRouterTargetCPUUtilizationSeventy UpdateRouterTargetCPUUtilization = 70
+)
+
+func (e UpdateRouterTargetCPUUtilization) ToPointer() *UpdateRouterTargetCPUUtilization {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateRouterTargetCPUUtilization) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case 40, 50, 60, 70:
+			return true
+		}
+	}
+	return false
+}
+
 // UpdateRouterState - The current state of the router
 type UpdateRouterState string
 
@@ -173,8 +198,8 @@ type UpdateRouterResponseBody struct {
 	Autoscaling bool `json:"autoscaling"`
 	// The maximum count of replicas in each cell when autoscaling
 	MaxReplicasPerCell *int64 `json:"max_replicas_per_cell"`
-	// The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70
-	TargetCPUUtilization *int64 `json:"target_cpu_utilization"`
+	// The target average CPU utilization percentage when autoscaling
+	TargetCPUUtilization *UpdateRouterTargetCPUUtilization `json:"target_cpu_utilization"`
 	// The current state of the router
 	State UpdateRouterState `json:"state"`
 }
@@ -228,7 +253,7 @@ func (u *UpdateRouterResponseBody) GetMaxReplicasPerCell() *int64 {
 	return u.MaxReplicasPerCell
 }
 
-func (u *UpdateRouterResponseBody) GetTargetCPUUtilization() *int64 {
+func (u *UpdateRouterResponseBody) GetTargetCPUUtilization() *UpdateRouterTargetCPUUtilization {
 	if u == nil {
 		return nil
 	}

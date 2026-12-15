@@ -14,14 +14,14 @@ import (
 	"net/http"
 )
 
-type APINekiShardConfigurationProfileParameters struct {
+type NekiShardConfigurationProfileParameters struct {
 	rootSDK          *PlanetScale
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newAPINekiShardConfigurationProfileParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *APINekiShardConfigurationProfileParameters {
-	return &APINekiShardConfigurationProfileParameters{
+func newNekiShardConfigurationProfileParameters(rootSDK *PlanetScale, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *NekiShardConfigurationProfileParameters {
+	return &NekiShardConfigurationProfileParameters{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -29,22 +29,7 @@ func newAPINekiShardConfigurationProfileParameters(rootSDK *PlanetScale, sdkConf
 }
 
 // GetNekiConfigurationProfileParameters - List parameters for a Neki configuration profile
-// ### Authorization
-// A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
-//
-// **Service Token Accesses**
-//
-//	`read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`
-//
-// **OAuth Scopes**
-//
-//	| Resource | Scopes |
-//
-// | :------- | :---------- |
-// | Organization | `read_branches` |
-// | Database | `read_branches` |
-// | Branch | `read_branch` |
-func (s *APINekiShardConfigurationProfileParameters) GetNekiConfigurationProfileParameters(ctx context.Context, request operations.GetNekiConfigurationProfileParametersRequest, opts ...operations.Option) (*operations.GetNekiConfigurationProfileParametersResponse, error) {
+func (s *NekiShardConfigurationProfileParameters) GetNekiConfigurationProfileParameters(ctx context.Context, request operations.GetNekiConfigurationProfileParametersRequest, opts ...operations.Option) (*operations.GetNekiConfigurationProfileParametersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
