@@ -11,6 +11,10 @@ actions:
   - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.requestBody.content['application/json'].schema.properties.keyspace_cluster_sizes
     remove: true
 
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.requestBody.content['application/json'].schema.properties.minor_version
+    description: Leave minor_version out of branch resources for now.
+    remove: true
+
   - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.requestBody.content['application/json'].schema.properties.replicas
     description: >-
       Remove from the shared branch create body so Vitess and Neki do not
@@ -71,6 +75,16 @@ actions:
   - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.responses['201'].content['application/json'].schema.properties.deleted_at
     remove: true
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].patch.responses['200'].content['application/json'].schema.properties.deleted_at
+    remove: true
+
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].get.responses['200'].content['application/json'].schema.properties.default_configuration_profile
+    description: Leave default_configuration_profile out of branch resources for now.
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches'].post.responses['201'].content['application/json'].schema.properties.default_configuration_profile
+    description: Leave default_configuration_profile out of branch resources for now.
+    remove: true
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].patch.responses['200'].content['application/json'].schema.properties.default_configuration_profile
+    description: Leave default_configuration_profile out of branch resources for now.
     remove: true
 
   - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}'].get.responses['200'].content['application/json'].schema.properties.direct_vtgate

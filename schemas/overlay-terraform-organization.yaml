@@ -9,3 +9,10 @@ actions:
     update:
       x-speakeasy-entity-operation: Organization#read
       x-speakeasy-entity-description: Returns information about a PlanetScale organization.
+
+  - target: $.paths["/organizations/{organization}"].get.responses["200"].content["application/json"].schema.properties.multiple_admins_required_for_database_deletion
+    description: Leave multiple_admins_required_for_database_deletion out of organization data source for now.
+    remove: true
+  - target: $.paths["/organizations/{organization}"].get.responses["200"].content["application/json"].schema.required[?@ == 'multiple_admins_required_for_database_deletion']
+    description: Leave multiple_admins_required_for_database_deletion out of organization data source for now.
+    remove: true

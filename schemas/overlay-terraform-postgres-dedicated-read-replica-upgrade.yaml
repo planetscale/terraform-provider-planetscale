@@ -4,15 +4,20 @@ info:
   title: Terraform generation overlay for planetscale_postgres_dedicated_read_replica_upgrade managed resource.
   version: 0.0.1
 actions:
-  # The upgrade endpoint is not in the public OpenAPI schema, so this overlay
-  # declares it. The API detaches the dedicated read replica into a new branch
-  # named after the replica, then upgrades that branch to the requested major
-  # version.
+  # The API detaches the dedicated read replica into a new branch named after
+  # the replica, then upgrades that branch to the requested major version.
+  # Remove the upstream path definition before declaring the Terraform-shaped
+  # one so the full branch response schema and duplicate parameters do not
+  # merge into the resource.
   #
   # The resource has only a create operation. Terraform runs the upgrade once,
   # keeps the new branch's ID and name in state, and never calls the API
   # again: read returns the state as-is, delete only removes it from state,
   # and any input change plans a new upgrade.
+  - target: $.paths['/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/upgrade']
+    description: Remove upstream path so the overlay defines the exact Terraform resource shape.
+    remove: true
+
   - target: $.paths
     description: Add the dedicated read replica upgrade path.
     update:

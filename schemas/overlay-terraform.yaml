@@ -31,6 +31,9 @@ actions:
   - target: $.security
     description: Replace ApiKeyHeader security scheme with custom security.
     remove: true
+  - target: $.paths.*.*.security
+    description: Remove per-operation security requirements so all operations use root ServiceToken.
+    remove: true
   - target: $
     description: Use custom security scheme for Terraform Provider.
     update:
