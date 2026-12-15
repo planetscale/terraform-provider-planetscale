@@ -74,6 +74,8 @@ type PlanetScale struct {
 	KeyspaceConfigChanges *KeyspaceConfigChanges
 	// Resources for managing keyspace resize requests.
 	KeyspaceResizes *KeyspaceResizes
+	// Resources for managing per-shard resize requests on Vitess keyspaces with per-shard sizing enabled.
+	ShardResizes *ShardResizes
 	// Resources for viewing and updating database maintenance schedules, for PostgreSQL databases
 	// and Vitess databases (Enterprise only).
 	MaintenanceSchedules *MaintenanceSchedules
@@ -105,6 +107,7 @@ type PlanetScale struct {
 	DatabasePostgresIPRestrictions    *DatabasePostgresIPRestrictions
 	APINekiShardConfigurationProfiles *APINekiShardConfigurationProfiles
 	KeyspaceVitessParameters          *KeyspaceVitessParameters
+	KeyspaceShardSizes                *KeyspaceShardSizes
 	// Resources for managing database backup policies.
 	BackupPolicies *BackupPolicies
 	// Resources for managing database branch backups.
@@ -225,6 +228,7 @@ func New(opts ...SDKOption) *PlanetScale {
 	sdk.Keyspaces = newKeyspaces(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceConfigChanges = newKeyspaceConfigChanges(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceResizes = newKeyspaceResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ShardResizes = newShardResizes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.MaintenanceSchedules = newMaintenanceSchedules(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ClusterParameters = newClusterParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BranchPasswords = newBranchPasswords(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -239,6 +243,7 @@ func New(opts ...SDKOption) *PlanetScale {
 	sdk.DatabasePostgresIPRestrictions = newDatabasePostgresIPRestrictions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.APINekiShardConfigurationProfiles = newAPINekiShardConfigurationProfiles(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.KeyspaceVitessParameters = newKeyspaceVitessParameters(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.KeyspaceShardSizes = newKeyspaceShardSizes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BackupPolicies = newBackupPolicies(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Backups = newBackups(sdk, sdk.sdkConfiguration, sdk.hooks)
 

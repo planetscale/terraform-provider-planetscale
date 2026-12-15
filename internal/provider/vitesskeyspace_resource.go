@@ -65,7 +65,10 @@ type VitessKeyspaceResourceModel struct {
 	ResizeInProgress                 types.Bool                                           `tfsdk:"resize_in_progress"`
 	ResizePending                    types.Bool                                           `tfsdk:"resize_pending"`
 	Resizing                         types.Bool                                           `tfsdk:"resizing"`
+	ShardClusterSizes                map[string]types.String                              `tfsdk:"shard_cluster_sizes"`
 	Sharded                          types.Bool                                           `tfsdk:"sharded"`
+	ShardResizeID                    types.String                                         `tfsdk:"-"`
+	ShardResizeState                 types.String                                         `tfsdk:"-"`
 	Shards                           types.Int64                                          `tfsdk:"shards"`
 	Throttler                        *tfTypes.GetKeyspaceThrottler                        `tfsdk:"throttler"`
 	UpdatedAt                        types.String                                         `tfsdk:"updated_at"`
@@ -79,7 +82,7 @@ func (r *VitessKeyspaceResource) Metadata(ctx context.Context, req resource.Meta
 
 func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manage an additional PlanetScale Vitess keyspace on a branch.\nCreating a `planetscale_vitess_branch` already provisions the branch's **default** keyspace. Do not create that keyspace with this resource; import it if you need to manage its size, replicas, or parameters in Terraform.\n`cluster_size` and `extra_replicas` update in place (the provider calls the keyspace resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.\nApply can take several minutes while a keyspace is provisioning or resizing. Replication durability, vreplication flags, and vector pool allocation are read-only in this provider version.",
+		MarkdownDescription: "Manage an additional PlanetScale Vitess keyspace on a branch.\nCreating a `planetscale_vitess_branch` already provisions the branch's **default** keyspace. Do not create that keyspace with this resource; import it if you need to manage its size, replicas, or parameters in Terraform.\n`cluster_size`, `extra_replicas`, and `shard_cluster_sizes` update in place (the provider calls the keyspace or shard resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.\nApply can take several minutes while a keyspace is provisioning or resizing. Replication durability, vreplication flags, and vector pool allocation are read-only in this provider version.",
 		Attributes: map[string]schema.Attribute{
 			"branch": schema.StringAttribute{
 				Required: true,
@@ -197,6 +200,12 @@ func (r *VitessKeyspaceResource) Schema(ctx context.Context, req resource.Schema
 			"resizing": schema.BoolAttribute{
 				Computed:    true,
 				Description: `True while the keyspace is actively resizing. The provider waits for this to become false after create and update.`,
+			},
+			"shard_cluster_sizes": schema.MapAttribute{
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				Description: `Per-shard cluster size overrides keyed by lowercase shard key range (for example, ` + "`" + `{ "-80" = "PS_20", "80-" = "PS_40" }` + "`" + `). Requires a sharded keyspace with more than one shard; setting overrides automatically enables per-shard sizing on an equally sharded keyspace. Shards omitted from this map inherit ` + "`" + `cluster_size` + "`" + `. When unset, Terraform leaves shard sizes unchanged and only reports current overrides. When set, removing a shard from the map resets it to inherit ` + "`" + `cluster_size` + "`" + `. Changes roll out via shard resize requests; apply waits until they complete or are queued for the branch's maintenance window.`,
 			},
 			"sharded": schema.BoolAttribute{
 				Computed:    true,
@@ -451,6 +460,85 @@ func (r *VitessKeyspaceResource) Create(ctx context.Context, req resource.Create
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	request4, request4Diags := data.ToOperationsSetVitessKeyspaceShardSizesRequest(ctx)
+	resp.Diagnostics.Append(request4Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res4, err := r.client.KeyspaceShardSizes.SetVitessKeyspaceShardSizes(ctx, *request4)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res4 != nil && res4.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res4.RawResponse))
+		}
+		return
+	}
+	if res4 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res4))
+		return
+	}
+	if res4.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res4.StatusCode), debugResponse(res4.RawResponse))
+		return
+	}
+	if !(res4.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res4.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsSetVitessKeyspaceShardSizesResponseBody(ctx, res4.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request5, request5Diags := data.ToOperationsGetShardResizeRequestRequest(ctx)
+	resp.Diagnostics.Append(request5Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	getShardResizeRequestOptions := make([]operations.Option, 0, 1)
+	getShardResizeRequestOptions = append(getShardResizeRequestOptions, operations.WithPolling(
+		r.client.ShardResizes.GetShardResizeRequestWaitForShardResize(),
+	))
+	res5, err := r.client.ShardResizes.GetShardResizeRequest(ctx, *request5, getShardResizeRequestOptions...)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res5 != nil && res5.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res5.RawResponse))
+		}
+		return
+	}
+	if res5 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res5))
+		return
+	}
+	if res5.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res5.StatusCode), debugResponse(res5.RawResponse))
+		return
+	}
+	if !(res5.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res5.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsGetShardResizeRequestResponseBody(ctx, res5.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
 
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
@@ -540,6 +628,41 @@ func (r *VitessKeyspaceResource) Read(ctx context.Context, req resource.ReadRequ
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromOperationsGetVitessKeyspaceParametersResponseBody(ctx, res1.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request2, request2Diags := data.ToOperationsGetVitessKeyspaceShardSizesRequest(ctx)
+	resp.Diagnostics.Append(request2Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res2, err := r.client.KeyspaceShardSizes.GetVitessKeyspaceShardSizes(ctx, *request2)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res2 != nil && res2.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res2.RawResponse))
+		}
+		return
+	}
+	if res2 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res2))
+		return
+	}
+	if res2.StatusCode == 404 {
+		resp.State.RemoveResource(ctx)
+		return
+	}
+	if res2.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res2.StatusCode), debugResponse(res2.RawResponse))
+		return
+	}
+	if !(res2.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res2.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsGetVitessKeyspaceShardSizesResponseBody(ctx, res2.Object)...)
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -706,6 +829,85 @@ func (r *VitessKeyspaceResource) Update(ctx context.Context, req resource.Update
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromOperationsGetKeyspaceConfigChangeRequestResponseBody(ctx, res3.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request4, request4Diags := data.ToOperationsReplaceVitessKeyspaceShardSizesRequest(ctx)
+	resp.Diagnostics.Append(request4Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res4, err := r.client.KeyspaceShardSizes.ReplaceVitessKeyspaceShardSizes(ctx, *request4)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res4 != nil && res4.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res4.RawResponse))
+		}
+		return
+	}
+	if res4 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res4))
+		return
+	}
+	if res4.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res4.StatusCode), debugResponse(res4.RawResponse))
+		return
+	}
+	if !(res4.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res4.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsReplaceVitessKeyspaceShardSizesResponseBody(ctx, res4.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request5, request5Diags := data.ToOperationsGetShardResizeRequestRequest(ctx)
+	resp.Diagnostics.Append(request5Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	getShardResizeRequestOptions := make([]operations.Option, 0, 1)
+	getShardResizeRequestOptions = append(getShardResizeRequestOptions, operations.WithPolling(
+		r.client.ShardResizes.GetShardResizeRequestWaitForShardResize(),
+	))
+	res5, err := r.client.ShardResizes.GetShardResizeRequest(ctx, *request5, getShardResizeRequestOptions...)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res5 != nil && res5.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res5.RawResponse))
+		}
+		return
+	}
+	if res5 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res5))
+		return
+	}
+	if res5.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res5.StatusCode), debugResponse(res5.RawResponse))
+		return
+	}
+	if !(res5.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res5.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsGetShardResizeRequestResponseBody(ctx, res5.Object)...)
 
 	if resp.Diagnostics.HasError() {
 		return

@@ -34,6 +34,7 @@ sources:
             - location: schemas/overlay-terraform-vitess-keyspaces.yaml
             - location: schemas/overlay-terraform-vitess-branch-parameters.yaml
             - location: schemas/overlay-terraform-vitess-keyspace-parameters.yaml
+            - location: schemas/overlay-terraform-vitess-keyspace-shard-sizes.yaml
 
             - location: schemas/overlay-terraform-backup-policies.yaml
             - location: schemas/overlay-terraform-vitess-backup-policy.yaml

@@ -82,6 +82,9 @@ func newFakeVitessAPI(t *testing.T) (*fakeVitessAPI, *sdk.PlanetScale) {
 	})
 	mux.HandleFunc("POST "+keyspace+"/config-changes", api.createDraft(t, "commerce"))
 	mux.HandleFunc("GET "+keyspace+"/config-changes/{id}", api.getChange)
+	mux.HandleFunc("GET "+keyspace+"/shards", func(w http.ResponseWriter, _ *http.Request) {
+		writeFakeJSON(w, http.StatusOK, map[string]any{"next_page": nil, "data": []any{}})
+	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, req *http.Request) {
 		t.Errorf("unexpected request: %s %s", req.Method, req.URL.Path)
 		w.WriteHeader(http.StatusNotFound)

@@ -39,3 +39,21 @@ actions:
     update:
       security:
         - ServiceToken: []
+  - target: $.paths["/organizations/{organization}/databases"].*.responses.*.content["application/json"].schema.properties.repository_connected
+    description: Keep repository_connected out of Terraform database schemas.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases"].*.responses.*.content["application/json"].schema.required[?@ == 'repository_connected']
+    description: Remove repository_connected from required fields.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases"].get.responses["200"].content["application/json"].schema.properties.data.items.properties.repository_connected
+    description: Keep repository_connected out of Terraform databases list schema.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases"].get.responses["200"].content["application/json"].schema.properties.data.items.required[?@ == 'repository_connected']
+    description: Remove repository_connected from required fields.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases/{database}"].*.responses.*.content["application/json"].schema.properties.repository_connected
+    description: Keep repository_connected out of Terraform database schemas.
+    remove: true
+  - target: $.paths["/organizations/{organization}/databases/{database}"].*.responses.*.content["application/json"].schema.required[?@ == 'repository_connected']
+    description: Remove repository_connected from required fields.
+    remove: true

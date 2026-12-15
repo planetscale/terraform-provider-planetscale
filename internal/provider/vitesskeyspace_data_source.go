@@ -50,6 +50,7 @@ type VitessKeyspaceDataSourceModel struct {
 	ResizeInProgress                 types.Bool                                           `tfsdk:"resize_in_progress"`
 	ResizePending                    types.Bool                                           `tfsdk:"resize_pending"`
 	Resizing                         types.Bool                                           `tfsdk:"resizing"`
+	ShardClusterSizes                map[string]types.String                              `tfsdk:"shard_cluster_sizes"`
 	Sharded                          types.Bool                                           `tfsdk:"sharded"`
 	Shards                           types.Int64                                          `tfsdk:"shards"`
 	Throttler                        *tfTypes.GetKeyspaceThrottler                        `tfsdk:"throttler"`
@@ -161,6 +162,11 @@ func (r *VitessKeyspaceDataSource) Schema(ctx context.Context, req datasource.Sc
 			"resizing": schema.BoolAttribute{
 				Computed:    true,
 				Description: `True while the keyspace is actively resizing. The provider waits for this to become false after create and update.`,
+			},
+			"shard_cluster_sizes": schema.MapAttribute{
+				Computed:    true,
+				ElementType: types.StringType,
+				Description: `Per-shard cluster size overrides keyed by lowercase shard key range (for example, ` + "`" + `"-80" = "PS_20"` + "`" + `). Shards omitted from this map inherit ` + "`" + `cluster_size` + "`" + `.`,
 			},
 			"sharded": schema.BoolAttribute{
 				Computed:    true,
@@ -310,6 +316,37 @@ func (r *VitessKeyspaceDataSource) Read(ctx context.Context, req datasource.Read
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromOperationsGetVitessKeyspaceParametersResponseBody(ctx, res1.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request2, request2Diags := data.ToOperationsGetVitessKeyspaceShardSizesRequest(ctx)
+	resp.Diagnostics.Append(request2Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res2, err := r.client.KeyspaceShardSizes.GetVitessKeyspaceShardSizes(ctx, *request2)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res2 != nil && res2.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res2.RawResponse))
+		}
+		return
+	}
+	if res2 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res2))
+		return
+	}
+	if res2.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res2.StatusCode), debugResponse(res2.RawResponse))
+		return
+	}
+	if !(res2.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res2.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsGetVitessKeyspaceShardSizesResponseBody(ctx, res2.Object)...)
 
 	if resp.Diagnostics.HasError() {
 		return

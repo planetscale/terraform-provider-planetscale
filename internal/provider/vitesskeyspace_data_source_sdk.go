@@ -75,6 +75,21 @@ func (r *VitessKeyspaceDataSourceModel) RefreshFromOperationsGetVitessKeyspacePa
 	return diags
 }
 
+func (r *VitessKeyspaceDataSourceModel) RefreshFromOperationsGetVitessKeyspaceShardSizesResponseBody(ctx context.Context, resp *operations.GetVitessKeyspaceShardSizesResponseBody) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if resp != nil {
+		if resp.ShardClusterSizes != nil {
+			r.ShardClusterSizes = make(map[string]types.String, len(resp.ShardClusterSizes))
+			for key, value := range resp.ShardClusterSizes {
+				r.ShardClusterSizes[key] = types.StringValue(value)
+			}
+		}
+	}
+
+	return diags
+}
+
 func (r *VitessKeyspaceDataSourceModel) ToOperationsGetKeyspaceRequest(ctx context.Context) (*operations.GetKeyspaceRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
@@ -116,6 +131,31 @@ func (r *VitessKeyspaceDataSourceModel) ToOperationsGetVitessKeyspaceParametersR
 	keyspace = r.Name.ValueString()
 
 	out := operations.GetVitessKeyspaceParametersRequest{
+		Organization: organization,
+		Database:     database,
+		Branch:       branch,
+		Keyspace:     keyspace,
+	}
+
+	return &out, diags
+}
+
+func (r *VitessKeyspaceDataSourceModel) ToOperationsGetVitessKeyspaceShardSizesRequest(ctx context.Context) (*operations.GetVitessKeyspaceShardSizesRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var organization string
+	organization = r.Organization.ValueString()
+
+	var database string
+	database = r.Database.ValueString()
+
+	var branch string
+	branch = r.Branch.ValueString()
+
+	var keyspace string
+	keyspace = r.Name.ValueString()
+
+	out := operations.GetVitessKeyspaceShardSizesRequest{
 		Organization: organization,
 		Database:     database,
 		Branch:       branch,

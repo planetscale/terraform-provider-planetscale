@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   Manage an additional PlanetScale Vitess keyspace on a branch.
   Creating a planetscale_vitess_branch already provisions the branch's default keyspace. Do not create that keyspace with this resource; import it if you need to manage its size, replicas, or parameters in Terraform.
-  cluster_size and extra_replicas update in place (the provider calls the keyspace resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing planetscale_vitess_branch.cluster_size still replaces the branch. parameters updates in place through config change requests.
+  cluster_size, extra_replicas, and shard_cluster_sizes update in place (the provider calls the keyspace or shard resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing planetscale_vitess_branch.cluster_size still replaces the branch. parameters updates in place through config change requests.
   Apply can take several minutes while a keyspace is provisioning or resizing. Replication durability, vreplication flags, and vector pool allocation are read-only in this provider version.
 ---
 
@@ -13,7 +13,7 @@ description: |-
 
 Manage an additional PlanetScale Vitess keyspace on a branch.
 Creating a `planetscale_vitess_branch` already provisions the branch's **default** keyspace. Do not create that keyspace with this resource; import it if you need to manage its size, replicas, or parameters in Terraform.
-`cluster_size` and `extra_replicas` update in place (the provider calls the keyspace resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.
+`cluster_size`, `extra_replicas`, and `shard_cluster_sizes` update in place (the provider calls the keyspace or shard resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.
 Apply can take several minutes while a keyspace is provisioning or resizing. Replication durability, vreplication flags, and vector pool allocation are read-only in this provider version.
 
 ## Example Usage
@@ -71,6 +71,7 @@ resource "planetscale_vitess_keyspace" "example" {
 
 - `extra_replicas` (Number) The number of additional replicas beyond the included default. Updates in place via a keyspace resize.
 - `parameters` (Map of Map of String) VTTablet and MySQL parameter overrides, nested under the `vttablet` and `mysqld` namespaces, e.g. `{ mysqld = { wait_timeout = "600" } }`. Values are strings in the API's format: byte sizes as plain integers and durations such as `30s`. When unset, Terraform leaves the keyspace's parameters unchanged and only reports its current overrides. When set, overridden parameters missing from this map are reset to their defaults, and the plan warns before resetting them. Changes roll out to the keyspace's tablets as config change requests; apply waits until they complete or are queued for the branch's maintenance window. Run `pscale keyspace parameters list <database> <branch> <keyspace>` to list the parameters you can set. To tune the default keyspace created with the branch, import it.
+- `shard_cluster_sizes` (Map of String) Per-shard cluster size overrides keyed by lowercase shard key range (for example, `{ "-80" = "PS_20", "80-" = "PS_40" }`). Requires a sharded keyspace with more than one shard; setting overrides automatically enables per-shard sizing on an equally sharded keyspace. Shards omitted from this map inherit `cluster_size`. When unset, Terraform leaves shard sizes unchanged and only reports current overrides. When set, removing a shard from the map resets it to inherit `cluster_size`. Changes roll out via shard resize requests; apply waits until they complete or are queued for the branch's maintenance window.
 - `shards` (Number) The number of shards. Default: 1. Set only at create time; changing this value requires replacement. Requires replacement if changed.
 
 ### Read-Only

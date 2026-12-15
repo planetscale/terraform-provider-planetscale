@@ -16,11 +16,12 @@ actions:
         import it if you need to manage its size, replicas, or parameters in
         Terraform.
 
-        `cluster_size` and `extra_replicas` update in place (the provider calls
-        the keyspace resize API and waits until the resize finishes). Prefer
-        this resource for resizing any keyspace. Changing
-        `planetscale_vitess_branch.cluster_size` still replaces the branch.
-        `parameters` updates in place through config change requests.
+        `cluster_size`, `extra_replicas`, and `shard_cluster_sizes` update in
+        place (the provider calls the keyspace or shard resize API and waits
+        until the resize finishes). Prefer this resource for resizing any
+        keyspace. Changing `planetscale_vitess_branch.cluster_size` still
+        replaces the branch. `parameters` updates in place through config
+        change requests.
 
         Apply can take several minutes while a keyspace is provisioning or
         resizing. Replication durability, vreplication flags, and vector pool
@@ -38,11 +39,12 @@ actions:
         import it if you need to manage its size, replicas, or parameters in
         Terraform.
 
-        `cluster_size` and `extra_replicas` update in place (the provider calls
-        the keyspace resize API and waits until the resize finishes). Prefer
-        this resource for resizing any keyspace. Changing
-        `planetscale_vitess_branch.cluster_size` still replaces the branch.
-        `parameters` updates in place through config change requests.
+        `cluster_size`, `extra_replicas`, and `shard_cluster_sizes` update in
+        place (the provider calls the keyspace or shard resize API and waits
+        until the resize finishes). Prefer this resource for resizing any
+        keyspace. Changing `planetscale_vitess_branch.cluster_size` still
+        replaces the branch. `parameters` updates in place through config
+        change requests.
 
         Apply can take several minutes while a keyspace is provisioning or
         resizing. Replication durability, vreplication flags, and vector pool

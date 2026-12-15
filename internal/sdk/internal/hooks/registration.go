@@ -21,6 +21,7 @@ func initHooks(h *Hooks) {
 	h.registerSDKInitHook(&NekiExtensionsHook{})
 	h.registerSDKInitHook(NewReadOnlyReplicaRegionSlugHook())
 	h.registerSDKInitHook(NewVitessParametersHook())
+	h.registerSDKInitHook(NewVitessShardSizesHook())
 	h.registerSDKInitHook(NewVitessKeyspaceResizeSkipHook())
 	h.registerBeforeRequestHook(customSecurityHook)
 	h.registerBeforeRequestHook(nekiShardReassignmentHook)

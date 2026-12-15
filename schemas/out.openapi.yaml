@@ -4519,7 +4519,7 @@ paths:
 
                   Creating a `planetscale_vitess_branch` already provisions the branch's **default** keyspace. Do not create that keyspace with this resource; import it if you need to manage its size, replicas, or parameters in Terraform.
 
-                  `cluster_size` and `extra_replicas` update in place (the provider calls the keyspace resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.
+                  `cluster_size`, `extra_replicas`, and `shard_cluster_sizes` update in place (the provider calls the keyspace or shard resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.
 
                   Apply can take several minutes while a keyspace is provisioning or resizing. Replication durability, vreplication flags, and vector pool allocation are read-only in this provider version.
         "401":
@@ -4540,7 +4540,7 @@ paths:
 
         Creating a `planetscale_vitess_branch` already provisions the branch's **default** keyspace. Do not create that keyspace with this resource; import it if you need to manage its size, replicas, or parameters in Terraform.
 
-        `cluster_size` and `extra_replicas` update in place (the provider calls the keyspace resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.
+        `cluster_size`, `extra_replicas`, and `shard_cluster_sizes` update in place (the provider calls the keyspace or shard resize API and waits until the resize finishes). Prefer this resource for resizing any keyspace. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch. `parameters` updates in place through config change requests.
 
         Apply can take several minutes while a keyspace is provisioning or resizing. Replication durability, vreplication flags, and vector pool allocation are read-only in this provider version.
   /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}:
@@ -5148,6 +5148,108 @@ paths:
       x-speakeasy-entity-operation: VitessKeyspace#update
   /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/resizes/{id}: {}
   /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/rollout-status: {}
+  /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes: {}
+  /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}:
+    get:
+      operationId: get_shard_resize_request
+      tags:
+        - Shard resizes
+      summary: Get a shard resize request
+      description: ""
+      parameters:
+        - name: organization
+          description: "Organization name slug from `list_organizations`. Example: `acme`."
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: database
+          description: "Database name slug from `list_databases`. Example: `app-db`."
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch
+          description: "Branch name from `list_branches`. Example: `main`."
+          in: path
+          required: true
+          schema:
+            type: string
+        - description: The name of the keyspace
+          name: keyspace
+          in: path
+          required: true
+          schema:
+            type: string
+          x-speakeasy-match: name
+        - description: The ID of the shard resize request
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          x-speakeasy-name-override: shard_resize_id
+          x-speakeasy-terraform-ignore: schema
+      responses:
+        "200":
+          headers: {}
+          description: Returns the resize request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    x-speakeasy-name-override: shard_resize_id
+                    x-speakeasy-terraform-ignore: schema
+                  state:
+                    type: string
+                    x-speakeasy-name-override: shard_resize_state
+                    x-speakeasy-terraform-ignore: schema
+                required:
+                  - id
+                  - state
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+        "422":
+          description: Unprocessable Entity
+        "429":
+          description: Too Many Requests. Reduce the frequency of requests and try again soon.
+        "500":
+          description: Internal Server Error
+      x-speakeasy-entity-operation:
+        - entityOperation: VitessKeyspace#create#6
+          options:
+            polling:
+              name: WaitForShardResize
+        - entityOperation: VitessKeyspace#update#6
+          options:
+            polling:
+              name: WaitForShardResize
+      x-speakeasy-retries:
+        strategy: backoff
+        backoff:
+          initialInterval: 1000
+          maxInterval: 30000
+          maxElapsedTime: 300000
+          exponent: 2
+        statusCodes:
+          - 5XX
+        retryConnectionErrors: true
+      x-speakeasy-polling:
+        - name: WaitForShardResize
+          delaySeconds: 0
+          intervalSeconds: 10
+          limitCount: 360
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.body#/shard_resize_state == "completed"
+  /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shards: {}
   /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/vschema: {}
   /organizations/{organization}/databases/{database}/branches/{branch}/logs/signatures: {}
   /organizations/{organization}/databases/{database}/branches/{branch}/maintenance: {}
@@ -14542,6 +14644,226 @@ paths:
           description: Too Many Requests. Reduce the frequency of requests and try again soon.
         "500":
           description: Internal Server Error
+  "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/vitess-shard-sizes":
+    get:
+      tags:
+        - Keyspace shard sizes
+      operationId: get_vitess_keyspace_shard_sizes
+      summary: Get keyspace per-shard cluster size overrides
+      x-speakeasy-entity-operation: VitessKeyspace#read#3
+      parameters:
+        - name: organization
+          in: path
+          required: true
+          description: The name of the organization the branch belongs to
+          schema:
+            type: string
+        - name: database
+          in: path
+          required: true
+          description: The name of the database the branch belongs to
+          schema:
+            type: string
+        - name: branch
+          in: path
+          required: true
+          description: The name of the branch
+          schema:
+            type: string
+        - name: keyspace
+          in: path
+          required: true
+          description: The name of the keyspace
+          x-speakeasy-match: name
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Returns the per-shard cluster size overrides
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shard_cluster_sizes:
+                    type: object
+                    nullable: true
+                    additionalProperties:
+                      type: string
+                    description: >-
+                      Per-shard cluster size overrides keyed by lowercase shard key range (for example, `"-80" = "PS_20"`). Shards omitted from this map inherit `cluster_size`.
+                required:
+                  - shard_cluster_sizes
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+        "500":
+          description: Internal Server Error
+    patch:
+      tags:
+        - Keyspace shard sizes
+      operationId: set_vitess_keyspace_shard_sizes
+      summary: Set keyspace per-shard cluster size overrides
+      x-speakeasy-entity-operation: VitessKeyspace#create#5
+      parameters:
+        - name: organization
+          in: path
+          required: true
+          description: The name of the organization the branch belongs to
+          schema:
+            type: string
+        - name: database
+          in: path
+          required: true
+          description: The name of the database the branch belongs to
+          schema:
+            type: string
+        - name: branch
+          in: path
+          required: true
+          description: The name of the branch
+          schema:
+            type: string
+        - name: keyspace
+          in: path
+          required: true
+          description: The name of the keyspace
+          x-speakeasy-match: name
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shard_cluster_sizes:
+                  type: object
+                  nullable: true
+                  additionalProperties:
+                    type: string
+                    x-speakeasy-plan-validators: VitessClusterSizeValidator
+                  description: >-
+                    Per-shard cluster size overrides keyed by lowercase shard key range (for example, `{ "-80" = "PS_20", "80-" = "PS_40" }`). Requires a sharded keyspace with more than one shard; setting overrides automatically enables per-shard sizing on an equally sharded keyspace. Shards omitted from this map inherit `cluster_size`. When unset, Terraform leaves shard sizes unchanged and only reports current overrides. When set, removing a shard from the map resets it to inherit `cluster_size`. Changes roll out via shard resize requests; apply waits until they complete or are queued for the branch's maintenance window.
+      responses:
+        "200":
+          description: Returns the configured per-shard cluster sizes and submitted shard resize IDs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shard_cluster_sizes:
+                    type: object
+                    nullable: true
+                    additionalProperties:
+                      type: string
+                    description: >-
+                      Per-shard cluster size overrides keyed by lowercase shard key range (for example, `{ "-80" = "PS_20", "80-" = "PS_40" }`). Requires a sharded keyspace with more than one shard; setting overrides automatically enables per-shard sizing on an equally sharded keyspace. Shards omitted from this map inherit `cluster_size`. When unset, Terraform leaves shard sizes unchanged and only reports current overrides. When set, removing a shard from the map resets it to inherit `cluster_size`. Changes roll out via shard resize requests; apply waits until they complete or are queued for the branch's maintenance window.
+                  shard_resize_id:
+                    type: string
+                    description: The submitted shard resize requests, used to wait for their rollout.
+                    x-speakeasy-terraform-ignore: schema
+                required:
+                  - shard_cluster_sizes
+                  - shard_resize_id
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+        "422":
+          description: Unprocessable Entity
+        "429":
+          description: Too Many Requests. Reduce the frequency of requests and try again soon.
+        "500":
+          description: Internal Server Error
+    put:
+      tags:
+        - Keyspace shard sizes
+      operationId: replace_vitess_keyspace_shard_sizes
+      summary: Replace keyspace per-shard cluster size overrides
+      x-speakeasy-entity-operation: VitessKeyspace#update#5
+      parameters:
+        - name: organization
+          in: path
+          required: true
+          description: The name of the organization the branch belongs to
+          schema:
+            type: string
+        - name: database
+          in: path
+          required: true
+          description: The name of the database the branch belongs to
+          schema:
+            type: string
+        - name: branch
+          in: path
+          required: true
+          description: The name of the branch
+          schema:
+            type: string
+        - name: keyspace
+          in: path
+          required: true
+          description: The name of the keyspace
+          x-speakeasy-match: name
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shard_cluster_sizes:
+                  type: object
+                  nullable: true
+                  additionalProperties:
+                    type: string
+                    x-speakeasy-plan-validators: VitessClusterSizeValidator
+                  description: >-
+                    Per-shard cluster size overrides keyed by lowercase shard key range (for example, `{ "-80" = "PS_20", "80-" = "PS_40" }`). Requires a sharded keyspace with more than one shard; setting overrides automatically enables per-shard sizing on an equally sharded keyspace. Shards omitted from this map inherit `cluster_size`. When unset, Terraform leaves shard sizes unchanged and only reports current overrides. When set, removing a shard from the map resets it to inherit `cluster_size`. Changes roll out via shard resize requests; apply waits until they complete or are queued for the branch's maintenance window.
+      responses:
+        "200":
+          description: Returns the configured per-shard cluster sizes and submitted shard resize IDs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shard_cluster_sizes:
+                    type: object
+                    nullable: true
+                    additionalProperties:
+                      type: string
+                    description: >-
+                      Per-shard cluster size overrides keyed by lowercase shard key range (for example, `{ "-80" = "PS_20", "80-" = "PS_40" }`). Requires a sharded keyspace with more than one shard; setting overrides automatically enables per-shard sizing on an equally sharded keyspace. Shards omitted from this map inherit `cluster_size`. When unset, Terraform leaves shard sizes unchanged and only reports current overrides. When set, removing a shard from the map resets it to inherit `cluster_size`. Changes roll out via shard resize requests; apply waits until they complete or are queued for the branch's maintenance window.
+                  shard_resize_id:
+                    type: string
+                    description: The submitted shard resize requests, used to wait for their rollout.
+                    x-speakeasy-terraform-ignore: schema
+                required:
+                  - shard_cluster_sizes
+                  - shard_resize_id
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+        "422":
+          description: Unprocessable Entity
+        "429":
+          description: Too Many Requests. Reduce the frequency of requests and try again soon.
+        "500":
+          description: Internal Server Error
   /organizations/{organization}/databases/{database}/backup-policies#vitess:
     get:
       operationId: list_vitess_backup_policies
@@ -18618,6 +18940,8 @@ tags:
     description: |-
       Resources for reviewing and applying the cluster size, replica, and parameter changes a branch
       tuning run suggests.
+  - name: Insights Agent triggers
+    description: Resources for managing Insights Agent triggers.
   - name: Invoices
     description: Resources for managing invoices.
   - name: Keyspace approval requests
@@ -18676,6 +19000,8 @@ tags:
     description: |-
       Resources for enabling or disabling the regions an organization can create new databases in.
       Disabling a region does not affect existing databases.
+  - name: Organization security groups
+    description: Resources for registering AWS security groups for an organization's Postgres databases.
   - name: Organization SSO
     description: Resources for enabling SSO, verifying email domains, and configuring an identity provider.
   - name: Organization SSO changes
@@ -18690,6 +19016,8 @@ tags:
       Note: Teams managed through SSO/directory services cannot be modified via API.
   - name: Organizations
     description: Resources for managing organizations.
+  - name: Per-shard sizing
+    description: Resources for managing per-shard sizing on a Vitess keyspace.
   - name: Query Insights reports
     description: Resources for downloading query insights data.
   - name: Query pattern comments
@@ -18704,6 +19032,8 @@ tags:
     description: |-
       Resources for managing shard-level configuration change requests. Only available for
       custom-sharded keyspaces.
+  - name: Shard resizes
+    description: Resources for managing per-shard resize requests on Vitess keyspaces with per-shard sizing enabled.
   - name: Switchover proxies
     description: |-
       Resources for a proxy that sits in front of an external Postgres database and a branch, so
@@ -20742,6 +21072,9 @@ components:
         prefer_instant:
           type: boolean
           description: Whether deploy requests default to instant deploy when it is available
+        repository_connected:
+          type: boolean
+          description: Whether a repository is connected to the database
         insights_raw_queries:
           type: boolean
           description: Whether raw SQL queries are collected
@@ -20819,6 +21152,7 @@ components:
         - foreign_keys_enabled
         - restrict_branch_region
         - prefer_instant
+        - repository_connected
         - insights_raw_queries
         - plan
         - insights_enabled
@@ -23549,6 +23883,9 @@ components:
                 - string
                 - "null"
               description: When the schedule was paused after repeated publish failures. Enabling the schedule clears it.
+            open_pull_request_limit_reached:
+              type: boolean
+              description: Whether scheduled runs are skipped until some of the database's open Insights Agent pull requests are merged or closed
             actor:
               type: object
               properties:
@@ -23577,6 +23914,7 @@ components:
             - day_of_month
             - next_run_at
             - paused_at
+            - open_pull_request_limit_reached
             - actor
           description: The schedule that started the run
         repository:
@@ -24158,6 +24496,9 @@ components:
             - string
             - "null"
           description: When the schedule was paused after repeated publish failures. Enabling the schedule clears it.
+        open_pull_request_limit_reached:
+          type: boolean
+          description: Whether scheduled runs are skipped until some of the database's open Insights Agent pull requests are merged or closed
         actor:
           type: object
           properties:
@@ -24186,6 +24527,7 @@ components:
         - day_of_month
         - next_run_at
         - paused_at
+        - open_pull_request_limit_reached
         - actor
     InsightsAgentSuggestion:
       type: object
@@ -24613,6 +24955,100 @@ components:
         - previous_replicas
         - rdonly_replicas
         - previous_rdonly_replicas
+        - actor
+    KeyspaceShardResizeRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the shard resize request
+        state:
+          type: string
+          enum:
+            - pending
+            - resizing
+            - completed
+            - canceled
+            - queued
+          description: The state of the resize request
+        key_range:
+          type: string
+          description: The shard key range
+        cluster_name:
+          type:
+            - string
+            - "null"
+          description: The SKU representing the shard cluster size
+        cluster_display_name:
+          type:
+            - string
+            - "null"
+          description: Display name for the shard cluster size
+        previous_cluster_name:
+          type:
+            - string
+            - "null"
+          description: Previous SKU representing the shard cluster size
+        previous_cluster_display_name:
+          type:
+            - string
+            - "null"
+          description: Display name for the previous cluster size
+        reset:
+          type: boolean
+          description: Whether the resize resets to inherit keyspace cluster size
+        started_at:
+          type:
+            - string
+            - "null"
+          description: When the resize request started
+        completed_at:
+          type:
+            - string
+            - "null"
+          description: When the resize request completed
+        created_at:
+          type: string
+          description: When the resize request was created
+        updated_at:
+          type: string
+          description: When the resize request was last updated
+        queued_until:
+          type:
+            - string
+            - "null"
+          description: When the resize request is expected to run
+        actor:
+          type: object
+          properties:
+            id:
+              type: string
+              description: The ID of the actor
+            display_name:
+              type: string
+              description: The name of the actor
+            avatar_url:
+              type: string
+              description: The URL of the actor's avatar
+          required:
+            - id
+            - display_name
+            - avatar_url
+          description: The actor who created the resize request
+      required:
+        - id
+        - state
+        - key_range
+        - cluster_name
+        - cluster_display_name
+        - previous_cluster_name
+        - previous_cluster_display_name
+        - reset
+        - started_at
+        - completed_at
+        - created_at
+        - updated_at
+        - queued_until
         - actor
     MetricSeries:
       type: object
@@ -28636,6 +29072,9 @@ components:
               prefer_instant:
                 type: boolean
                 description: Whether deploy requests default to instant deploy when it is available
+              repository_connected:
+                type: boolean
+                description: Whether a repository is connected to the database
               insights_raw_queries:
                 type: boolean
                 description: Whether raw SQL queries are collected
@@ -28713,6 +29152,7 @@ components:
               - foreign_keys_enabled
               - restrict_branch_region
               - prefer_instant
+              - repository_connected
               - insights_raw_queries
               - plan
               - insights_enabled
@@ -29340,6 +29780,91 @@ components:
               - throttler
               - mysqld_options
               - vttablet_options
+      required:
+        - type
+        - current_page
+        - per_page
+        - next_page
+        - next_page_url
+        - prev_page
+        - prev_page_url
+        - data
+    PaginatedDatabaseBranchKeyspaceShard:
+      type: object
+      properties:
+        type:
+          type: string
+          description: The response type. Always "list" for paginated responses.
+        current_page:
+          type: integer
+          description: The current page number
+        per_page:
+          type: integer
+          description: The maximum number of results per page
+        next_page:
+          type:
+            - integer
+            - "null"
+          description: The next page number, or null when this is the last page
+        next_page_url:
+          type:
+            - string
+            - "null"
+          description: The next page of results, or null when this is the last page
+        prev_page:
+          type:
+            - integer
+            - "null"
+          description: The previous page number, or null when this is the first page
+        prev_page_url:
+          type:
+            - string
+            - "null"
+          description: The previous page of results, or null when this is the first page
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: The shard identifier (key range)
+              key_range:
+                type: string
+                description: The shard key range
+              override_cluster_size:
+                type:
+                  - string
+                  - "null"
+                description: The shard-specific cluster size override
+              effective_cluster_size:
+                type: string
+                description: The effective cluster size for this shard
+              effective_cluster_display_name:
+                type: string
+                description: Display name for the effective cluster size
+              has_override:
+                type: boolean
+                description: Whether the shard has a cluster size override
+              active_resize:
+                type: boolean
+                description: Whether the shard has an active resize request
+              created_at:
+                type: string
+                description: When the shard override was created
+              updated_at:
+                type: string
+                description: When the shard override was last updated
+            required:
+              - id
+              - key_range
+              - override_cluster_size
+              - effective_cluster_size
+              - effective_cluster_display_name
+              - has_override
+              - active_resize
+              - created_at
+              - updated_at
       required:
         - type
         - current_page
@@ -32221,6 +32746,9 @@ components:
                       - string
                       - "null"
                     description: When the schedule was paused after repeated publish failures. Enabling the schedule clears it.
+                  open_pull_request_limit_reached:
+                    type: boolean
+                    description: Whether scheduled runs are skipped until some of the database's open Insights Agent pull requests are merged or closed
                   actor:
                     type: object
                     properties:
@@ -32249,6 +32777,7 @@ components:
                   - day_of_month
                   - next_run_at
                   - paused_at
+                  - open_pull_request_limit_reached
                   - actor
                 description: The schedule that started the run
               repository:
@@ -33095,6 +33624,143 @@ components:
               - previous_replicas
               - rdonly_replicas
               - previous_rdonly_replicas
+              - actor
+      required:
+        - type
+        - current_page
+        - per_page
+        - next_page
+        - next_page_url
+        - prev_page
+        - prev_page_url
+        - data
+    PaginatedKeyspaceShardResizeRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          description: The response type. Always "list" for paginated responses.
+        current_page:
+          type: integer
+          description: The current page number
+        per_page:
+          type: integer
+          description: The maximum number of results per page
+        next_page:
+          type:
+            - integer
+            - "null"
+          description: The next page number, or null when this is the last page
+        next_page_url:
+          type:
+            - string
+            - "null"
+          description: The next page of results, or null when this is the last page
+        prev_page:
+          type:
+            - integer
+            - "null"
+          description: The previous page number, or null when this is the first page
+        prev_page_url:
+          type:
+            - string
+            - "null"
+          description: The previous page of results, or null when this is the first page
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: The ID of the shard resize request
+              state:
+                type: string
+                enum:
+                  - pending
+                  - resizing
+                  - completed
+                  - canceled
+                  - queued
+                description: The state of the resize request
+              key_range:
+                type: string
+                description: The shard key range
+              cluster_name:
+                type:
+                  - string
+                  - "null"
+                description: The SKU representing the shard cluster size
+              cluster_display_name:
+                type:
+                  - string
+                  - "null"
+                description: Display name for the shard cluster size
+              previous_cluster_name:
+                type:
+                  - string
+                  - "null"
+                description: Previous SKU representing the shard cluster size
+              previous_cluster_display_name:
+                type:
+                  - string
+                  - "null"
+                description: Display name for the previous cluster size
+              reset:
+                type: boolean
+                description: Whether the resize resets to inherit keyspace cluster size
+              started_at:
+                type:
+                  - string
+                  - "null"
+                description: When the resize request started
+              completed_at:
+                type:
+                  - string
+                  - "null"
+                description: When the resize request completed
+              created_at:
+                type: string
+                description: When the resize request was created
+              updated_at:
+                type: string
+                description: When the resize request was last updated
+              queued_until:
+                type:
+                  - string
+                  - "null"
+                description: When the resize request is expected to run
+              actor:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: The ID of the actor
+                  display_name:
+                    type: string
+                    description: The name of the actor
+                  avatar_url:
+                    type: string
+                    description: The URL of the actor's avatar
+                required:
+                  - id
+                  - display_name
+                  - avatar_url
+                description: The actor who created the resize request
+            required:
+              - id
+              - state
+              - key_range
+              - cluster_name
+              - cluster_display_name
+              - previous_cluster_name
+              - previous_cluster_display_name
+              - reset
+              - started_at
+              - completed_at
+              - created_at
+              - updated_at
+              - queued_until
               - actor
       required:
         - type
