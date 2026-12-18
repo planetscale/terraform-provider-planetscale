@@ -17,7 +17,7 @@ jobs:
     environment: pr-opener
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -36,7 +36,7 @@ jobs:
       - name: Create GitHub App token
         id: app-token
         if: steps.changes.outputs.changed == 'true'
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           app-id: ${{ secrets.PR_OPENER_APP_ID }}
           private-key: ${{ secrets.PR_OPENER_PRIVATE_KEY }}
@@ -57,7 +57,7 @@ jobs:
 
       - name: Commit and push OpenAPI schema
         if: steps.changes.outputs.changed == 'true'
-        uses: planetscale/ghcommit-action@a6b150b81dca5dd027baa898604418eec9e11465 # v0.2.22
+        uses: planetscale/ghcommit-action@v0.2.22
         with:
           commit_message: "Update PlanetScale OpenAPI schema"
           repo: ${{ github.repository }}
